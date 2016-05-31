@@ -1,16 +1,15 @@
-# Composition of Deserializers and Transformers
-The composite data reader enables to compose data deserializers and transformation of supporting reader modules
+# Composition of Deserializers and Transforms
+The composite data reader enables composition of data deserializers and transforms of supporting reader modules
 (currently: [CNTK Text Format Reader](./CNTKTextFormat-Reader), [[Image reader]], and [[ExperimentalHTKMLF Reader]]).
 It is implicitly being used when the reader configuration section includes the ```deserializers``` key to
 describe the composition of several data deserializers.
 
-The composite data readers acts as a factory for the new readers.
+The composite data reader acts as a factory for the new readers.
 Its main responsibility is to read the configuration and create the corresponding set of deserializers, the
-corpus descriptor, transformers, randomizer and packer, providing the following functionality:
+corpus descriptor, transforms, randomizer and packer, providing the following functionality:
 * all input sequences are defined by the corpus descriptor,
 * deserializers provide sequences according to the corpus descriptor,
-* sequences can be transformed by the transformers applied on top of data deserializer,
-* deserializers are bound together using the bundler - it bundles sequences with the same sequence id retrieved from different deserializers, and
+* sequences can be transformed by the transformers applied on top of particular input streams,
 * packer is used to pack randomized sequences into the minibatch.
 The composite reader is currently also responsible for asynchronous prefetching of the minibatch data.
 
@@ -28,23 +27,25 @@ A reader configuration section to compose several data deserializers looks as fo
         ]
     ]
 
-Each data deserializer configuration is specified as:
+Each deserializer configuration is specified as:
 
     [   
-        type="DeserializerName"
-        module="ReaderModuleName"
+        module="ReaderModuleName"   # Name of the external module (.dll or .so) where a particular deserializer is implemented
+        type="DeserializerName"     # The type of the deserializer
 
-        # Plus more data deserializer-specific options
+        # There could be more deserializer-specific options in this section
 
-        # Input streams
+        # Date deserializer input - describes a set of streams this deserializer produces.
+        # It can be one (as in HTK) or many (as in CNTKTextFormat)
         input=[
-            InputName1=<inputConfiguration>:
-            InputName2=<inputConfiguration>:
+            # The name of the input should correspond to the name of the corresponding input node
+            InputName1=<inputConfiguration>
+            InputName2=<inputConfiguration>
             ...
         ]
     ]
 
-An input configuration contains input-specific options and, optionally, transformations:
+An input configuration contains input-specific options and, optionally, a list of transforms that should be applied to the input:
 
     [
         # Per-input data deserializer-specific options
@@ -57,8 +58,7 @@ An input configuration contains input-specific options and, optionally, transfor
         ]
     ]
 
-Finally, transformation configuration identify the transformation type plus any transformation-specific
-options:
+Finally, transform configuration identify the transform type plus any transform-specific options:
 
     [
         type="TransformationName"
