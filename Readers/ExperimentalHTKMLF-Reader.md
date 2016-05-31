@@ -57,3 +57,4 @@ TODOs
 * rolling window
 * HTKMLFReaders notes that only symmetric context windows are supported?
 * ExperimentalHTKMLFReader: change checkData to default true [matching composite reader]?
+* Rename to SpeechReader
