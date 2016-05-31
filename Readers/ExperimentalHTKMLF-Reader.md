@@ -1,8 +1,8 @@
 # Speech Reader
 ExperimentalHTKMLFReader is a data reader that reads files typically associated with speech recognition tasks,
 and specifically with the [Hidden Markov Model Toolkit (HTK)](http://htk.eng.cam.ac.uk/) suite of tools.
-The reader can take as input two types of files, a list of feature files known in HTK parlance as an ```scp```
-file (“script” file), a label file known as ```mlf``` file (“model label file”) and an archive file.
+The reader can take as input two types of files, a list of feature files known in HTK parlance as an `scp`
+file (“script” file), a label file known as `mlf` file (“model label file”) and an archive file.
 
 ExperimentalHTKMLFReader relies on HTK defined formats of datasets, so we recommend to get familiar with HTK basics by using, e.g. [HTK Book](http://htk.eng.cam.ac.uk/docs/docs.shtml). 
 
@@ -32,7 +32,7 @@ The ExperimentalHTKMLFReader has the following configuration parameters:
 * truncationLength, type: unsigned integer
 * checkData: type: Boolean
 * `labelDim`: type: unsigned integer; the total cardinality of the label set; please prefer to use `dim`
-* `labelMappingFile`: type: file path, the path to a file which lists all the labels seen in the ```mlf``` file, one per line.
+* `labelMappingFile`: type: file path, the path to a file which lists all the labels seen in the `mlf` file, one per line.
 * prefetch, type: Boolean, default: true; whether to use pre-fetching at the minibatch level
 
 ## Configuration Options
@@ -41,13 +41,13 @@ The ExperimentalHTKMLFReader has the following configuration parameters:
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
 |:----------|:---------:|-----------------|---------------|-------------|
-| ```readerType``` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., ```ExperimentalHTKMLFReader```) |
-| ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
-| ```frameMode``` | No | Boolean | ```true``` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, ```truncated``` needs to be ```false```. |
-| ```truncated``` | No | Boolean | ```false``` | This enables truncated back-propagation through time (BPTT). If set, ```frameMode``` needs to be ```false```. |
-| ```truncationLength``` | If ```truncated``` is set TODO vs. nbruttsineachrecurrentiter | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if ```truncated``` is ```false```. |
+| `readerType` | Yes | one of the supported CNTK readers | | Specifies the reader flavor to load (e.g., `ExperimentalHTKMLFReader`) |
+| `precision` | No | `double`, `float` | `float` | Specifies the floating point precision of the input values |
+| `frameMode` | No | Boolean | `true` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
+| `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`. |
+| `truncationLength` | If `truncated` is set TODO vs. nbruttsineachrecurrentiter | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
 
-<a name = "footnote1"><sup>1</sup></a> So, since ```frameMode``` defaults to ```true```, you need to explicitly set it to ```false``` if you set ```truncated``` to ```true```.
+<a name = "footnote1"><sup>1</sup></a> So, since `frameMode` defaults to `true`, you need to explicitly set it to `false` if you set `truncated` to `true`.
 
 ### HTK Data Deserializer
 
