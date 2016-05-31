@@ -46,6 +46,10 @@ The ExperimentalHTKMLFReader has the following configuration parameters:
 | `frameMode` | No | Boolean | `true` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
 | `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`. |
 | `truncationLength` | If `truncated` is set TODO vs. nbruttsineachrecurrentiter | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
+| `checkData` | No | Boolean | `false` | Whether to filter out sequence of uneven (non-matching) length across all input streams |
+| `verbosity` | No | Integer | `0`| Verbosity level [TODO describes which components this applies to at least] |
+| `randomize` | No | `auto`, `none`, or integer | TODO | TODO |
+| `readMethod` | No | `none` or `blockRandomize` | must be `blockRandomize` if `randomize` is not `none` | TODO |
 
 <a name = "footnote1"><sup>1</sup></a> So, since `frameMode` defaults to `true`, you need to explicitly set it to `false` if you set `truncated` to `true`.
 
@@ -53,6 +57,11 @@ The ExperimentalHTKMLFReader has the following configuration parameters:
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
 |:----------|:---------:|-----------------|---------------|-------------|
+| `contextWindow` | No | positive integer or pair of positive integers | 1 | A single integer is interpreted as a pair of the same integer. Specifies left and right size (first and second integer of the pair) of the context window in samples. |
+| `dim` | Yes | | An integer that specifies the full feature vector dimension with the desired context window.<sup>[2](#footnote2)</sup> 
+
+<a name = "footnote2"><sup>2</sup></a>
+For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792. Note that only symmetric context windows are supported.
 
 ### MLF Data Deserializer
 
@@ -66,6 +75,7 @@ TODOs
 * SCP files: only archive file format is supported.
 * Writing
 * Unsupported features of the old reader
+   * `readMethod` cannot be `rollingWindow`
 * rolling window
 * HTKMLFReaders notes that only symmetric context windows are supported?
 * ExperimentalHTKMLFReader: change checkData to default true [matching composite reader]?
