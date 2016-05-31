@@ -1,4 +1,17 @@
 # Composition of Deserializers and Transforms
+Starting from CNTK 1.5, we are moving away from the monolitic readers towards the more composable model that allows you to specify 
+and compose input data of different formats. 
+
+Before, each and every reader was responsible for different aspects of data reading, including but not limited to:
+* Prefetching of bigger IO chunks into memory
+* Reading/deserializing the data from chunks into in-memory representation
+* Randomization of the whole corpus
+* Transformation of input sequences/samples (i.e. Crop or Mean for images)
+* Creation of minibatches for different modes (i.e. frame, sequence or truncated BPTT) with a layout that can be consumed by GPU 
+* Prefetching of minibatches
+
+Now the major pieces of the above functionality were moved to Core CNTK, so that to add a support for new input format it is enought to provide only deserializing part.
+
 The composite data reader enables composition of data deserializers and transforms of supporting reader modules
 (currently: [CNTK Text Format Reader](./CNTKTextFormat-Reader), [[Image reader]], and [[ExperimentalHTKMLF Reader]]).
 It is implicitly being used when the reader configuration section includes the ```deserializers``` key to
