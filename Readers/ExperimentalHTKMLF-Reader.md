@@ -17,11 +17,11 @@ ExperimentalHTKMLFReader relies on HTK defined formats of datasets, so we recomm
 | `frameMode` | No | Boolean | `true` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
 | `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`.<sup>[1](#footnote1)</sup> |
 | `truncationLength` | If `truncated` is set and `nbruttsineachrecurrentiter` is not given | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
-| `nbruttsineachrecurrentiter` | If `truncated` is set and `truncationLength` is not specified | Positive integer | TODO legacy TODO describe which one has priority  |
+| `nbruttsineachrecurrentiter` | If `truncated` is set and `truncationLength` is not specified | Positive integer | | TODO legacy TODO describe which one has priority |
 | `checkData` | No | Boolean | `false` | Whether to filter out sequence of uneven (non-matching) length across all input streams |
 | `verbosity` | No | Integer | `0`| Verbosity level [TODO describes which components this applies to at least] |
 | `randomize` | No | `auto`, `none`, or integer | TODO | TODO |
-| `readMethod` | No | `none` or `blockRandomize` | must be `blockRandomize` if `randomize` is not `none` | Legacy parameter TODO |
+| `readMethod` | No | `none` or `blockRandomize` | Must be `blockRandomize` if `randomize` is not `none` | Legacy parameter TODO |
 | `prefetch` | No | Boolean | `true` | Whether to use pre-fetching at the minibatch level |
 
 <a name = "footnote1"><sup>1</sup></a> So, since `frameMode` defaults to `true`, you need to explicitly set it to `false` if you set `truncated` to `true`.
@@ -44,11 +44,11 @@ For example, if you had 72-dimensional features (24-dimensional filterbank featu
 | Parameter | Mandatory | Accepted values | Default value | Description |
 |:----------|:---------:|-----------------|---------------|-------------|
 | `type` | No | `category` | `category` | Label type. Legacy parameter that must be set `category`. |
-| `dim` | If `labelDim` is not specified | Positive integer | Total cardinality of the label set; preferred over `labelDim` |
+| `dim` | If `labelDim` is not specified | Positive integer | | Total cardinality of the label set; preferred over `labelDim` |
 | `labelType` | No | `category` | `category` | Label type. Legacy parameter that must be set to `category`. |
-| `labelDim` | If `dim` is not specified | Positive integer | Total cardinality of the label set; please prefer to use `dim` |
-| `mlfFile` | If `mlfFileList` is not specified | Path | Path to an HTK-style ```mlf``` file that contains the labels for all utterances specified in the ```scp``` file(s). |
-| `mlfFileList` | If `mlfFile` is not specified | Array of paths | Paths to HTK-styles ```mlf``` file(s) that contains the labels for all utterances specified in the ```scp``` file(s). |
+| `labelDim` | If `dim` is not specified | Positive integer | | Total cardinality of the label set; please prefer to use `dim` |
+| `mlfFile` | If `mlfFileList` is not specified | Path | | Path to an HTK-style ```mlf``` file that contains the labels for all utterances specified in the ```scp``` file(s). |
+| `mlfFileList` | If `mlfFile` is not specified | Array of paths | | Paths to HTK-style ```mlf``` file(s) that contains the labels for all utterances specified in the ```scp``` file(s). |
 | `labelMappingFile` | Yes | Path | | Path to a file which lists all the labels seen in the ```mlf``` file, one per line. |
 
 ## TODOs
