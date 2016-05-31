@@ -127,4 +127,3 @@ Finally, transform configuration identify the transform type plus any transform-
 
 # TODOs
 * Rename this to data deserializer composition and transforms? (CompositeDataReader is implementation detail?)
-* Try use single backtick instead 
