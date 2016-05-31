@@ -16,7 +16,7 @@ ExperimentalHTKMLFReader relies on HTK defined formats of datasets, so we recomm
 | `precision` | No | `double`, `float` | `float` | Specifies the floating point precision of the input values |
 | `frameMode` | No | Boolean | `true` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
 | `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`.<sup>[1](#footnote1)</sup> |
-| `truncationLength` | If `truncated` is set<sup>[2](#footnote1)</sup> | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
+| `truncationLength` | If `truncated` is set<sup>[2](#footnote2)</sup> | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
 | `nbruttsineachrecurrentiter` | If `truncated` is set<sup>[2](#footnote2)</sup> | Positive integer | | TODO legacy TODO describe which one has priority |
 | `checkData` | No | Boolean | `false` | Whether to filter out sequence of uneven (non-matching) length across all input streams |
 | `verbosity` | No | Integer | `0`| Verbosity level [TODO describes which components this applies to at least] |
