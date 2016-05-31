@@ -14,7 +14,7 @@ Now the major pieces of the above functionality were moved to Core CNTK, so that
 
 The composite data reader enables composition of data deserializers and transforms of supporting reader modules
 (currently: [CNTK Text Format Reader](./CNTKTextFormat-Reader), [[Image reader]], and [[ExperimentalHTKMLF Reader]]).
-It is implicitly being used when the reader configuration section includes the ```deserializers``` key to
+It is implicitly being used when the reader configuration section includes the `deserializers` key to
 describe the composition of several data deserializers.
 
 The composite data reader acts as a factory for the new readers.
@@ -84,37 +84,37 @@ Finally, transform configuration identify the transform type plus any transform-
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
 |:----------|:---------:|-----------------|---------------|-------------|
-| ```precision``` | No | ```double```, ```float``` | ```float``` | Specifies the floating point precision of the input values |
-| ```frameMode``` | No | Boolean | ```false``` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, ```truncated``` needs to be ```false```. |
-| ```truncated``` | No | Boolean | ```false``` | This enables truncated back-propagation through time (BPTT). If set, ```frameMode``` needs to be ```false```. |
-| ```truncationLength``` | If ```truncated``` is set | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if ```truncated``` is ```false```. |
-| ```checkData``` | No | Boolean | ```true``` | Whether to filter out sequence of uneven (non-matching) length across all input streams |
-| ```verbosity``` | No | Integer | ```0```| Verbosity level [TODO describes which components this applies to at least] |
-| ```randomize``` | No | ```true```, ```false``` | ```true``` | Specifies whether the input should be randomized |
-| ```randomizationWindow``` | No | Integer | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
-| ```multiThreadedDeserialization``` | No | Boolean | ```false``` | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers. |
-| ```useLegacyRandomization``` | No | Boolean | ```false``` | When set, uses ```rand()``` and custom shuffle function, otherwise ```std::mt19937``` and ```std::shuffle``` |
+| `precision` | No | `double`, `float` | `float` | Specifies the floating point precision of the input values |
+| `frameMode` | No | Boolean | `false` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
+| `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`. |
+| `truncationLength` | If `truncated` is set | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
+| `checkData` | No | Boolean | `true` | Whether to filter out sequence of uneven (non-matching) length across all input streams |
+| `verbosity` | No | Integer | `0`| Verbosity level [TODO describes which components this applies to at least] |
+| `randomize` | No | `true`, `false` | `true` | Specifies whether the input should be randomized |
+| `randomizationWindow` | No | Integer | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
+| `multiThreadedDeserialization` | No | Boolean | `false` | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers. |
+| `useLegacyRandomization` | No | Boolean | `false` | When set, uses `rand()` and custom shuffle function, otherwise `std::mt19937` and `std::shuffle` |
 
-<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to ```false```.
+<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to `false`.
 
 ### General Deserializer Configuration
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
 |:----------|:---------:|-----------------|---------------|-------------|
-| ```module``` | Yes | Reader module name | | Specifies the reader module (DLL / SO) implementing the data deserializer |
-| ```type``` | Yes | Deserializer name | | Specifies a data deserializer exposed by the given reader module |
+| `module` | Yes | Reader module name | | Specifies the reader module (DLL / SO) implementing the data deserializer |
+| `type` | Yes | Deserializer name | | Specifies a data deserializer exposed by the given reader module |
 
 ### General Transform Configuration
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
 |:----------|:---------:|-----------------|---------------|-------------|
-| ```type``` | Yes | Transform name | | Specifies a transform name exposed by the reader module implementing the data deserializer |
+| `type` | Yes | Transform name | | Specifies a transform name exposed by the reader module implementing the data deserializer |
 
 # Reader Modules with Composition and Transformation Support
 
-* [[Image Reader]] (module: ```ImageReader```) exposes the data deserializer ```ImageDataDeserializer``` and transforms ```Crop```, ```Scale```, ```Color```, ```Intensity```, ```Mean```, and ```Transpose```.
-* [[ExperimentalHTKMLF Reader]] (module ```ExperimentalHTKMLFReader```) exposes the data deserializers ```HTKDataDeserializer``` and ```MLFDataDeserializer```.
-* [CNTK Text Format Reader](./CNTKTextFormat-Reader) (module ```CNTKTextFormatReader```) exposes the data deserializer ```CNTKTextFormatDeserializer```.
+* [[Image Reader]] (module: `ImageReader`) exposes the data deserializer `ImageDataDeserializer` and transforms `Crop`, `Scale`, `Color`, `Intensity`, `Mean`, and `Transpose`.
+* [[ExperimentalHTKMLF Reader]] (module `ExperimentalHTKMLFReader`) exposes the data deserializers `HTKDataDeserializer` and `MLFDataDeserializer`.
+* [CNTK Text Format Reader](./CNTKTextFormat-Reader) (module `CNTKTextFormatReader`) exposes the data deserializer `CNTKTextFormatDeserializer`.
 
 # Examples Configurations and Tests
 
