@@ -2,7 +2,7 @@
 ExperimentalHTKMLFReader is a data reader that reads files typically associated with speech recognition tasks,
 and specifically with the [Hidden Markov Model Toolkit (HTK)](http://htk.eng.cam.ac.uk/) suite of tools.
 The reader can take as input two types of files, a list of feature files known in HTK parlance as an `scp`
-file (“script” file), a label file known as `mlf` file (“model label file”) and an archive file.
+file (“script” file), a label file known as `mlf` file (“model label file”) and archive file(s).
 
 ExperimentalHTKMLFReader relies on HTK defined formats of datasets, so we recommend to get familiar with HTK basics by using, e.g. [HTK Book](http://htk.eng.cam.ac.uk/docs/docs.shtml). 
 
@@ -69,3 +69,4 @@ For example, if you had 72-dimensional features (24-dimensional filterbank featu
 * TODO phoneFile, denlatTocFile: also documented for original reader, just leave out
 * TODO describe input parameter for HTK / MLF? only relevant for composition case?
 * Reorder the items describe in each configuration section so that they are logical (e.g., mandatory first)
+* TODO  the table for general options is too wide
