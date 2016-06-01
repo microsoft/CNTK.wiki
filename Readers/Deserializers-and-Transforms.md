@@ -10,10 +10,10 @@ Before, each and every reader was responsible for different aspects of data read
 
 In version 1.5, the major pieces of the above functionality were factored out and moved to core CNTK to be shared between different readers. This version also introduces two main abstractions 
 that can be extended in order to support new data formats:
-* a **deserializer** - it is responsible for deserialization of input from external storage into in-memory sequences
-* a **transform** - it transforms a input sequence into an output sequence
+* **deserializer** - it is responsible for deserialization of input from external storage into in-memory sequences
+* **transform** - it transforms a input sequence into an output sequence
 
-In the sections below we discuss these abstractions in more detail.
+In the next sections we discuss these abstractions in more detail.
 
 # Deserializers
 Let's have a look at the following fragment of configuration for the *HTKMLFReader* from *LSTM/FullUtterance* test:
@@ -42,7 +42,7 @@ Let's have a look at the following fragment of configuration for the *HTKMLFRead
     ]
 ```
 
-This fragment of configuration declares a reader that produces two streams of data with names "features" and "labels". It takes as input two types of files, a list of feature files 
+This fragment of configuration declares a reader that produces two streams of data with names `"features"` and `"labels"`. It takes as input two types of files, a list of feature files 
 known in HTK parlance as an  scp  file (“script” file), a label file known as  mlf  file (“model label file”) and an archive file. As you can see there are no explicit entities
 that would define how scp or mlf formats are deserialized. So if you need to support some other input stream of different format together with scp/mlf you would need to change
 HTKMLFReader and add support there.
