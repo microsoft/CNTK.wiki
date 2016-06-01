@@ -115,54 +115,53 @@ Transforms can be configured on per input basis.
 
 Let's have a look how transforms can be applied to the input (the config is taken from the *End2End/Image/AlexNet* test):
 ```
-deserializers=[
-    [   
-        type="ImageDataDeserializer"
-        module="ImageReader"
+deserializers=[[   
+    type="ImageDataDeserializer"
+    module="ImageReader"
 
-        # Map file which maps images to labels
-        file=$ConfigDir$/train_map.txt
+    # Map file which maps images to labels
+    file=$ConfigDir$/train_map.txt
 
-        # Description of input streams
-        input=[
-                features=[
-                    transforms=[
-                        [
-                            type="Crop"        
-                            # Possible values: Center, Random. Default: Center                                                            
-                            cropType=Random
-                            # Crop scale ratio.                            
-                            cropRatio=0.875      
-                            # Crop scale ratio jitter type
-                            jitterType=UniRatio  
-                        ]:[
-                            type="Scale"
-                            width=224
-                            height=224
-                            channels=3
-                            # Interpolation to use when scaling image to width x height size.
-                            interpolations=Linear 
-                        ]:[
-                            type="Mean"
-                            # Stores mean values for each pixel in OpenCV matrix XML format.
-                            meanFile=$ConfigDir$/ImageNet1K_mean.xml 
-                        ]:[ 
-                            type="Transpose"
-                        ]
+    # Description of input streams
+    input=[
+            features=[
+                transforms=[
+                    [
+                        type="Crop"        
+                        # Possible values: Center, Random. Default: Center                                                            
+                        cropType=Random
+                        # Crop scale ratio.                            
+                        cropRatio=0.875      
+                        # Crop scale ratio jitter type
+                        jitterType=UniRatio  
+                    ]:[
+                        type="Scale"
+                        width=224
+                        height=224
+                        channels=3
+                        # Interpolation to use when scaling image to width x height size.
+                        interpolations=Linear 
+                    ]:[
+                        type="Mean"
+                        # Stores mean values for each pixel in OpenCV matrix XML format.
+                        meanFile=$ConfigDir$/ImageNet1K_mean.xml 
+                    ]:[ 
+                        type="Transpose"
                     ]
                 ]
-                labels=[
-                    labelDim=1000
-                ]
+            ]
+            labels=[
+                labelDim=1000
             ]
         ]
     ]
-]
+]]
 ```
 In this configuration four transforms are applied to the input stream "features". Initially, the image data deserializer produces sequences consisting of a single image in HWC representation. 
 After that the ordered list of transforms is applied to the image: firstly the *Crop* transform, followed by *Scale* and *Mean*. The last transformation is *Transpose* that changes the image layout from HWC to CHW.
 
 Currently the following transforms are implemented. For their detailed description please see [ImageReader](./Image-reader#crop-transform).
+
 | Transform type | Module |
 | -------------- | ------ |
 | Crop | ImageReader |
@@ -173,7 +172,7 @@ Currently the following transforms are implemented. For their detailed descripti
 
 # New Reader Configuration Format Description
 
-A reader configuration section to compose several data deserializers looks as follows:
+A reader configuration section to compose several data deserializers looks like follows:
 ```
 reader = [
     randomize=true|false
@@ -236,12 +235,12 @@ Transform configuration identifies the transform type and any transform-specific
 | `verbosity` | No | Integer | `0`, `1`, `2`| Verbosity level, controls the diagnostic output of different components (Randomizer, Deserializer, Bundler, etc.) |
 | `randomize` | No | `true`, `false` | `true` | Specifies whether the input should be randomized. Randomization method is identical to blockRandomize of the HTKMLFReader. |
 | `randomizationWindow` | No | Integer | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
-| `frameMode` | No | Boolean | `false` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
-| `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`. |
 | `truncationLength` | If `truncated` is set | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
 | `checkData` | No | Boolean | `true` | Whether to filter out/check sequence validity between different deserializers |
 | `multiThreadedDeserialization` | No | Boolean | `false` | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers. |
 | `useLegacyRandomization` | No | Boolean | `false` | When set, uses `rand()` and custom shuffle function, otherwise `std::mt19937` and `std::shuffle` |
+| `frameMode` | No | Boolean | `false` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
+| `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`. |
 
 <a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to `false`.
 
