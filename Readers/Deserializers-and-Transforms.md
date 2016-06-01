@@ -99,8 +99,9 @@ and `mlf` files). In case when you need another stream of different format, you 
 so please make sure that CompositeDataReader.dll/.so is located in the same directory as CNTK executable.*
 
 Currently CNTK supports the following deserializers:
-| Deserializer type | Module    | Description     |
-| ----------------- | --------- | --------------- |
+
+| Deserializer type | Module | Description |
+| ----------------- | ------ | ----------- |
 | HTKDataDeserializer | ExperimentalHTKMLFReader | Deserializer for HTK files |
 | MLFDataDeserializer | ExperimentalHTKMLFReader | Deserializer for MLF files |
 | ImageDataDeserializer | ImageReader | Deserializer for images that uses OpenCV |
