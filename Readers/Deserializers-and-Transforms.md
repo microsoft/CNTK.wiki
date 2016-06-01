@@ -45,10 +45,12 @@ Let's have a look at the following fragment of configuration for the *HTKMLFRead
 This fragment of configuration declares a reader that produces two streams of data with names `"features"` and `"labels"`. It takes as input two types of files:
 * a list of feature files known in HTK parlance as an `scp` file (“script” file)
 * a label file known as `mlf`  file (“model label file”)
-In the above configuration fragment there are no explicit entities that would define how scp or mlf formats are deserialized. Everything is encapsulated in the *HTKMLFReader*. 
+
+In the above configuration fragment there are no explicit entities that would define how `scp` or `mlf` formats are deserialized. Everything is encapsulated in the *HTKMLFReader*. 
 So if you need to expose yet another input stream of different data format together with `scp` and `mlf`, you would need to change *HTKMLFReader* and add support there.
 
-To increase composability and reuse, the corresponding *new* configuration explicitly defines deserializers and inputs they produce:
+To increase composability and reuse, the *new* configuration for the same input explicitly defines deserializers and input streams they produce:
+```
     reader = [
         verbosity = 0
         randomize = true
@@ -56,8 +58,10 @@ To increase composability and reuse, the corresponding *new* configuration expli
         # A list of deserializers the reader uses.
         deserializers = [
             [   
-                type = "HTKDataDeserializer"           # Type of deserializer, in this case the one that knows how to deserialize htk feature files.
-                module = "ExperimentalHTKMLFReader"    # Module (.dll or .so) where this deserializer is implemented
+                # Type of deserializer, in this case the one that knows how to deserialize htk feature files.
+                type = "HTKDataDeserializer"           
+                # Module (.dll or .so) where this deserializer is implemented
+                module = "ExperimentalHTKMLFReader"    
 
                 # Description of input streams the deserializer provides, can be one or many, 
                 # depending on a particular deserializer implementation
@@ -70,7 +74,8 @@ To increase composability and reuse, the corresponding *new* configuration expli
                 ]
             ]:
             [
-                type = "MLFDataDeserializer"           # Type of deserializer, in this case the one that knows how to deserialize mlf files.
+                # Type of deserializer, in this case the one that knows how to deserialize mlf files.
+                type = "MLFDataDeserializer"           
                 module = "ExperimentalHTKMLFReader"
                 input = [
                     labels = [
@@ -82,8 +87,9 @@ To increase composability and reuse, the corresponding *new* configuration expli
             ]
         ]
     ]
+```
 
-Sequences produces by `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp` 
+Sequences produced by `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp` 
 and `mlf` files). In case when you need another stream of different format, you can simply add the corresponding deserializer to the configuration.
 
 **NOTE**: *Currently, both old and new reader configurations are supported. In case when "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader", 
