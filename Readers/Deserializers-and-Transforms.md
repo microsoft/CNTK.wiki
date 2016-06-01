@@ -1,22 +1,24 @@
-# Deserializers and Transforms
-Starting from version 1.5, CNTK is moving away from the monolitic readers towards a more composable model that allows you to specify 
+Starting from version 1.5, CNTK is moving away from the monolitic reader design towards a more composable model that allows you to specify 
 and compose input data of different formats. 
 
 Before, each and every reader was responsible for different aspects of data reading, including but not limited to:
-* Prefetching of bigger IO chunks into memory
-* Reading/deserializing the data from chunks into in-memory representation
+* Deserialization of the data from external storage into in-memory representation
 * Randomization of the whole corpus
-* Different transformations of input sequences/samples (i.e. Crop or Mean for images)
+* Different transformations of input sequences/samples (i.e. cropping or scaling of images)
 * Creation of minibatches for different modes (i.e. frame, sequence or truncated BPTT) with a layout that can be consumed by GPU 
-* Prefetching of minibatches
+* Prefetch on the level of minibatches and IO chunks
 
-In version 1.5, the major pieces of the above functionality were factored out and moved to core CNTK to be shared between different readers. It also introduced two main abstractions 
-that can be extended to support new input formats:
-* deserializer - it is responsible for deserialization of input from disk into in-memory sequences
-* transform - it transforms a input sequence into an output sequence
+In version 1.5, the major pieces of the above functionality were factored out and moved to core CNTK to be shared between different readers. This version also introduces two main abstractions 
+that can be extended in order to support new data formats:
+* a **deserializer** - it is responsible for deserialization of input from external storage into in-memory sequences
+* a **transform** - it transforms a input sequence into an output sequence
+
+In the sections below we discuss these abstractions in more detail.
 
 # Deserializers
-Let's have a look at the following fragment of configuration for the HTKMLFReader from LSTM/FullUtterance test:
+Let's have a look at the following fragment of configuration for the *HTKMLFReader* from *LSTM/FullUtterance* test:
+```
+    ...
     reader = [
         readerType = "HTKMLFReader"
         readMethod = "blockRandomize"
@@ -38,6 +40,7 @@ Let's have a look at the following fragment of configuration for the HTKMLFReade
             labelType = "category"
         ]
     ]
+```
 
 This fragment of configuration declares a reader that produces two streams of data with names "features" and "labels". It takes as input two types of files, a list of feature files 
 known in HTK parlance as an  scp  file (“script” file), a label file known as  mlf  file (“model label file”) and an archive file. As you can see there are no explicit entities
