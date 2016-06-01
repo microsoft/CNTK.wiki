@@ -16,7 +16,7 @@ that can be extended in order to support new data formats:
 In the next sections we discuss these abstractions in more detail.
 
 # Deserializers
-Let's have a look at the following fragment of configuration for the *HTKMLFReader* from *LSTM/FullUtterance* test:
+Let's have a look at the following fragment of configuration for the *HTKMLFReader* from the end-to-end *LSTM/FullUtterance* test:
 ```
     ...
     reader = [
@@ -42,12 +42,13 @@ Let's have a look at the following fragment of configuration for the *HTKMLFRead
     ]
 ```
 
-This fragment of configuration declares a reader that produces two streams of data with names `"features"` and `"labels"`. It takes as input two types of files, a list of feature files 
-known in HTK parlance as an  scp  file (“script” file), a label file known as  mlf  file (“model label file”) and an archive file. As you can see there are no explicit entities
-that would define how scp or mlf formats are deserialized. So if you need to support some other input stream of different format together with scp/mlf you would need to change
-HTKMLFReader and add support there.
+This fragment of configuration declares a reader that produces two streams of data with names `"features"` and `"labels"`. It takes as input two types of files:
+* a list of feature files known in HTK parlance as an `scp` file (“script” file)
+* a label file known as `mlf`  file (“model label file”)
+In the above configuration fragment there are no explicit entities that would define how scp or mlf formats are deserialized. Everything is encapsulated in the *HTKMLFReader*. 
+So if you need to expose yet another input stream of different data format together with `scp` and `mlf`, you would need to change *HTKMLFReader* and add support there.
 
-The corresponding new configuration explicitly defines the deserializers and inputs they produce:
+To increase composability and reuse, the corresponding *new* configuration explicitly defines deserializers and inputs they produce:
     reader = [
         verbosity = 0
         randomize = true
@@ -82,10 +83,11 @@ The corresponding new configuration explicitly defines the deserializers and inp
         ]
     ]
 
-The sequences produces by mlf and htk deserializers are combined based on their logical key which is a string that uniquely identifies a speech utterance and present in both scp 
-and mlf files. In case when you need another htk (or other) stream, you can add the corresponding deserializer to the list of deserializers.
-(Currently, both old and new reader configurations are supported. In case when "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader", 
-so please make sure that CompositeDataReader.dll/.so is located in the same directory as CNTK executable.)
+Sequences produces by `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp` 
+and `mlf` files). In case when you need another stream of different format, you can simply add the corresponding deserializer to the configuration.
+
+**NOTE**: *Currently, both old and new reader configurations are supported. In case when "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader", 
+so please make sure that CompositeDataReader.dll/.so is located in the same directory as CNTK executable.*
 
 Currently the following deserializers are implemented:
 | Deserializer type | Module    | Description     |
