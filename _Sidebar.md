@@ -47,7 +47,7 @@
 * [[LM sequence reader]]
 * [[LU sequence reader]]
 * [[Image reader]]
-* [Composite Data Reader](./CompositeDataReader)
+* [Deserializers and Transforms](./Deserializers-and-Transforms)
 
 
 **Advanced topics**
