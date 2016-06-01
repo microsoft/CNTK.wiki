@@ -11,7 +11,7 @@ Before, each and every reader was responsible for different aspects of data read
 In version 1.5, the major pieces of the above functionality were factored out and moved to core CNTK to be shared between different readers. This version also introduces two main abstractions 
 that can be extended in order to support new data formats:
 * **deserializer** - it is responsible for deserialization of input from external storage into in-memory sequences
-* **transform** - it transforms a input sequence into an output sequence
+* **transform** - it transforms an input sequence into an output sequence
 
 In the next sections we discuss these abstractions in more detail.
 
@@ -58,13 +58,15 @@ To increase composability and reuse, the *new* configuration for the same input 
         # A list of deserializers the reader uses.
         deserializers = [
             [   
-                # Type of deserializer, in this case the one that knows how to deserialize htk feature files.
+                # Type of deserializer, in this case the one that knows 
+                # how to deserialize htk feature files.
                 type = "HTKDataDeserializer"           
                 # Module (.dll or .so) where this deserializer is implemented
                 module = "ExperimentalHTKMLFReader"    
 
-                # Description of input streams the deserializer provides, can be one or many, 
-                # depending on a particular deserializer implementation
+                # Description of input streams the deserializer provides, 
+                # can be one or many, depending on a particular 
+                # deserializer implementation
                 input = [
                     # Description of a particular input stream
                     features = [
@@ -74,7 +76,8 @@ To increase composability and reuse, the *new* configuration for the same input 
                 ]
             ]:
             [
-                # Type of deserializer, in this case the one that knows how to deserialize mlf files.
+                # Type of deserializer, in this case the one 
+                # that knows how to deserialize mlf files.
                 type = "MLFDataDeserializer"           
                 module = "ExperimentalHTKMLFReader"
                 input = [
@@ -95,19 +98,19 @@ and `mlf` files). In case when you need another stream of different format, you 
 **NOTE**: *Currently, both old and new reader configurations are supported. In case when "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader", 
 so please make sure that CompositeDataReader.dll/.so is located in the same directory as CNTK executable.*
 
-Currently the following deserializers are implemented:
+Currently CNTK supports the following deserializers:
 | Deserializer type | Module    | Description     |
-|:------------------|:---------:|-----------------|
+|-------------------|-----------|-----------------|
 | HTKDataDeserializer | ExperimentalHTKMLFReader | Deserializer for HTK files |
 | MLFDataDeserializer | ExperimentalHTKMLFReader | Deserializer for MLF files |
 | ImageDataDeserializer | ImageReader | Deserializer for images that uses OpenCV |
 | CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for cntk text format files |
 
 # Transforms
-Transforms are simple abstraction that take a sequence as an input, performs some transformation of samples in the sequence and returns the output sequence. Transforms can be configured
-on per input basis. The typical example of transforms are different transformations of images such as crop, scale or transpose.
+A transform is a simple abstraction that take a sequence as an input, performs some transformation of samples in the sequence and returns the output sequence. A typical example of transforms are different transformations of images such as crop, scale or transpose.
+Transforms can be configured on per input basis. 
 
-Let's have a look how transforms can be applied to the input (the config is taken from the End2End/Image/AlexNet test):
+Let's have a look how transforms can be applied to the input (the config is taken from the *End2End/Image/AlexNet* test):
     deserializers=[
         [   
             type="ImageDataDeserializer"
