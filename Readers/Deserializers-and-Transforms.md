@@ -100,7 +100,7 @@ so please make sure that CompositeDataReader.dll/.so is located in the same dire
 
 Currently CNTK supports the following deserializers:
 | Deserializer type | Module    | Description     |
-|-------------------|-----------|-----------------|
+| ----------------- | --------- | --------------- |
 | HTKDataDeserializer | ExperimentalHTKMLFReader | Deserializer for HTK files |
 | MLFDataDeserializer | ExperimentalHTKMLFReader | Deserializer for MLF files |
 | ImageDataDeserializer | ImageReader | Deserializer for images that uses OpenCV |
