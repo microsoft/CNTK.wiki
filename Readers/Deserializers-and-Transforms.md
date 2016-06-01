@@ -18,28 +18,28 @@ In the next sections we discuss these abstractions in more detail.
 # Deserializers
 Let's have a look at the following fragment of configuration for the *HTKMLFReader* from the end-to-end *LSTM/FullUtterance* test:
 ```
-    ...
-    reader = [
-        readerType = "HTKMLFReader"
-        readMethod = "blockRandomize"
-        nbruttsineachrecurrentiter = 32
-        randomize = "auto"
-        verbosity = 0
+...
+reader = [
+    readerType = "HTKMLFReader"
+    readMethod = "blockRandomize"
+    nbruttsineachrecurrentiter = 32
+    randomize = "auto"
+    verbosity = 0
 
-        features = [
-            dim = 363
-            type = "real"
-            scpFile = "$DataDir$/glob_0000.scp"
-        ]
-
-        labels = [
-            mlfFile = "$DataDir$/glob_0000.mlf"
-            labelMappingFile = "$DataDir$/state.list"
-          
-            labelDim = 132
-            labelType = "category"
-        ]
+    features = [
+        dim = 363
+        type = "real"
+        scpFile = "$DataDir$/glob_0000.scp"
     ]
+
+    labels = [
+        mlfFile = "$DataDir$/glob_0000.mlf"
+        labelMappingFile = "$DataDir$/state.list"
+      
+        labelDim = 132
+        labelType = "category"
+    ]
+]
 ```
 
 This fragment of configuration declares a reader that produces two streams of data with names `"features"` and `"labels"`. It takes as input two types of files:
@@ -51,54 +51,54 @@ So if you need to expose yet another input stream of different data format toget
 
 To increase composability and reuse, the *new* configuration for the same input explicitly defines deserializers and input streams they produce:
 ```
-    reader = [
-        verbosity = 0
-        randomize = true
+reader = [
+    verbosity = 0
+    randomize = true
 
-        # A list of deserializers the reader uses.
-        deserializers = [
-            [   
-                # Type of deserializer, in this case the one that knows 
-                # how to deserialize htk feature files.
-                type = "HTKDataDeserializer"           
-                # Module (.dll or .so) where this deserializer is implemented
-                module = "ExperimentalHTKMLFReader"    
+    # A list of deserializers the reader uses.
+    deserializers = [
+        [   
+            # Type of deserializer, in this case the one that knows 
+            # how to deserialize htk feature files.
+            type = "HTKDataDeserializer"           
+            # Module (.dll or .so) where this deserializer is implemented
+            module = "ExperimentalHTKMLFReader"    
 
-                # Description of input streams the deserializer provides, 
-                # can be one or many, depending on a particular 
-                # deserializer implementation
-                input = [
-                    # Description of a particular input stream
-                    features = [
-                        dim = 363
-                        scpFile = "$DataDir$/glob_0000.scp"
-                    ]
+            # Description of input streams the deserializer provides, 
+            # can be one or many, depending on a particular 
+            # deserializer implementation
+            input = [
+                # Description of a particular input stream
+                features = [
+                    dim = 363
+                    scpFile = "$DataDir$/glob_0000.scp"
                 ]
-            ]:
-            [
-                # Type of deserializer, in this case the one 
-                # that knows how to deserialize mlf files.
-                type = "MLFDataDeserializer"           
-                module = "ExperimentalHTKMLFReader"
-                input = [
-                    labels = [
-                        dim = 132
-                        mlfFile = "$DataDir$/glob_0000.mlf"
-                        labelMappingFile = "$DataDir$/state.list"
-                    ]
+            ]
+        ]:
+        [
+            # Type of deserializer, in this case the one 
+            # that knows how to deserialize mlf files.
+            type = "MLFDataDeserializer"           
+            module = "ExperimentalHTKMLFReader"
+            input = [
+                labels = [
+                    dim = 132
+                    mlfFile = "$DataDir$/glob_0000.mlf"
+                    labelMappingFile = "$DataDir$/state.list"
                 ]
             ]
         ]
     ]
+]
 ```
 
 Sequences produced by `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp` 
 and `mlf` files). In case when you need another stream of different format, you can simply add the corresponding deserializer to the configuration.
 
 **NOTE**: *Currently, both old and new reader configurations are supported. In case when "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader", 
-so please make sure that CompositeDataReader.dll/.so is located in the same directory as CNTK executable.*
+so please make sure that CompositeDataReader(.dll|.so) is located in the same directory as CNTK executable.*
 
-Currently CNTK supports the following deserializers:
+Currently CNTK supports the below deserializers:
 
 | Deserializer type | Module | Description |
 | ----------------- | ------ | ----------- |
@@ -107,55 +107,59 @@ Currently CNTK supports the following deserializers:
 | ImageDataDeserializer | ImageReader | Deserializer for images that uses OpenCV |
 | CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for cntk text format files |
 
+Please refer to the tables [below](./Deserializers-and-Transforms#configuration-options) for the full description of the configuration parameters.
+
 # Transforms
-A transform is a simple abstraction that take a sequence as an input, performs some transformation of samples in the sequence and returns the output sequence. A typical example of transforms are different transformations of images such as crop, scale or transpose.
+A transform is a simple abstraction that take a sequence as an input, performs some transformation of samples in the sequence and returns the output sequence. Typical examples of transforms are different transformations of images such as crop, scale or transpose.
 Transforms can be configured on per input basis. 
 
 Let's have a look how transforms can be applied to the input (the config is taken from the *End2End/Image/AlexNet* test):
-    deserializers=[
-        [   
-            type="ImageDataDeserializer"
-            module="ImageReader"
+```
+deserializers=[
+    [   
+        type="ImageDataDeserializer"
+        module="ImageReader"
 
-            # Map file which maps images to labels
-            file=$ConfigDir$/train_map.txt
+        # Map file which maps images to labels
+        file=$ConfigDir$/train_map.txt
 
-            # Description of input streams
-            input=[
-                    features=[
-                        transforms=[
-                            [
-                                type="Crop"                                
-                                cropType="Random"    # Possible values: Center, Random. Default: Center                                
-                                cropRatio=0.875      # Crop scale ratio.
-                                jitterType=UniRatio  # Crop scale ratio jitter type.
-                            ]:[
-                                type="Scale"
-                                width=224
-                                height=224
-                                channels=3
-                                interpolations=Linear # Interpolation to use when scaling image to width x height size.
-                            ]:[
-                                type="Mean"
-                                meanFile=$ConfigDir$/ImageNet1K_mean.xml # Stores mean values for each pixel in OpenCV matrix XML format.
-                            ]:[ 
-                                type="Transpose"
-                            ]
+        # Description of input streams
+        input=[
+                features=[
+                    transforms=[
+                        [
+                            type="Crop"                                
+                            cropType=Random    # Possible values: Center, Random. Default: Center                                
+                            cropRatio=0.875      # Crop scale ratio.
+                            jitterType=UniRatio  # Crop scale ratio jitter type.
+                        ]:[
+                            type="Scale"
+                            width=224
+                            height=224
+                            channels=3
+                            interpolations=Linear # Interpolation to use when scaling image to width x height size.
+                        ]:[
+                            type="Mean"
+                            meanFile=$ConfigDir$/ImageNet1K_mean.xml # Stores mean values for each pixel in OpenCV matrix XML format.
+                        ]:[ 
+                            type="Transpose"
                         ]
                     ]
-                    labels=[
-                        labelDim=1000
-                    ]
+                ]
+                labels=[
+                    labelDim=1000
                 ]
             ]
         ]
+    ]
+]
+```
+In this configuration four transforms are applied to the input stream "features". Initially, the image data deserializer produces sequences consisting of a single image in HWC representation. 
+After that the ordered list of transforms is applied to the image: firstly the *Crop* transform, followed by *Scale* and *Mean*. The last transformation is *Transpose* that changes the image layout from HWC to CHW.
 
-In the sample four transforms are applied to the input stream "features". Transforms are ordered, so in the above case the data deserializer will be producing sequences consisting of a single 
-image in HWC representation. To this image firstly the Crop transform is applied followed by Scale and Mean. The last transformation is Transpose that changes the image layout from HWC to CHW.
-
-Currently the following transforms are implemented. For their detailed description please see ImageReader.
-| Transform type | Module    |
-|:------------------|:---------:|
+Currently the following transforms are implemented. For their detailed description please see [ImageReader](./Image-reader#crop-transform).
+| Transform type | Module |
+| -------------- | ------ |
 | Crop | ImageReader |
 | Scale | ImageReader |
 | Color | ImageReader |
@@ -165,63 +169,65 @@ Currently the following transforms are implemented. For their detailed descripti
 # New Reader Configuration Format Description
 
 A reader configuration section to compose several data deserializers looks as follows:
-
-    reader = [
-        randomize=true | false
-        verbosity=0|1|2
-        deserializers=[
-            [<deserializerConfiguration1>]:
-            [<deserializerConfiguration2>]:
-            ...
-            [<deserializerConfigurationN>]
-        ]
+```
+reader = [
+    randomize=true|false
+    verbosity=0|1|2
+    ...
+    
+    deserializers=[
+        [<deserializerConfiguration1>]:
+        [<deserializerConfiguration2>]:
+        ...
+        [<deserializerConfigurationN>]
     ]
-
+]
+```
 Each deserializer configuration is specified as:
+```
+[   
+    module="<readerModuleName>"   # Name of the external module (.dll or .so) where this particular deserializer is implemented
+    type="<deserializerType>"     # The type of the deserializer
 
-    [   
-        module="<readerModuleName>"   # Name of the external module (.dll or .so) where this particular deserializer is implemented
-        type="<deserializerType>"     # The type of the deserializer
+    # There could be more deserializer-specific options in this section
 
-        # There could be more deserializer-specific options in this section
-
-        # Date deserializer input - describes a set of streams this deserializer produces.
-        # It can be one (as in HTK) or many (as in CNTKTextFormat)
-        input=[
-            # The name of the input should correspond to the name of the corresponding input node
-            InputName1=[<inputConfiguration>]
-            InputName2=[<inputConfiguration>]
-            ...
-        ]
+    # Date deserializer input - describes a set of streams this deserializer produces.
+    # It can be one (as in HTK) or many (as in CNTKTextFormat)
+    input=[
+        # The name of the input should correspond to the name of the corresponding input node
+        InputName1=[<inputConfiguration>]
+        InputName2=[<inputConfiguration>]
+        ...
     ]
+]
+```
+An input configuration contains input-specific options and, optionally, an ordered list of transforms that should be applied to the input:
+```
+[
+    # Per-input data deserializer-specific options
 
-An input configuration contains input-specific options and, optionally, a list of transforms that should be applied to the input:
-
-    [
-        # Per-input data deserializer-specific options
-
-        # Optionally a pipeline of transformations, to be implemented by data deserializer's reader module:
-        transforms=[
-           [<transformationConfiguration1>]:
-           [<transformationConfiguration2>]:
-           ...
-           [<transformationConfigurationN>]
-        ]
+    # Optionally a pipeline of transformations, to be implemented by data deserializer's reader module:
+    transforms=[
+       [<transformationConfiguration1>]:
+       [<transformationConfiguration2>]:
+       ...
+       [<transformationConfigurationN>]
     ]
-
+]
+```
 Transform configuration identifies the transform type and any transform-specific options:
-
-    [
-        type="<transformName>"
-        # Transform-specific options
-    ]
-
+```
+[
+    type="<transformName>"
+    # Transform-specific options
+]
+```
 ## Configuration Options
 
-### General
+### General Reader Configuration
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
-|:----------|:---------:|-----------------|---------------|-------------|
+| --------- | --------- | --------------- | ------------- | ----------- |
 | `verbosity` | No | Integer | `0`, `1`, `2`| Verbosity level, controls the diagnostic output of different components (Randomizer, Deserializer, Bundler, etc.) |
 | `randomize` | No | `true`, `false` | `true` | Specifies whether the input should be randomized. Randomization method is identical to blockRandomize of the HTKMLFReader. |
 | `randomizationWindow` | No | Integer | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
@@ -237,42 +243,38 @@ Transform configuration identifies the transform type and any transform-specific
 ### General Deserializer Configuration
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
-|:----------|:---------:|-----------------|---------------|-------------|
+| --------- | --------- | --------------- | ------------- | ----------- |
 | `module` | Yes | Reader module name | | Specifies the reader module (DLL / SO) implementing the data deserializer |
 | `type` | Yes | Deserializer name | | Specifies a data deserializer exposed by the given reader module |
 
 ### General Transform Configuration
 
 | Parameter | Mandatory | Accepted values | Default value | Description |
-|:----------|:---------:|-----------------|---------------|-------------|
+| --------- | --------- |-----------------|---------------|-------------|
 | `type` | Yes | Transform name | | Specifies a transform name exposed by the reader module implementing the data deserializer |
 
 ### HTKDataDeserializer options
 
-scpFile : a list of files to be processed. The files should be HTK compatible files and can be only in “archive” format. The details of using an archive are described in HTKMLFReader
-dim : an integer that specifies the full feature vector dimension with the desired context window. For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792. Note that only symmetric context windows are supported
+* `scpFile` : a list of files to be processed. The files should be HTK compatible files and can be only in “archive” format. The details of using an archive are described in HTKMLFReader
+* `dim` : an integer that specifies the full feature vector dimension with the desired context window. For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792. Note that only symmetric context windows are supported
 
 ### MLFDataDeserializer options
 
-mlfFile : an HTK-style  mlf  file that contains the labels for all utterances specified in the  scp  file
-dim : the total cardinality of the label set.
-labelMappingFile : a list of all the labels seen in the  mlf  file
+* `mlfFile` : an HTK-style  mlf  file that contains the labels for all utterances specified in the  scp  file
+* `dim` : the total cardinality of the label set.
+* `labelMappingFile` : a list of all the labels seen in the  mlf  file
 
 ### CNTKTextFormatDeserializer options
 
-Same options that can be used with CNTKTextFormatReader
+Same options that can be used with [CNTKTextFormatReader](./CNTKTextFormat-Reader)
 
 ### ImageDataDeserializer options
-Similar to the ImageReader
-file : a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc) and 0-based label.
 
-# Reader Modules with Composition and Transformation Support
+* `file` : a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc) and 0-based label.
 
-* [[Image Reader]] (module: `ImageReader`) exposes the data deserializer `ImageDataDeserializer` and transforms `Crop`, `Scale`, `Color`, `Intensity`, `Mean`, and `Transpose`.
-* [[ExperimentalHTKMLF Reader]] (module `ExperimentalHTKMLFReader`) exposes the data deserializers `HTKDataDeserializer` and `MLFDataDeserializer`.
-* [CNTK Text Format Reader](./CNTKTextFormat-Reader) (module `CNTKTextFormatReader`) exposes the data deserializer `CNTKTextFormatDeserializer`.
+For more information please see [ImageReader](./Image-reader)
 
-# Examples Configurations and Tests
+# Examples of Configurations and Tests
 
 You will find complete network definitions and the corresponding data set examples in the CNTK Repository. There you will also find Unit and End-to-End Tests that uss deserializers, i.e.
 * https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Speech/ExperimentalHtkmlfReader/LSTM/FullUtterance
