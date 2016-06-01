@@ -128,19 +128,24 @@ deserializers=[
                 features=[
                     transforms=[
                         [
-                            type="Crop"                                
-                            cropType=Random    # Possible values: Center, Random. Default: Center                                
-                            cropRatio=0.875      # Crop scale ratio.
-                            jitterType=UniRatio  # Crop scale ratio jitter type.
+                            type="Crop"        
+                            # Possible values: Center, Random. Default: Center                                                            
+                            cropType=Random
+                            # Crop scale ratio.                            
+                            cropRatio=0.875      
+                            # Crop scale ratio jitter type
+                            jitterType=UniRatio  
                         ]:[
                             type="Scale"
                             width=224
                             height=224
                             channels=3
-                            interpolations=Linear # Interpolation to use when scaling image to width x height size.
+                            # Interpolation to use when scaling image to width x height size.
+                            interpolations=Linear 
                         ]:[
                             type="Mean"
-                            meanFile=$ConfigDir$/ImageNet1K_mean.xml # Stores mean values for each pixel in OpenCV matrix XML format.
+                            # Stores mean values for each pixel in OpenCV matrix XML format.
+                            meanFile=$ConfigDir$/ImageNet1K_mean.xml 
                         ]:[ 
                             type="Transpose"
                         ]
