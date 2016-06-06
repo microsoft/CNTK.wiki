@@ -44,7 +44,7 @@ reader = [
 
 This fragment of configuration declares a reader that produces two streams of data with names `"features"` and `"labels"`. It takes as input two types of files:
 * a list of feature files known in [HTK](http://htk.eng.cam.ac.uk/) parlance as an `scp` file (“script” file)
-* a label file known as `mlf`  file (“model label file”)
+* a label file known as `mlf` file (“model label file”)
 
 In the above configuration fragment there are no explicit entities that would define how `scp` or `mlf` formats are deserialized.
 Everything is encapsulated in the *HTKMLFReader* configuration.
@@ -151,7 +151,9 @@ deserializers = [[
                         # Stores mean values for each pixel in OpenCV matrix XML format.
                         meanFile = "$ConfigDir$/ImageNet1K_mean.xml"
                     ]:[
+                        # Changes the image layout from HWC to CHW
                         type = "Transpose"
+
                     ]
                 ]
             ]
