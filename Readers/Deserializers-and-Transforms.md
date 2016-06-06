@@ -283,7 +283,7 @@ For more information please see [ImageReader](./Image-reader)
 
 # Examples of Configurations and Tests
 
-You will find complete network definitions and the corresponding data set examples in the CNTK Repository. There you will also find Unit and End-to-End Tests that uss deserializers, i.e.
+You will find complete network definitions and the corresponding data set examples in the CNTK Repository. There you will also find Unit and End-to-End Tests that use deserializers, i.e.
 * https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Speech/ExperimentalHtkmlfReader/LSTM/FullUtterance
 * https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Image/AlexNet
 * https://github.com/Microsoft/CNTK/blob/master/Tests/UnitTests/ReaderTests/Config/ImageAndTextReaderSimple_Config.cntk
