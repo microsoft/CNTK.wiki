@@ -1,4 +1,4 @@
-Starting from version 1.5, CNTK is moving away from the monolitic reader design towards a more composable model that allows you to specify 
+Starting from version 1.5, CNTK is moving away from the monolithic reader design towards a more composable model that allows you to specify 
 and compose input data of different formats. 
 
 Before, each and every reader was responsible for different aspects of data reading, including but not limited to:
@@ -43,7 +43,7 @@ reader = [
 ```
 
 This fragment of configuration declares a reader that produces two streams of data with names `"features"` and `"labels"`. It takes as input two types of files:
-* a list of feature files known in HTK parlance as an `scp` file (“script” file)
+* a list of feature files known in [http://htk.eng.cam.ac.uk/](HTK) parlance as an `scp` file (“script” file)
 * a label file known as `mlf`  file (“model label file”)
 
 In the above configuration fragment there are no explicit entities that would define how `scp` or `mlf` formats are deserialized. Everything is encapsulated in the *HTKMLFReader*. 
@@ -92,11 +92,11 @@ reader = [
 ]
 ```
 
-Sequences produced by `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp` 
+The sequences produced by the `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp` 
 and `mlf` files). In case when you need another stream of different format, you can simply add the corresponding deserializer to the configuration.
 
-**NOTE**: *Currently, both old and new reader configurations are supported. In case when "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader", 
-so please make sure that CompositeDataReader(.dll|.so) is located in the same directory as CNTK executable.*
+**NOTE**: *Currently, both old and new reader configurations are supported. In case when the "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader", 
+so please make sure that CompositeDataReader{.dll,.so} is located in the same directory as CNTK executable.*
 
 Currently CNTK supports the below deserializers:
 
@@ -105,7 +105,7 @@ Currently CNTK supports the below deserializers:
 | HTKDataDeserializer | ExperimentalHTKMLFReader | Deserializer for HTK files |
 | MLFDataDeserializer | ExperimentalHTKMLFReader | Deserializer for MLF files |
 | ImageDataDeserializer | ImageReader | Deserializer for images that uses OpenCV |
-| CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for cntk text format files |
+| CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for CNTK text format files |
 
 Please refer to the tables [below](./Deserializers-and-Transforms#configuration-options) for the full description of the configuration parameters.
 
