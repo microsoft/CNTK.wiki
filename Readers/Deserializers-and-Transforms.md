@@ -266,7 +266,7 @@ Transform configuration identifies the transform type and any transform-specific
 
 * `mlfFile`: an HTK-style MLF file that contains the labels for all utterances specified in the SCP file
 * `dim`: the total cardinality of the label set.
-* `labelMappingFile`: a list of all the labels seen in the MLF file
+* `labelMappingFile`: a list of all the labels seen in the MLF file, one per line.
 
 ### CNTKTextFormatDeserializer options
 
