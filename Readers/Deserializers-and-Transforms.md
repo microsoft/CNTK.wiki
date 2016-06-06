@@ -259,14 +259,14 @@ Transform configuration identifies the transform type and any transform-specific
 
 ### HTKDataDeserializer options
 
-* `scpFile` : a list of files to be processed. The files should be HTK compatible files and can be only in “archive” format. The details of using an archive are described in HTKMLFReader
-* `dim` : an integer that specifies the full feature vector dimension with the desired context window. For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792. Note that only symmetric context windows are supported
+* `scpFile`: a list of files to be processed. The files should be HTK compatible files and can be only in “archive” format. The details of using an archive are described in HTKMLFReader
+* `dim`: an integer that specifies the full feature vector dimension with the desired context window. For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792. Note that only symmetric context windows are supported
 
 ### MLFDataDeserializer options
 
-* `mlfFile` : an HTK-style  mlf  file that contains the labels for all utterances specified in the  scp  file
-* `dim` : the total cardinality of the label set.
-* `labelMappingFile` : a list of all the labels seen in the  mlf  file
+* `mlfFile`: an HTK-style MLF file that contains the labels for all utterances specified in the SCP file
+* `dim`: the total cardinality of the label set.
+* `labelMappingFile`: a list of all the labels seen in the MLF file
 
 ### CNTKTextFormatDeserializer options
 
@@ -274,7 +274,7 @@ Same options that can be used with [CNTKTextFormatReader](./CNTKTextFormat-Reade
 
 ### ImageDataDeserializer options
 
-* `file` : a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc) and 0-based label.
+* `file`: a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc) and 0-based label.
 
 For more information please see [ImageReader](./Image-reader)
 
