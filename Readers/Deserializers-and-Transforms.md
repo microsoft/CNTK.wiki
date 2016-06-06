@@ -100,12 +100,12 @@ reader = [
 
 The sequences produced by the `mlf` and `htk` deserializers are combined together based on their logical key
 (which is a string that uniquely identifies a speech utterance and is present in both `scp` and `mlf` files).
-In case you need another stream of different format, you can simply add the corresponding deserializer to the configuration
+When you need another stream of different format, you can simply add the corresponding deserializer to the configuration
 (it is not possible with the HTK feature and HTK MLF deserializers right now to expose more than one input stream each).
 
 **NOTE**:
 *Currently, both old and new reader configurations are supported.
-In case the "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader",
+When the "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader",
 so please make sure that CompositeDataReader module can be loaded
 (on Windows, CompositeDataReader.dll should be located in the same directory as CNTK executable;
 on Linux CompositeDataReader.so should be `lib` folder that sits side-by-side to the `bin` folder containing the CNTK executable).*
