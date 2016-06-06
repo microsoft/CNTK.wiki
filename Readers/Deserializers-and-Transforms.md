@@ -123,7 +123,7 @@ deserializers = [[
     module = "ImageReader"
 
     # Map file which maps images to labels
-    file = $ConfigDir$/train_map.txt
+    file = "$ConfigDir$/train_map.txt"
 
     # Description of input streams
     input = [
@@ -132,22 +132,22 @@ deserializers = [[
                     [
                         type = "Crop"
                         # Possible values: Center, Random. Default: Center
-                        cropType = Random
+                        cropType = "Random"
                         # Crop scale ratio.
                         cropRatio = 0.875
                         # Crop scale ratio jitter type
-                        jitterType = UniRatio
+                        jitterType = "UniRatio"
                     ]:[
                         type = "Scale"
                         width = 224
                         height = 224
                         channels = 3
                         # Interpolation to use when scaling image to width x height size.
-                        interpolations = Linear
+                        interpolations = "Linear"
                     ]:[
                         type = "Mean"
                         # Stores mean values for each pixel in OpenCV matrix XML format.
-                        meanFile = $ConfigDir$/ImageNet1K_mean.xml
+                        meanFile = "$ConfigDir$/ImageNet1K_mean.xml"
                     ]:[
                         type = "Transpose"
                     ]
