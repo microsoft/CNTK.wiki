@@ -100,12 +100,12 @@ so please make sure that CompositeDataReader{.dll,.so} is located in the same di
 
 Currently CNTK supports the below deserializers:
 
-| Deserializer type | Module | Description |
-| ----------------- | ------ | ----------- |
-| HTKDataDeserializer | ExperimentalHTKMLFReader | Deserializer for HTK files |
-| MLFDataDeserializer | ExperimentalHTKMLFReader | Deserializer for MLF files |
-| ImageDataDeserializer | ImageReader | Deserializer for images that uses OpenCV |
-| CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for CNTK text format files |
+| Deserializer type          | Module                   | Description                              |
+| -----------------          | ------                   | -----------                              |
+| HTKDataDeserializer        | ExperimentalHTKMLFReader | Deserializer for HTK files               |
+| MLFDataDeserializer        | ExperimentalHTKMLFReader | Deserializer for MLF files               |
+| ImageDataDeserializer      | ImageReader              | Deserializer for images that uses OpenCV |
+| CNTKTextFormatDeserializer | CNTKTextFormatReader     | Deserializer for CNTK text format files  |
 
 Please refer to the tables [below](./Deserializers-and-Transforms#configuration-options) for the full description of the configuration parameters.
 
@@ -162,13 +162,13 @@ After that the ordered list of transforms is applied to the image: firstly the *
 
 Currently the following transforms are implemented. For their detailed description please see [ImageReader](./Image-reader#crop-transform).
 
-| Transform type | Module |
-| -------------- | ------ |
-| Crop | ImageReader |
-| Scale | ImageReader |
-| Color | ImageReader |
-| Mean | ImageReader |
-| Transpose | ImageReader |
+| Transform type | Module      |
+| -------------- | ------      |
+| Crop           | ImageReader |
+| Scale          | ImageReader |
+| Color          | ImageReader |
+| Mean           | ImageReader |
+| Transpose      | ImageReader |
 
 # New Reader Configuration Format Description
 
@@ -230,32 +230,32 @@ Transform configuration identifies the transform type and any transform-specific
 
 ### General Reader Configuration
 
-| Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- | --------- | --------------- | ------------- | ----------- |
-| `verbosity` | No | Integer | `0`, `1`, `2`| Verbosity level, controls the diagnostic output of different components (Randomizer, Deserializer, Bundler, etc.) |
-| `randomize` | No | `true`, `false` | `true` | Specifies whether the input should be randomized. Randomization method is identical to blockRandomize of the HTKMLFReader. |
-| `randomizationWindow` | No | Integer | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup> |
-| `truncationLength` | If `truncated` is set | Positive integer | | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`. |
-| `checkData` | No | Boolean | `true` | Whether to filter out/check sequence validity between different deserializers |
-| `multiThreadedDeserialization` | No | Boolean | `false` | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers. |
-| `useLegacyRandomization` | No | Boolean | `false` | When set, uses `rand()` and custom shuffle function, otherwise `std::mt19937` and `std::shuffle` |
-| `frameMode` | No | Boolean | `false` | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
-| `truncated` | No | Boolean | `false` | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`. |
+| Parameter                      | Mandatory             | Accepted values  | Default value       | Description                                                                                                                                                             |
+| ---------                      | ---------             | ---------------  | -------------       | -----------                                                                                                                                                             |
+| `verbosity`                    | No                    | Integer          | `0`, `1`, `2`       | Verbosity level, controls the diagnostic output of different components (Randomizer, Deserializer, Bundler, etc.)                                                       |
+| `randomize`                    | No                    | `true`, `false`  | `true`              | Specifies whether the input should be randomized. Randomization method is identical to blockRandomize of the HTKMLFReader.                                              |
+| `randomizationWindow`          | No                    | Integer          | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup>                                                                                      |
+| `truncationLength`             | If `truncated` is set | Positive integer |                     | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`.                                                                                 |
+| `checkData`                    | No                    | Boolean          | `true`              | Whether to filter out/check sequence validity between different deserializers                                                                                           |
+| `multiThreadedDeserialization` | No                    | Boolean          | `false`             | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers.                                                                    |
+| `useLegacyRandomization`       | No                    | Boolean          | `false`             | When set, uses `rand()` and custom shuffle function, otherwise `std::mt19937` and `std::shuffle`                                                                        |
+| `frameMode`                    | No                    | Boolean          | `false`             | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
+| `truncated`                    | No                    | Boolean          | `false`             | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`.                                                                   |
 
 <a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to `false`.
 
 ### General Deserializer Configuration
 
-| Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- | --------- | --------------- | ------------- | ----------- |
-| `module` | Yes | Reader module name | | Specifies the reader module (DLL / SO) implementing the data deserializer |
-| `type` | Yes | Deserializer name | | Specifies a data deserializer exposed by the given reader module |
+| Parameter | Mandatory | Accepted values    | Default value | Description                                                               |
+| --------- | --------- | ---------------    | ------------- | -----------                                                               |
+| `module`  | Yes       | Reader module name |               | Specifies the reader module (DLL / SO) implementing the data deserializer |
+| `type`    | Yes       | Deserializer name  |               | Specifies a data deserializer exposed by the given reader module          |
 
 ### General Transform Configuration
 
-| Parameter | Mandatory | Accepted values | Default value | Description |
-| --------- | --------- |-----------------|---------------|-------------|
-| `type` | Yes | Transform name | | Specifies a transform name exposed by the reader module implementing the data deserializer |
+| Parameter | Mandatory | Accepted values   | Default value   | Description                                                                                |
+| --------- | --------- | ----------------- | --------------- | -------------                                                                              |
+| `type`    | Yes       | Transform name    |                 | Specifies a transform name exposed by the reader module implementing the data deserializer |
 
 ### HTKDataDeserializer options
 
