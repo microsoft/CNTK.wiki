@@ -61,9 +61,9 @@ reader = [
         [
             # Type of deserializer, in this case the one that knows
             # how to deserialize HTK feature files.
-            type = "HTKDataDeserializer"
+            type = "HTKFeatureDeserializer"
             # Module (.dll or .so) where this deserializer is implemented
-            module = "ExperimentalHTKMLFReader"
+            module = "HTKDeserializer"
 
             # Description of input streams the deserializer provides,
             # can be one or many, depending on a particular
@@ -79,8 +79,8 @@ reader = [
         [
             # Type of deserializer, in this case the one
             # that knows how to deserialize mlf files.
-            type = "MLFDataDeserializer"
-            module = "ExperimentalHTKMLFReader"
+            type = "HTKMLFDeserializer"
+            module = "HTKDeserializer"
             input = [
                 # Description of input stream to feed the Input node named "labels"
                 labels = [
@@ -106,8 +106,8 @@ Currently CNTK supports the below deserializers:
 
 | Deserializer type          | Module                   | Description                              |
 | -----------------          | ------                   | -----------                              |
-| HTKDataDeserializer        | ExperimentalHTKMLFReader | Deserializer for HTK files               |
-| MLFDataDeserializer        | ExperimentalHTKMLFReader | Deserializer for MLF files               |
+| HTKFeatureDeserializer     | HTKDeserializer          | Deserializer for HTK feature files       |
+| HTKMLFDeserializer         | HTKDeserializer          | Deserializer for HTK MLF files           |
 | ImageDataDeserializer      | ImageReader              | Deserializer for images that uses OpenCV |
 | CNTKTextFormatDeserializer | CNTKTextFormatReader     | Deserializer for CNTK text format files  |
 
