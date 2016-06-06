@@ -113,7 +113,7 @@ Please refer to the tables [below](./Deserializers-and-Transforms#configuration-
 A transform is a simple abstraction that take a sequence as an input, performs some transformation of samples in the sequence and returns the output sequence. Typical examples of transforms are different transformations of images such as crop, scale or transpose.
 Transforms can be configured on per input basis. 
 
-Let's have a look how transforms can be applied to the input (the config is taken from the *End2End/Image/AlexNet* test):
+Let's have a look how transforms can be applied to the input (the config is taken from the [Tests/EndToEndTests/Image/AlexNet](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Image/AlexNet) test):
 ```
 deserializers=[[   
     type="ImageDataDeserializer"
