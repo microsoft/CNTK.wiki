@@ -69,7 +69,7 @@ reader = [
             # can be one or many, depending on a particular
             # deserializer implementation
             input = [
-                # Description of a particular input stream
+                # Description of input stream to feed the Input node named "features"
                 features = [
                     dim = 363
                     scpFile = "$DataDir$/glob_0000.scp"
@@ -82,6 +82,7 @@ reader = [
             type = "MLFDataDeserializer"
             module = "ExperimentalHTKMLFReader"
             input = [
+                # Description of input stream to feed the Input node named "labels"
                 labels = [
                     dim = 132
                     mlfFile = "$DataDir$/glob_0000.mlf"
@@ -127,6 +128,7 @@ deserializers = [[
 
     # Description of input streams
     input = [
+            # Description of input stream to feed the Input node named "features"
             features = [
                 transforms = [
                     [
@@ -143,7 +145,7 @@ deserializers = [[
                         height = 224
                         channels = 3
                         # Interpolation to use when scaling image to width x height size.
-                        interpolations = "Linear"
+                        interpolations = "linear"
                     ]:[
                         type = "Mean"
                         # Stores mean values for each pixel in OpenCV matrix XML format.
@@ -153,6 +155,7 @@ deserializers = [[
                     ]
                 ]
             ]
+            # Description of input stream to feed the Input node named "labels"
             labels = [
                 labelDim = 1000
             ]
@@ -201,7 +204,7 @@ Each deserializer configuration is specified as:
     # Date deserializer input - describes a set of streams this deserializer produces.
     # It can be one (as in HTK) or many (as in CNTKTextFormat)
     input = [
-        # The name of the input should correspond to the name of the corresponding input node
+        # Replace 'InputNameN' by the name of the corresponding input node in the network.
         InputName1 = [<inputConfiguration>]
         InputName2 = [<inputConfiguration>]
         ...
