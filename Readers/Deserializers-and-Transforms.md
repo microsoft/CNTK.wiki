@@ -118,43 +118,43 @@ Transforms can be configured on per input basis.
 
 Let's have a look how transforms can be applied to the input (the config is taken from the [Tests/EndToEndTests/Image/AlexNet](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Image/AlexNet) test):
 ```
-deserializers=[[
-    type="ImageDataDeserializer"
-    module="ImageReader"
+deserializers = [[
+    type = "ImageDataDeserializer"
+    module = "ImageReader"
 
     # Map file which maps images to labels
-    file=$ConfigDir$/train_map.txt
+    file = $ConfigDir$/train_map.txt
 
     # Description of input streams
-    input=[
-            features=[
-                transforms=[
+    input = [
+            features = [
+                transforms = [
                     [
-                        type="Crop"
+                        type = "Crop"
                         # Possible values: Center, Random. Default: Center
-                        cropType=Random
+                        cropType = Random
                         # Crop scale ratio.
-                        cropRatio=0.875
+                        cropRatio = 0.875
                         # Crop scale ratio jitter type
-                        jitterType=UniRatio
+                        jitterType = UniRatio
                     ]:[
-                        type="Scale"
-                        width=224
-                        height=224
-                        channels=3
+                        type = "Scale"
+                        width = 224
+                        height = 224
+                        channels = 3
                         # Interpolation to use when scaling image to width x height size.
-                        interpolations=Linear
+                        interpolations = Linear
                     ]:[
-                        type="Mean"
+                        type = "Mean"
                         # Stores mean values for each pixel in OpenCV matrix XML format.
-                        meanFile=$ConfigDir$/ImageNet1K_mean.xml
+                        meanFile = $ConfigDir$/ImageNet1K_mean.xml
                     ]:[
-                        type="Transpose"
+                        type = "Transpose"
                     ]
                 ]
             ]
-            labels=[
-                labelDim=1000
+            labels = [
+                labelDim = 1000
             ]
         ]
     ]
@@ -178,11 +178,11 @@ Currently the following transforms are implemented. For their detailed descripti
 A reader configuration section to compose several data deserializers looks like follows:
 ```
 reader = [
-    randomize=true|false
-    verbosity=0|1|2
+    randomize = true|false
+    verbosity = 0|1|2
     ...
 
-    deserializers=[
+    deserializers = [
         [<deserializerConfiguration1>]:
         [<deserializerConfiguration2>]:
         ...
@@ -193,17 +193,17 @@ reader = [
 Each deserializer configuration is specified as:
 ```
 [
-    module="<readerModuleName>"   # Name of the external module (.dll or .so) where this particular deserializer is implemented
-    type="<deserializerType>"     # The type of the deserializer
+    module = "<readerModuleName>"   # Name of the external module (.dll or .so) where this particular deserializer is implemented
+    type = "<deserializerType>"     # The type of the deserializer
 
     # There could be more deserializer-specific options in this section
 
     # Date deserializer input - describes a set of streams this deserializer produces.
     # It can be one (as in HTK) or many (as in CNTKTextFormat)
-    input=[
+    input = [
         # The name of the input should correspond to the name of the corresponding input node
-        InputName1=[<inputConfiguration>]
-        InputName2=[<inputConfiguration>]
+        InputName1 = [<inputConfiguration>]
+        InputName2 = [<inputConfiguration>]
         ...
     ]
 ]
@@ -214,7 +214,7 @@ An input configuration contains input-specific options and, optionally, an order
     # Per-input data deserializer-specific options
 
     # Optionally a pipeline of transformations, to be implemented by data deserializer's reader module:
-    transforms=[
+    transforms = [
        [<transformationConfiguration1>]:
        [<transformationConfiguration2>]:
        ...
@@ -225,7 +225,7 @@ An input configuration contains input-specific options and, optionally, an order
 Transform configuration identifies the transform type and any transform-specific options:
 ```
 [
-    type="<transformName>"
+    type = "<transformName>"
     # Transform-specific options
 ]
 ```
