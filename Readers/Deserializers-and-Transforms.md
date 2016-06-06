@@ -57,7 +57,7 @@ reader = [
     randomize = true
 
     # A list of deserializers the reader uses.
-    deserializers = [
+    deserializers = (
         [
             # Type of deserializer, in this case the one that knows
             # how to deserialize HTK feature files.
@@ -68,6 +68,7 @@ reader = [
             # Description of input streams the deserializer provides,
             # can be one or many, depending on a particular
             # deserializer implementation
+            # For HTKFeatureDeserializer, just one stream can be described.
             input = [
                 # Description of input stream to feed the Input node named "features"
                 features = [
@@ -81,6 +82,8 @@ reader = [
             # that knows how to deserialize mlf files.
             type = "HTKMLFDeserializer"
             module = "HTKDeserializers"
+            # Description of input streams the deserializer provides,
+            # For HTKMLFDeserializer, just one stream can be described.
             input = [
                 # Description of input stream to feed the Input node named "labels"
                 labels = [
@@ -90,12 +93,14 @@ reader = [
                 ]
             ]
         ]
-    ]
+    )
 ]
 ```
 
 The sequences produced by the `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp`
-and `mlf` files). In case you need another stream of different format, you can simply add the corresponding deserializer to the configuration.
+and `mlf` files).
+In case you need another stream of different format, you can simply add the corresponding deserializer to the configuration
+(it is not possible with the HTK feature and HTK MLF deserializers right now to expose more than one input stream each).
 
 **NOTE**:
 *Currently, both old and new reader configurations are supported.
@@ -119,7 +124,7 @@ Transforms can be configured on per input basis.
 
 Let's have a look how transforms can be applied to the input (the config is taken from the [Tests/EndToEndTests/Image/AlexNet](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Image/AlexNet) test):
 ```
-deserializers = [[
+deserializers = ([
     type = "ImageDeserializer"
     module = "ImageReader"
 
@@ -130,7 +135,7 @@ deserializers = [[
     input = [
             # Description of input stream to feed the Input node named "features"
             features = [
-                transforms = [
+                transforms = (
                     [
                         type = "Crop"
                         # Possible values: Center, Random. Default: Center
@@ -154,7 +159,7 @@ deserializers = [[
                         # Changes the image layout from HWC to CHW
                         type = "Transpose"
                     ]
-                ]
+                )
             ]
             # Description of input stream to feed the Input node named "labels"
             labels = [
@@ -162,9 +167,9 @@ deserializers = [[
             ]
         ]
     ]
-]]
+])
 ```
-In this configuration four transforms are applied to the input stream “features”.
+In this configuration four transforms are applied to the input stream `features`.
 Initially, the image data deserializer produces sequences consisting of a single image in HWC representation.
 After that the ordered list of transforms is applied to the image: firstly the *Crop* transform, followed by *Scale* and *Mean*.
 The last transformation is *Transpose* that changes the image layout from HWC to CHW.
@@ -188,12 +193,12 @@ reader = [
     verbosity = 0|1|2
     ...
 
-    deserializers = [
+    deserializers = (
         [<deserializerConfiguration1>]:
         [<deserializerConfiguration2>]:
         ...
         [<deserializerConfigurationN>]
-    ]
+    )
 ]
 ```
 Each deserializer configuration is specified as:
@@ -220,12 +225,12 @@ An input configuration contains input-specific options and, optionally, an order
     # Per-input data deserializer-specific options
 
     # Optionally a pipeline of transformations, to be implemented by data deserializer's reader module:
-    transforms = [
+    transforms = (
        [<transformationConfiguration1>]:
        [<transformationConfiguration2>]:
        ...
        [<transformationConfigurationN>]
-    ]
+    )
 ]
 ```
 Transform configuration identifies the transform type and any transform-specific options:
@@ -245,9 +250,7 @@ Transform configuration identifies the transform type and any transform-specific
 | `randomize`                    | No                    | `true`, `false`  | `true`              | Specifies whether the input should be randomized. Randomization method is identical to blockRandomize of the HTKMLFReader.                                              |
 | `randomizationWindow`          | No                    | Integer          | Size of the dataset | Specifies the randomization range (in number of samples)<sup>[1](#footnote1)</sup>                                                                                      |
 | `truncationLength`             | If `truncated` is set | Positive integer |                     | Specifies the truncation length in samples for BPTT. Ignored if `truncated` is `false`.                                                                                 |
-| `checkData`                    | No                    | Boolean          | `true`              | Whether to filter out/check sequence validity between different deserializers                                                                                           |
 | `multiThreadedDeserialization` | No                    | Boolean          | `false`             | Whether to use multiple-threads when getting the sequence for each minibatch from the deserializers.                                                                    |
-| `useLegacyRandomization`       | No                    | Boolean          | `false`             | When set, uses `rand()` and custom shuffle function, otherwise `std::mt19937` and `std::shuffle`                                                                        |
 | `frameMode`                    | No                    | Boolean          | `false`             | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
 | `truncated`                    | No                    | Boolean          | `false`             | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`.                                                                   |
 
