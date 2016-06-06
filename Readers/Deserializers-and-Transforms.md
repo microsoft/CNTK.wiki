@@ -163,8 +163,10 @@ deserializers = [[
     ]
 ]]
 ```
-In this configuration four transforms are applied to the input stream "features". Initially, the image data deserializer produces sequences consisting of a single image in HWC representation.
-After that the ordered list of transforms is applied to the image: firstly the *Crop* transform, followed by *Scale* and *Mean*. The last transformation is *Transpose* that changes the image layout from HWC to CHW.
+In this configuration four transforms are applied to the input stream “features”.
+Initially, the image data deserializer produces sequences consisting of a single image in HWC representation.
+After that the ordered list of transforms is applied to the image: firstly the *Crop* transform, followed by *Scale* and *Mean*.
+The last transformation is *Transpose* that changes the image layout from HWC to CHW.
 
 Currently the following transforms are implemented. For their detailed description please see [ImageReader](./Image-reader#crop-transform).
 
