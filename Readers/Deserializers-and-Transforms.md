@@ -8,15 +8,16 @@ Before, each and every reader was responsible for different aspects of data read
 * Creation of minibatches for different modes (i.e. frame, sequence or truncated BPTT) with a layout that can be consumed by GPU
 * Prefetch on the level of minibatches and IO chunks
 
-In version 1.5, the major pieces of the above functionality were factored out and moved to core CNTK to be shared between different readers. This version also introduces two main abstractions
-that can be extended in order to support new data formats:
+In version 1.5, the major pieces of the above functionality were factored out and moved to core CNTK to be shared between different readers.
+This version also introduces two main abstractions that can be extended in order to support new data formats:
 * **deserializer** - it is responsible for deserialization of input from external storage into in-memory sequences
 * **transform** - it transforms an input sequence into an output sequence
 
 In the next sections we discuss these abstractions in more detail.
 
 # Deserializers
-Let's have a look at the following fragment of configuration for the *HTKMLFReader* from the end-to-end *LSTM/FullUtterance* test (full config [here](https://github.com/Microsoft/CNTK/blob/master/Tests/EndToEndTests/Speech/LSTM/cntk.cntk)):
+Let's have a look at the following fragment of configuration for the *HTKMLFReader* from the end-to-end *LSTM/FullUtterance* test
+(full config [here](https://github.com/Microsoft/CNTK/blob/master/Tests/EndToEndTests/Speech/LSTM/cntk.cntk)):
 ```
 ...
 reader = [
@@ -97,15 +98,17 @@ reader = [
 ]
 ```
 
-The sequences produced by the `mlf` and `htk` deserializers are combined together based on their logical key (which is a string that uniquely identifies a speech utterance and is present in both `scp`
-and `mlf` files).
+The sequences produced by the `mlf` and `htk` deserializers are combined together based on their logical key
+(which is a string that uniquely identifies a speech utterance and is present in both `scp` and `mlf` files).
 In case you need another stream of different format, you can simply add the corresponding deserializer to the configuration
 (it is not possible with the HTK feature and HTK MLF deserializers right now to expose more than one input stream each).
 
 **NOTE**:
 *Currently, both old and new reader configurations are supported.
 In case the "deserializers" key is used in the reader configuration, the reader type is implicitly set to "CompositeDataReader",
-so please make sure that CompositeDataReader module can be loaded (on Windows, CompositeDataReader.dll should be located in the same directory as CNTK executable; on Linux CompositeDataReader.so should be `lib` folder that sits side-by-side to the `bin` folder containing the CNTK executable).*
+so please make sure that CompositeDataReader module can be loaded
+(on Windows, CompositeDataReader.dll should be located in the same directory as CNTK executable;
+on Linux CompositeDataReader.so should be `lib` folder that sits side-by-side to the `bin` folder containing the CNTK executable).*
 
 Currently CNTK supports the below deserializers:
 
@@ -119,7 +122,8 @@ Currently CNTK supports the below deserializers:
 Please refer to the tables [below](./Deserializers-and-Transforms#configuration-options) for the full description of the configuration parameters.
 
 # Transforms
-A transform is a simple abstraction that take a sequence as an input, performs some transformation of samples in the sequence and returns the output sequence. Typical examples of transforms are different transformations of images such as crop, scale or transpose.
+A transform is a simple abstraction that take a sequence as an input, performs some transformation of samples in the sequence and returns the output sequence.
+Typical examples of transforms are different transformations of images such as crop, scale or transpose.
 Transforms can be configured on per input basis.
 
 Let's have a look how transforms can be applied to the input (the config is taken from the [Tests/EndToEndTests/Image/AlexNet](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Image/AlexNet) test):
@@ -174,7 +178,8 @@ Initially, the image data deserializer produces sequences consisting of a single
 After that the ordered list of transforms is applied to the image: firstly the *Crop* transform, followed by *Scale* and *Mean*.
 The last transformation is *Transpose* that changes the image layout from HWC to CHW.
 
-Currently the following transforms are implemented. For their detailed description please see [ImageReader](./Image-reader#crop-transform).
+Currently the following transforms are implemented.
+For their detailed description please see [ImageReader](./Image-reader#crop-transform).
 
 | Transform type | Module      |
 | -------------- | ------      |
@@ -254,7 +259,9 @@ Transform configuration identifies the transform type and any transform-specific
 | `frameMode`                    | No                    | Boolean          | `false`             | Whether data should be randomized and returned at the frame or sequence level. When set, input sequence are split into frames. If set, `truncated` needs to be `false`. |
 | `truncated`                    | No                    | Boolean          | `false`             | This enables truncated back-propagation through time (BPTT). If set, `frameMode` needs to be `false`.                                                                   |
 
-<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset (i.e., the input is randomized across the whole dataset). `randomizationWindow` is ignored when `randomize` is set to `false`.
+<a name = "footnote1"><sup>1</sup></a> If no `randomizationWindow` is specified, the randomization range is set to be equal to the size of the dataset
+(i.e., the input is randomized across the whole dataset).
+`randomizationWindow` is ignored when `randomize` is set to `false`.
 
 ### General Deserializer Configuration
 
@@ -302,7 +309,8 @@ For more information please see [ImageReader](./Image-reader)
 
 # Examples of Configurations and Tests
 
-You will find complete network definitions and the corresponding data set examples in the CNTK Repository. There you will also find Unit and End-to-End Tests that use deserializers, i.e.
+You will find complete network definitions and the corresponding data set examples in the CNTK Repository.
+There you will also find Unit and End-to-End Tests that use deserializers, i.e.
 * https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Speech/HTKDeserializers/LSTM/FullUtterance
 * https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Image/AlexNet
 * https://github.com/Microsoft/CNTK/blob/master/Tests/UnitTests/ReaderTests/Config/ImageAndTextReaderSimple_Config.cntk
