@@ -153,7 +153,6 @@ deserializers = [[
                     ]:[
                         # Changes the image layout from HWC to CHW
                         type = "Transpose"
-
                     ]
                 ]
             ]
