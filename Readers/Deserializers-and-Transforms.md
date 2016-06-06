@@ -63,7 +63,7 @@ reader = [
             # how to deserialize HTK feature files.
             type = "HTKFeatureDeserializer"
             # Module (.dll or .so) where this deserializer is implemented
-            module = "HTKDeserializer"
+            module = "HTKDeserializers"
 
             # Description of input streams the deserializer provides,
             # can be one or many, depending on a particular
@@ -80,7 +80,7 @@ reader = [
             # Type of deserializer, in this case the one
             # that knows how to deserialize mlf files.
             type = "HTKMLFDeserializer"
-            module = "HTKDeserializer"
+            module = "HTKDeserializers"
             input = [
                 # Description of input stream to feed the Input node named "labels"
                 labels = [
@@ -104,12 +104,12 @@ so please make sure that CompositeDataReader module can be loaded (on Windows, C
 
 Currently CNTK supports the below deserializers:
 
-| Deserializer type          | Module                   | Description                              |
-| -----------------          | ------                   | -----------                              |
-| HTKFeatureDeserializer     | HTKDeserializer          | Deserializer for HTK feature files       |
-| HTKMLFDeserializer         | HTKDeserializer          | Deserializer for HTK MLF files           |
-| ImageDataDeserializer      | ImageReader              | Deserializer for images that uses OpenCV |
-| CNTKTextFormatDeserializer | CNTKTextFormatReader     | Deserializer for CNTK text format files  |
+| Deserializer type          | Module               | Description                              |
+| -----------------          | ------               | -----------                              |
+| HTKFeatureDeserializer     | HTKDeserializers     | Deserializer for HTK feature files       |
+| HTKMLFDeserializer         | HTKDeserializers     | Deserializer for HTK MLF files           |
+| ImageDeserializer          | ImageReader          | Deserializer for images that uses OpenCV |
+| CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for CNTK text format files  |
 
 Please refer to the tables [below](./Deserializers-and-Transforms#configuration-options) for the full description of the configuration parameters.
 
@@ -120,7 +120,7 @@ Transforms can be configured on per input basis.
 Let's have a look how transforms can be applied to the input (the config is taken from the [Tests/EndToEndTests/Image/AlexNet](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/Image/AlexNet) test):
 ```
 deserializers = [[
-    type = "ImageDataDeserializer"
+    type = "ImageDeserializer"
     module = "ImageReader"
 
     # Map file which maps images to labels
@@ -266,7 +266,7 @@ Transform configuration identifies the transform type and any transform-specific
 | --------- | --------- | ----------------- | --------------- | -------------                                                                              |
 | `type`    | Yes       | Transform name    |                 | Specifies a transform name exposed by the reader module implementing the data deserializer |
 
-### HTKDataDeserializer options
+### HTKFeatureDeserializer options
 
 | Parameter         | Mandatory | Accepted values                               | Default value | Description                                                                                                                                                                                               |
 | ---------         | --------- | ---------------                               | ------------- | -------------                                                                                                                                                                                             |
@@ -278,7 +278,7 @@ Transform configuration identifies the transform type and any transform-specific
 <a name = "footnote1"><sup>1</sup></a>
 For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792.
 
-### MLFDataDeserializer options
+### HTKMLFDeserializer options
 
 | Parameter          | Mandatory                         | Accepted values   | Default value   | Description                                                                                                          |
 | ----------         | ---------                         | ----------------- | --------------- | -------------                                                                                                        |
@@ -291,7 +291,7 @@ For example, if you had 72-dimensional features (24-dimensional filterbank featu
 
 Same options that can be used with [CNTKTextFormatReader](./CNTKTextFormat-Reader)
 
-### ImageDataDeserializer options
+### ImageDeserializer options
 
 * `file`: a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc) and 0-based label.
 
