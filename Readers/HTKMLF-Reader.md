@@ -1,3 +1,6 @@
+**IMPORTANT!** HTKMLFReader becomes obsolete and is being replaced by HTK MLF and Feature deserializers, cf. [Deserializers and Transforms](./Deserializers-and-Transforms).
+Please use these for you networks.
+
 HTKMLFReader is a data reader that reads files typically associated with speech recognition tasks, and specifically with the [Hidden Markov Model Toolkit (HTK)](http://htk.eng.cam.ac.uk/) suite of tools. The reader can take as input two types of files, a list of feature files known in HTK parlance as an ```scp``` file (“script” file), a label file known as ```mlf``` file (“model label file”) and an archive file.
 
 HTKMLFReader relies on HTK defined formats of datasets, so we recommend to get familiar with HTK basics by using, e.g. [HTK Book](http://htk.eng.cam.ac.uk/docs/docs.shtml). 
@@ -43,7 +46,7 @@ To specify the corresponding labels, e.g. phoneme or senone labels, a configurat
 
 * `labelDim`: the total cardinality of the label set.
 
-* `labelMappingFile`: a list of all the labels seen in the ```mlf``` file.
+* `labelMappingFile`: the path to a file which lists all the labels seen in the ```mlf``` file, one per line.
 
 Note that multiple inputs and outputs can be specified using additional reader blocks for either features read from files listed in an ```scp``` file or labels read from an ```mlf``` file. For example, in a multi-task learning scenario, where the network was predicting both speaker identity and senone label, the user would specify an additional block that includes an ```mlf``` file that contains labels corresponding about speaker identity. Similarly, for a network with multiple inputs, e.g. both MFCC and PLP features, an additional feature block would be used. 
 

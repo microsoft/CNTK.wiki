@@ -40,6 +40,7 @@
 * [[LM sequence reader]]
 * [[LU sequence reader]]
 * [[Image reader]]
+* [Deserializers and Transforms](./Deserializers-and-Transforms)
 
 **Evaluating CNTK Models**
 * [Overview](./CNTK-Evaluation-Overview)
