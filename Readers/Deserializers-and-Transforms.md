@@ -268,14 +268,24 @@ Transform configuration identifies the transform type and any transform-specific
 
 ### HTKDataDeserializer options
 
-* `scpFile`: a list of files to be processed. The files should be HTK compatible files and can be only in “archive” format. The details of using an archive are described in HTKMLFReader
-* `dim`: an integer that specifies the full feature vector dimension with the desired context window. For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792. Note that only symmetric context windows are supported
+| Parameter         | Mandatory | Accepted values                               | Default value | Description                                                                                                                                                                                               |
+| ---------         | --------- | ---------------                               | ------------- | -------------                                                                                                                                                                                             |
+| `scpFile`         | Yes       | Array of paths                                |               | A list of paths to SCP files to be processed. The files should be HTK compatible files and must be specified in the “archive” format. The details of using an archive are described in [[HTKMLF Reader]]. |
+| `dim`             | Yes       | Positive integer                              |               | An integer that specifies the full feature vector dimension with the desired context window.<sup>[1](#footnote1)</sup>                                                                                    |
+| `contextWindow`   | No        | positive integer or pair of positive integers | 1             | A single integer is interpreted as a pair of the same integer. Specifies left and right size (first and second integer of the pair) of the context window in samples.                                     |
+| `prefixPathInSCP` | No        | A path prefix                                 |               | A prefix to apply to the paths specified within the SCP files.                                                                                                                                            |
+
+<a name = "footnote1"><sup>1</sup></a>
+For example, if you had 72-dimensional features (24-dimensional filterbank features plus delta and delta-delta coefficients) and the network is designed to process a context window of 11 frames, the specified dimension should be 792.
 
 ### MLFDataDeserializer options
 
-* `mlfFile`: an HTK-style MLF file that contains the labels for all utterances specified in the SCP file
-* `dim`: the total cardinality of the label set.
-* `labelMappingFile`: a list of all the labels seen in the MLF file, one per line.
+| Parameter          | Mandatory                         | Accepted values   | Default value   | Description                                                                                                          |
+| ----------         | ---------                         | ----------------- | --------------- | -------------                                                                                                        |
+| `mlfFile`          | If `mlfFileList` is not specified | Path              |                 | Path to an HTK-style ```mlf``` file that contains the labels for all utterances specified in the ```scp``` file(s).  |
+| `mlfFileList`      | If `mlfFile` is not specified     | Array of paths    |                 | Paths to HTK-style ```mlf``` file(s) that contains the labels for all utterances specified in the ```scp``` file(s). |
+| `dim`              | If `labelDim` is not specified    | Positive integer  |                 | Total cardinality of the label set                                                                                   |
+| `labelMappingFile` | Yes                               | Path              |                 | Path to a file which lists all the labels seen in the ```mlf``` file, one per line.                                  |
 
 ### CNTKTextFormatDeserializer options
 
