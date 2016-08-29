@@ -49,7 +49,7 @@ Under Examples\Evaluation folder there is a solution file `EvalClients.sln` for 
 
 Currently, the CTNK evaluation library and the samples can only be used in CPU only mode. GPU support will be added in future.
  
-If you want to use the CNTK evaluation library in your project, please follow the project settings in EvalClients.sln to configure your own projects. 
+If you want to use the CNTK evaluation library in your project, please follow the project settings in `EvalClients.sln` to configure your own projects. 
 
 ---------------
  
