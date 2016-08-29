@@ -39,6 +39,17 @@ If the sample runs, i.e. if there are no error messages, you will get an output 
 \testcntk\cntk\CNTK.exe configfile=../config/Simple.cntk makeMode=false
 ```
 
+##### Run samples using the CNTK evaluation library
+
+The binary package for Windows contains samples to demonstrate how to use the CTNK evaluation library in C++ and C#. You need Visual Studio 2013 update 5 for using these samples.
+
+Under Examples\Evaluation folder there is a solution file `EvalClients.sln` for building and running samples. The solution contains two projects:
+- `CPPEvalClient`: this is the sample for using the C++ eval library. It needs the EvalDll.lib library located in $(SolutionDir)..\..\cntk for building. The sample should be built for the 64-bit target platform and with the release configuration. After a successful build, the executable CPPEvalClient.exe is saved under the $(SolutionDir)..\..\$(Platform)\CPPEvalClient.$(Configuration)\ folder, e.g. ..\..\X64\CPPEvalClient.Release\. In order to run the program, the directory containing EvalDll.dll and other dependent dlls, usually the $(SolutionDir)..\..\cntk\, should be included in the PATH environment variable.
+- `CSEvalClient`: this is the sample for using the C# eval library. The sample uses the [CNTK Evaluation Nuget Package](https://www.nuget.org/packages/Microsoft.Research.CNTK.CpuEval-mkl/) and must be built for the 64-bit target. The executable CSEvalClient.exe is saved under the folder $(SolutionDir)..\..\$(Platform)\CSEvalClient.$(Configuration)\ folder, e.g. ..\..\X64\CSEvalClient.Release\. 
+Currently, the CTNK evaluation library and the samples can only be used in CPU only mode. GPU support will be added in future.
+ 
+If you want to use the CNTK evaluation library in your project, please follow the project settings in EvalClients.sln to configure your own projects. 
+
 ---------------
  
 ### Linux
