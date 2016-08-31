@@ -17,9 +17,9 @@ Training a neural network with CNTK involves three components that must be confi
 
 You need to provide this information through a configuration file as the first argument when calling the CNTK executable. The configuration file uses a specific syntax. Please see [[Config file overview]] for details on config files.
 
-In the following we use the CNTK configuration and results from the MNIST example, in particular the configuration '01_OneHidden.cntk' (see [Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) and [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk) for full details).
+In the following we use the CNTK configuration and results from the MNIST example, in particular the configuration '01_OneHidden_ndl_deprecated.cntk' (see [Image/MNIST](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/README.md) and [01_OneHidden_ndl_deprecated.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden_ndl_deprecated.cntk) for full details).
 
-The CNTK command line for this example is `cntk  configFile=01_OneHidden.cntk`. The following snippet provides an overview of the config file contents that are relevant for training.
+The CNTK command line for this example is `cntk  configFile=01_OneHidden_ndl_deprecated.cntk`. The following snippet provides an overview of the config file contents that are relevant for training.
 
     modelDir = "$OutputDir$/Models"
     deviceId = 0
@@ -60,7 +60,7 @@ Finally, the line `command = MNISTtrain` specifies which of the defined tasks to
 
 ## Evaluating a trained model
 
-To evaluate a trained model's accuracy, you use the `eval` or `test` command (see also [[Train, Test, Eval]] for full details). The corresponding configuration in the MNIST [01_OneHidden.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk) example looks as follows.
+To evaluate a trained model's accuracy, you use the `eval` or `test` command (see also [[Train, Test, Eval]] for full details). The corresponding configuration in the MNIST [01_OneHidden_ndl_deprecated.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden_ndl_deprecated.cntk) example looks as follows.
 
     MNISTtest = [
         action = "test"
@@ -73,7 +73,7 @@ To evaluate a trained model's accuracy, you use the `eval` or `test` command (se
         ]    
     ]
 
-The `MNISTtest` block uses `action = "test"`. For the `test` action you need to define a model that should be used for testing using the `modelPath` parameter. In this example the `modelPath` is not defined inside the `MNISTtest` block but on the top level (see training part above) and is used by both the `train` and `test` actions. Inside the `reader` block you specify the data file that should be used for testing, `Test-28x28.txt` in the example. Finally, you have to set `command = MNISTtest` and run `cntk  configFile=01_OneHidden.cntk` to execute the testing. The result on the command line is: 
+The `MNISTtest` block uses `action = "test"`. For the `test` action you need to define a model that should be used for testing using the `modelPath` parameter. In this example the `modelPath` is not defined inside the `MNISTtest` block but on the top level (see training part above) and is used by both the `train` and `test` actions. Inside the `reader` block you specify the data file that should be used for testing, `Test-28x28.txt` in the example. Finally, you have to set `command = MNISTtest` and run `cntk  configFile=01_OneHidden_ndl_deprecated.cntk` to execute the testing. The result on the command line is: 
 
     Final Results: Minibatch[1-625]: errs = 2.39% * 10000; ce = 0.076812531 * 10000; Perplexity = 1.0798396
     COMPLETED!

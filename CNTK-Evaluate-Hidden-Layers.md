@@ -3,7 +3,7 @@ This page describes how to expose a trained model's hidden layer's values.
 ### Overview
 A CNTK model is built on interconnected layers. Some of these layers can be evaluated using the `EvalDLL` because they are tagged as being 'output' layers. In order to expose other layers through the `EvalDLL`, these layers must be tagged as output layers by adding them to the `outputNodes` property.
 
-For example, the `01_OneHidden.cntk` configuration file refers to the `01_OneHidden.ndl` file for the network definition. In this network description file, we have two layers defined:
+For example, the `01_OneHidden_ndl_deprecated.cntk` configuration file refers to the `01_OneHidden.ndl` file for the network definition. In this network description file, we have two layers defined:
 
     h1 = DNNSigmoidLayer (featDim, hiddenDim, featScaled, 1)  
     ol = DNNLayer (hiddenDim, labelDim, h1, 1)  

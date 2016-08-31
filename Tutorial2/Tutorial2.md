@@ -225,20 +225,20 @@ You will get close to this by using `learningRatePerMB` and `momentumPerMB`, whi
 ## Putting it all Together
 
 Here are the configuration files you need to run this example:
-- [The main configuration file, including the BrainScript](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden.cntk)
+- [The main configuration file, including the BrainScript](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/01_OneHidden_ndl_deprecated.cntk)
 - [A few BrainScript functions](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Once you have cloned the CNTK repository you will have all the required files. You can then run the example from the Image/MNIST/Data folder using:
 
-    cntk  configFile=../Config/01_OneHidden.cntk
+    cntk  configFile=../Config/01_OneHidden_ndl_deprecated.cntk
 
 or you can run it from any folder and specify the Data folder as the `currentDirectory`, e.g. running from the Image/MNIST folder using:
 
-    cntk  configFile=Config/01_OneHidden.cntk  currentDirectory=Data
+    cntk  configFile=Config/01_OneHidden_ndl_deprecated.cntk  currentDirectory=Data
 
 And if you are compiling your own version under Windows, you can use these Debugging Command Arguments:
 
-    currentDirectory=$(SolutionDir)Examples\Image\MNIST\Data  configFile=../Config/01_OneHidden.cntk
+    currentDirectory=$(SolutionDir)Examples\Image\MNIST\Data  configFile=../Config/01_OneHidden_ndl_deprecated.cntk
 
 The output folder will be created inside `Image/MNIST/`, and we get the test results on the console:
 
@@ -363,12 +363,12 @@ This allows us to put together the final network definition of our CNN that will
 ## Putting it all Together
 
 Here are the configuration files you will need to run this example:
-- [The main configuration file incl. network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution.cntk)
+- [The main configuration file incl. network definition](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/02_Convolution_ndl_deprecated.cntk)
 - [The shared functions](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Similar to the previous example, it runs using the following command:
 
-    cntk  configFile=../Config/02_Convolution.cntk
+    cntk  configFile=../Config/02_Convolution_ndl_deprecated.cntk
 
 The output folder will be created inside `Image/MNIST/`, and we get the test results on the console:
 
@@ -456,12 +456,12 @@ We start from the CNN we just built and add a batch normalization node to each l
 ## Putting it all Together
 
 Here are the configuration files you need to run this example:
-- [The main configuration file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm.cntk)
+- [The main configuration file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/03_ConvBatchNorm_ndl_deprecated.cntk)
 - [The shared functions](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/MNIST/Config/Shared.bs)
 
 Similar to the previous example, it runs using the following command:
 
-    cntk  configFile=../Config/03_ConvBatchNorm.cntk
+    cntk  configFile=../Config/03_ConvBatchNorm_ndl_deprecated.cntk
 
 The output folder will be created inside `Image/MNIST/`, and we get the test results on the console:
 

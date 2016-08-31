@@ -20,7 +20,6 @@ Almost all installation procedures described below involve some manual environme
 ```
 mkdir c:\src
 mkdir c:\local
-mkdir c:\AMD
 mkdir c:\NVIDIA\cudnn-5.1
 mkdir c:\zip
 mkdir c:\local\CNTKCustomMKL
@@ -316,7 +315,7 @@ Below we assume that the CNTK repository is cloned to `c:\Repos\cntk` and `build
 * Open Command Prompt
 * Provide the path to the CNTK binaries (via Environment Variable or for Command Prompt session using the first command below) and switch to the Simple2d directory:
 ```
-set PATH=C:\src\cntk\build\x64\release;%PATH%
+set PATH=C:\src\cntk\x64\release;%PATH%
 cd C:\src\cntk\Examples\Other\Simple2d\Data
 ```
 First try the example (note UNIX-style slashes in the config file path):

@@ -139,6 +139,8 @@ The primitive operations and layers are declared in the global namespace. Additi
    `IsLast (x)`  
 
 #### Recurrence
+ - [`OptimizedRNNStack`](./OptimizedRNNStack)`(weights, input, hiddenDims,  
+              numLayers=1, bidirectional=false, recurrentOp='lstm')`
  - `BS.Loop.Previous (x, timeStep=1, defaultHiddenActivation=0)`  
    `PastValue (shape, x, defaultHiddenActivation=0.1, ...) = BS.Loop.Previous (0, shape, ...)`  
  - `BS.Loop.Next (x, timeStep=1, defaultHiddenActivation=0)`  

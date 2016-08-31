@@ -39,8 +39,9 @@ To create a scalar, vector, matrix, or tensor with rank>2, pass the following as
 * `(1)` for a scalar;
 * `(M)` for a column vector with `M` elements;
 * `(1:N)` for a row vector with `N` elements. Row vectors are one-row matrices;
-* `(M:N)` for a matrix with `N` rows and `I` columns; and
-* `(I:J:K...)` for a tensor of arbitrary rank>2 (note: the maximum allowed rank is 12).
+* `(M:N)` for a matrix with `N` rows and `I` columns;
+* `(I:J:K...)` for a tensor of arbitrary rank>2 (note: the maximum allowed rank is 12); and
+* `(W:H:C)` for a tensor that matches the dimensions of an `[W x H]` image with `C` channels.
 
 #### Automatic dimension inference
 When a `ParameterTensor` is used for weights as an immediate input of specific operations, it is allowed to specify
@@ -113,9 +114,9 @@ For example, if specified as 0, the parameter will not be updated, it is constan
 
 ### Examples
 
-A regular parameter matrix that will be initialized as `heNormal`:
+A regular parameter matrix that will be initialized as `heUniform` (default would be `heNormal`):
 
-    W = ParameterTensor {(outDim:inDim), init=`heNormal`}
+    W = ParameterTensor {(outDim:inDim), init=`heUniform`}
 
 A regular bias parameter that will be initialized as zero:
 
@@ -126,6 +127,10 @@ An embedding matrix that should be read from a file and kept constant:
     E = ParameterTensor {(embedDim:vocabSize),
                          initFromFilePath='./EmbeddingMatrix.txt',
                          learningRateMultiplier=0}  # prevents learning
+
+A bias parameter of the full size of an `[width x height]`-size image with `numChannels` color planes:
+
+    bFull = ParameterTensor {(width:height:numChannels)}
 
 # Constant{}
 
