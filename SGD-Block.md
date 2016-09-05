@@ -20,6 +20,7 @@ The SGD configuration block has the following structure and default values:
         dropoutRate = 0
         maxTempMemSizeInSamplesForCNN = 0
         keepCheckPointFiles = false
+        disableWkInBatchNormal = false
 
         # Learning rate and momentum control
         learningRatesPerSample = ...
@@ -136,6 +137,8 @@ The SGD configuration block has the following structure and default values:
   in individual items, *not* by the number sequences.
 
 * `keepCheckPointFiles`: whether you want to keep the check point file after a new epoch starts. Valid values are `true` and `false` (default).
+
+* `disableWkInBatchNormal`: whether you want to apply weight decay for your batch normalization nodes. Valid values are `true` and `false` (default).
 
 * `maxEpochs`: maximum number of epochs to run.
 
