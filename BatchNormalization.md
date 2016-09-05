@@ -58,6 +58,8 @@ However, this has not been found useful so far in our experiments.
 Note that during inference, CNTK will set both time constants automatically such that
 only use the existing running mean is used, and that it is not updated. There is no explicit action needed by the user.
 
+CNTK also implements a post batch normalization method to estimate the mean and variance after training [PBN Command].
+
 #### CuDNN implementation
 By default, this function uses a CNTK implementation which works with both GPUs and CPUs.
 You can choose to use the CuDNN implementation, which is more performant.
