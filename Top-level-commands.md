@@ -104,6 +104,12 @@ connected by other networks. The related parameters are
 
 * `encoderNetworkBuilder` and `decoderNetworkBuilder`: These specify the simple network builder to used.
 
+## PBN Command
+This command will generate the corresponding mean and variance, for evaluating use, of each batch normalization layer after training, called post batch normalization statistics. Although the running records of mean and variance in training could be used in evaluating, that of post batch normalization are more stable and accurate. PBN has two difference with statistics in training. First, it computes the mean and variance after training while the weight of each layer is fixed, canceling the effluence by weight updating in training. Second, a layer-wise method will ensure the mean and variance computing from bottom to top. For each batch normalization node computing, the previous nodes mean and variance have been fixed.
 
+The associated parameter blocks are:
+* `modelPath`: specifies where to load the initial model, and the export file will output in same folder with postfix .PBN
+* `iters`: specifies how many statistics iterations for a single batch normalization layer, default is 240.
+* `reader`: the reader configuration block to read the input data, normally, using same configuration reader with training.
 
 
