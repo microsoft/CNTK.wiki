@@ -37,7 +37,7 @@ activate cntk-py34
 python -m pip install --upgrade pip**
 ```
 
-**Step 3**: Install CNTK (**TODO: UPDATE THE PATHS**)
+**Step 3**: Install CNTK
  
 Python 
 
@@ -53,19 +53,19 @@ Brainscript (optional)
 
 - Install [GIT](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) 
 
-- Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
+- Clone the CNTK repository (we assume `c:\repos\CNTK` as the repository root) to get the Python examples and tutorials and include examples directory in `PYTHONPATH` by running:
 ```
 git clone --recursive https://github.com/Microsoft/CNTK/
 cd c:\repos\cntk 
-git checkout v2.0.beta1.0 # TODO update
-setx PYTHONPATH [CNTK repo root]\bindings\python\examples;%PYTHONPATH%
+git checkout v2.0.beta1.0
+set PYTHONPATH=[CNTK repo root]\bindings\python\examples;%PYTHONPATH%
 ```
 
 **Step 5**: Verify setup
 
 Python 
 
-Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should following output on the console:
+Run the examples from inside the `[CNTK clone root]\bindings\python\examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 
@@ -156,20 +156,20 @@ export LD_LIBRARY_PATH=[path-to-your-openmpi-installation]/lib:$LD_LIBRARY_PATH
 
 - Install [GIT](https://git-scm.com/download/linux) 
 
-- Clone the CNTK repository (we assume `$HOME/repos/CNTK` as the repository root) to get the python examples and tutorials and include examples directory in `PYTHONPATH` by running:
+- Clone the CNTK repository (we assume `$HOME/repos/CNTK` as the repository root) to get the Python examples and tutorials and include examples directory in `PYTHONPATH` by running:
 ```
-    cd $HOME/repos
-    git clone --recursive https://github.com/Microsoft/CNTK
-    cd CNTK
-    git checkout v2.0.beta1.0
-    export PYTHONPATH=$PWD/bindings/python:$PYTHONPATH
+cd $HOME/repos
+git clone --recursive https://github.com/Microsoft/CNTK
+cd CNTK
+git checkout v2.0.beta1.0
+export PYTHONPATH=$PWD/bindings/python/examples:$PYTHONPATH
 ```
 
 **Step 5**: Verify setup
 
 Python 
 
-- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
+- Run the examples from inside the `[CNTK clone root]/bindings/python/examples` directory, to verify your installation. Run `python NumpyInterop/FeedForwardNet.py`. You should see the following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 

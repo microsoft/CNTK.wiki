@@ -324,7 +324,7 @@ This completes GPU Specific section
 This section describes how to build CNTK v2 with Python support.
 
 **Step 1**: Build Python APIs
-- Install SWIG by running the script: `[CNTK clone root]/bindings/python/swig_install.sh`. This creates the installed version into a `$HOME/swig-3.0.10/root` folder
+- Install SWIG by running the script: `[CNTK clone root]/bindings/python/swig_install.sh`. This creates the installed version in a `$HOME/swig-3.0.10/root` folder
 
 - Install [Anaconda python 3.5](https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh)
 
@@ -360,6 +360,7 @@ export LD_LIBRARY_PATH=$PWD/cntk/libs:$LD_LIBRARY_PATH
 ```
 
 > Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
+> (Hence also the difference in setting up `PYTHONPATH`)
 
 **Step 4**: Verify setup
 

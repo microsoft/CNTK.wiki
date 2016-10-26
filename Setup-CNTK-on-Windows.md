@@ -265,9 +265,9 @@ For example, run `conda ..activate cmd.exe cntk-py34`, if you have set up the Py
 
 - Make sure that Visual Studio sees the updated environment variables.
 
-- Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln. This will build the CNTK Python module inside bindings/python/cntk and also produce a package (.whl) in a subfolder `Python` of your build output folder (e.g., `x64\Release\Python`).
+- Build a Release configuration in the CNTK Visual Studio solution, CNTK.sln. This will build the CNTK Python module inside bindings\python\cntk and also produce a package (.whl) in a subfolder `Python` of your build output folder (e.g., `x64\Release\Python`).
 
-- Make sure your path includes the build output folder (e.g., `x64\Release`), and that `PYTHONPATH` includes the `bindings/python` directory:
+- Make sure your path includes the build output folder (e.g., `x64\Release`), and that `PYTHONPATH` includes the `bindings\python` directory:
 
 
 **(c)** Set python code/ build paths
@@ -276,13 +276,14 @@ setx PYTHONPATH [CNTK repo root]\bindings\python\;%PYTHONPATH%
 setx PATH [CNTK repo root][build output directory];%PATH%
 ```
 
-- Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
+> Note: in contrast to the setup shown for the Pip package installation, here we will load the CNTK module from the CNTK repository clone, not as an installed package in your Python environment.
+> (Hence also the difference in setting up `PYTHONPATH`)
 
 **Step 4**: Verify setup
 
 Python 
 
-- Run the examples from inside the `[CNTK clone root]/bindings/python` directory, to verify your installation. Run `python examples/NumpyInterop/FeedForwardNet.py`. You should following output on the console:
+- Run the examples from inside the `[CNTK clone root]\bindings\python` directory, to verify your installation. Run `python examples\NumpyInterop\FeedForwardNet.py`. You should following output on the console:
 ```
 Minibatch: 0, Train Loss: 0.7915553283691407, Train Evaluation Criterion: 0.48
 

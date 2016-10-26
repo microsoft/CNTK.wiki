@@ -98,8 +98,8 @@ Please note, if you run the batch file CNTKPY34.BAT, the batch file will add CNT
 
 Run the following commands:
 ```
-cd c:\repos\CNTK\bindings\python
-python examples/NumpyInterop/FeedForwardNet.py
+cd c:\repos\CNTK\bindings\python\examples
+python NumpyInterop/FeedForwardNet.py
 ```
 
 If everything works correctly you should get a console output like the one below:
@@ -182,8 +182,8 @@ source "/home/username/cntk/activate-cntk"
 
 Run the following commands:
 ```
-cd /home/username/repos/cntk/bindings/python/
-python examples/NumpyInterop/FeedForwardNet.py
+cd /home/username/repos/cntk/bindings/python/examples
+python NumpyInterop/FeedForwardNet.py
 ```
 
 If everything works correctly you should get a console output like the one below:
