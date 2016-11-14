@@ -16,8 +16,6 @@ Once you have download and unpacked the precompiled package, you can run an inst
 perform the following steps:
  - If required VS2012 Runtime and VS2013 Runtime will be installed
  - If required MSMPI will be installed
- - If required Git for Windows command-line tools will be installed and added to your path environment
- - CNTK source will be cloned from Git into the folder `c:\repos\cntk`
  - Anaconda3 will be installed into the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
  - A CNTK-PY34 environment will be created in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
  - The CNTK Python module will be installed into the created CNTK-PY34 environment
@@ -116,13 +114,12 @@ c:\local\cntk\scripts\cntkpy34.bat
 
 This script will also add your CNTK installation to your current PATH environment
 
- - Run the examples
+ - Run an example
  
-   Change into the Python example directory inside the cloned CNTK github repository and run 
-   the FeedForward example:
+   Change into the `Tutorials\NumpyInterop` directory and run the FeedForward example:
   ```
-  cd c:\repos\CNTK\bindings\python\examples
-  python NumpyInterop/FeedForwardNet.py
+  cd c:\local\cntk\Tutorials\NumpyInterop
+  python FeedForwardNet.py
   ```
   You will see the following output on the console:
   ```
@@ -138,41 +135,42 @@ This script will also add your CNTK installation to your current PATH environmen
   error rate on an unseen minibatch 0.040000
   ```
 
- - Run the tutorials
+ - Run Jupyter notebooks
  
   The Toolkit contains several tutorials based on Jupyter notebooks. To use them, execute the following commands:
   ```
-  cd c:\repos\CNTK\bindings\python\tutorials
+  cd c:\local\cntk\Tutorials
   jupyter notebook
   ```
   This will start a browser with the available notebooks. 
   
-**Step 6 Verify the setup (BrainScript)**
+**Step 6**: Verify the setup for BrainScript
 
 Perform the following command in the CNTK environment command prompt (see previous step):
 
 ```
-cd c:\repos\CNTK\Examples\Other\Simple2d\Data
-cntk configFile=../Config/Simple.cntk makeMode=false command=Simple_Demo_Train
+cd c:\local\CNTK\Tutorials\HelloWorld-LogisticRegression
+cntk configFile=lr_bs.cntk makeMode=false command=Train
 ```
 The last lines of the CNTK output on the console should look similar to this:
 ```
-Epoch[10 of 10]-Minibatch[ 361- 370, 92.50%]: CrossEntropyWithSoftmax = 0.15039844 * 250; EvalClassificationError = 0.06800000 * 250; time = 0.0123s; samplesPerSecond = 20374.9
-Epoch[10 of 10]-Minibatch[ 371- 380, 95.00%]: CrossEntropyWithSoftmax = 0.13989600 * 250; EvalClassificationError = 0.06800000 * 250; time = 0.0119s; samplesPerSecond = 21082.8
-Epoch[10 of 10]-Minibatch[ 381- 390, 97.50%]: CrossEntropyWithSoftmax = 0.16218604 * 250; EvalClassificationError = 0.08400000 * 250; time = 0.0126s; samplesPerSecond = 19887.0
-Epoch[10 of 10]-Minibatch[ 391- 400, 100.00%]: CrossEntropyWithSoftmax = 0.13712695 * 250; EvalClassificationError = 0.08400000 * 250; time = 0.0123s; samplesPerSecond = 20353.3
-Finished Epoch[10 of 10]: [Training] CrossEntropyWithSoftmax = 0.15792653 * 10000; EvalClassificationError = 0.07570000 * 10000; totalSamplesSeen = 100000; learningRatePerSample = 0.0080000004; epochTime=0.540674s
-SGD: Saving checkpoint model '../Output/Models/simple.dnn'
-
-Action "train" complete.
+Finished Epoch[42 of 50]: [Training] lr = 0.04287672 * 1000; err = 0.01152817 * 1000; totalSamplesSeen = 42000; learningRatePerSample = 0.039999999; epochTime=0.050296s
+Finished Epoch[43 of 50]: [Training] lr = 0.04388479 * 1000; err = 0.01206375 * 1000; totalSamplesSeen = 43000; learningRatePerSample = 0.039999999; epochTime=0.052143s
+Finished Epoch[44 of 50]: [Training] lr = 0.04223433 * 1000; err = 0.01105073 * 1000; totalSamplesSeen = 44000; learningRatePerSample = 0.039999999; epochTime=0.057235s
+Finished Epoch[45 of 50]: [Training] lr = 0.04208072 * 1000; err = 0.01140516 * 1000; totalSamplesSeen = 45000; learningRatePerSample = 0.039999999; epochTime=0.051414s
+Finished Epoch[46 of 50]: [Training] lr = 0.04261674 * 1000; err = 0.01158323 * 1000; totalSamplesSeen = 46000; learningRatePerSample = 0.039999999; epochTime=0.051115s
+Finished Epoch[47 of 50]: [Training] lr = 0.04326523 * 1000; err = 0.01164283 * 1000; totalSamplesSeen = 47000; learningRatePerSample = 0.039999999; epochTime=0.051611s
+Finished Epoch[48 of 50]: [Training] lr = 0.04225255 * 1000; err = 0.01148774 * 1000; totalSamplesSeen = 48000; learningRatePerSample = 0.039999999; epochTime=0.0509s
+Finished Epoch[49 of 50]: [Training] lr = 0.04173276 * 1000; err = 0.01124948 * 1000; totalSamplesSeen = 49000; learningRatePerSample = 0.039999999; epochTime=0.049659s
+Finished Epoch[50 of 50]: [Training] lr = 0.04399402 * 1000; err = 0.01202178 * 1000; totalSamplesSeen = 50000; learningRatePerSample = 0.039999999; epochTime=0.052725s
 
 COMPLETED.
 ```
 If you have an NVidia GPU and installed a GPU build, you can also try this command:
 ```
-cntk configFile=../Config/Simple.cntk makeMode=false command=Simple_Demo_Train deviceId=0
+cntk configFile=lr_bs.cntk makeMode=false command=Train deviceId=auto
 ```
 To validate that the GPU was being used, look for the following line in your output:
 ```
-Model has 25 nodes. Using GPU 0.
+Model has 9 nodes. Using GPU 0.
 ```
