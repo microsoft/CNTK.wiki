@@ -17,8 +17,8 @@ perform the following steps:
  - If required VS2012 Runtime and VS2013 Runtime will be installed
  - If required MSMPI will be installed
  - Anaconda3 will be installed into the folder `C:\local\Anaconda3-4.1.1-Windows-x86_64`
- - A CNTK-PY34 environment will be created in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
- - The CNTK Python module will be installed into the created CNTK-PY34 environment
+ - A CNTK-PY34 environment will be created or updated in `C:\local\Anaconda3-4.1.1-Windows-x86_64\envs`
+ - The CNTK Python module will be installed or updated in the created CNTK-PY34 environment
 
 Please follow these steps:
 
