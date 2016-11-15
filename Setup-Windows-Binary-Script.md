@@ -58,7 +58,7 @@ We assume you unpacked the ZIP-file containing the Microsoft Cognitive Toolkit i
 Change your current directory into the location of the install script and start the installation script from 
 inside the above opened **Powershell environment**:
 ```
-cd c:\local\cntk\Scripts\windows
+cd c:\local\cntk\Scripts\install\windows
 .\install.ps1
 ```
 >Note: If you now receive an errormessage stating that running scripts is disabled on your system, 

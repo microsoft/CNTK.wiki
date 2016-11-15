@@ -27,7 +27,7 @@ Below we assume that you have unpacked the CNTK Binary package to `/home/usernam
 
 - Run:
   ```
-  cd /home/username/cntk/Scripts/linux
+  cd /home/username/cntk/Scripts/install/linux
   ./install-cntk.sh
   ```
  
