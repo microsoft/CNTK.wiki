@@ -13,7 +13,7 @@ The following interfaces are supported:
 * C++
 
 Read more about CNTK Library API in this [Wiki Article](https://github.com/microsoft/cntk/wiki/CNTK-Library-API).  
-Detailed description ofr the Python API can be found in [CNTK Python API Documentation](https://cntk.ai/pythondocs/).
+Detailed description of the Python API can be found in [CNTK Python API Documentation](https://cntk.ai/pythondocs/).
 
 ### Python Examples and Tutorials (Jupyter Notebooks)
 

@@ -55,3 +55,8 @@ This is our first and still experimental release of the Python API, so some extr
 * Install Python and Spinx (http://www.sphinx-doc.org/)
 * Build documentation with Sphinx as described in https://github.com/Microsoft/CNTK/blob/master/contrib/Python/doc/README.txt
 * Open documentation and setup Python API as described
+
+> Update: please note that this version of the Python API is superceded by the
+> new CNTK v2 Python API, and removed in CNTK version 2.0.beta4.0 and up. A
+> detailed description of the Python API can be found in the [CNTK Python API
+> Documentation](https://cntk.ai/pythondocs/).
