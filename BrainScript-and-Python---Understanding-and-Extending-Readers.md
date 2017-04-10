@@ -116,12 +116,13 @@ on Linux `Cntk.Composite.so` should be `lib` folder that sits side-by-side to th
 
 Currently CNTK supports the below deserializers:
 
-| Deserializer type          | Module               | Description                              |
-| -----------------          | ------               | -----------                              |
-| HTKFeatureDeserializer     | HTKDeserializers     | Deserializer for HTK feature files       |
-| HTKMLFDeserializer         | HTKDeserializers     | Deserializer for HTK MLF files           |
-| ImageDeserializer          | ImageReader          | Deserializer for images that uses OpenCV |
-| CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for CNTK text format files  |
+| Deserializer type          | Module               | Description                                                            |
+| -----------------          | ------               | -----------                                                            |
+| HTKFeatureDeserializer     | HTKDeserializers     | Deserializer for HTK feature files                                     |
+| HTKMLFDeserializer         | HTKDeserializers     | Deserializer for HTK MLF files                                         |
+| ImageDeserializer          | ImageReader          | Deserializer for images encoded as plain files or in zip archive.      |
+| Base64ImageDeserializer    | ImageReader          | Deserializer for images encoded as base64 strings in the mapping file. |
+| CNTKTextFormatDeserializer | CNTKTextFormatReader | Deserializer for CNTK text format files                                |
 
 Please refer to the tables [below](./Deserializers-and-Transforms#configuration-options) for the full description of the configuration parameters.
 
@@ -306,9 +307,15 @@ Same options that can be used with [CNTKTextFormatReader](./CNTKTextFormat-Reade
 
 ### ImageDeserializer options
 
-* `file`: a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc) and 0-based label.
+* `file`: a simple text file where each line contains a tab-separated mapping between logical sequence key, image file (e.g. JPEG, PNG etc.) and 0-based label.
 
 For more information please see [ImageReader](./Image-reader#crop-transform).
+
+### Base64ImageDeserializer options
+
+This deserializer supports the same options that can be used with ImageDeserializer. The only difference is in the format of the mapping file:
+
+* `file`: a simple text file where each line contains a tab-separated mapping between logical sequence key (optional, can be omitted), 0-based category label and base 64 encoded image file (e.g. JPEG, PNG etc.).
 
 # Configuring a reader (minibatch source) in Python
 
