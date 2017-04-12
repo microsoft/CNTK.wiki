@@ -2,13 +2,8 @@
 * [Train models](./How-do-I-Train-Models-in-BrainScript) 
 * [Evaluate models](./How-do-I-Evaluate-Models-in-BrainScript) 
 * [Adapt models](./How-do-I-Adapt-Models-in-BrainScript) 
+* [Read things](./How-do-I-Read-Things-in-BrainScript) 
 
-
-Read things 
-
-* [[Specify multiple label streams with the HTKMLFReader]]? 
-* [Use the built-in readers to train a network model using multiple input files](Use-built-in-readers-with-multiple-inputs)? 
-* [[Put labels and features in separate files with CNTKTextFormatReader]]?
 
 Deal with errors 
 
