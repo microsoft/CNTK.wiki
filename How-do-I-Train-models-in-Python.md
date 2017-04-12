@@ -1,3 +1,26 @@
+
+ * [[Interpret the use of MinibatchSource.next_minibatch]]?
+
+ * [[Interpret the use of MinibatchSource.next_minibatch]]?
+
+ * [[Load pre-trained checkpointed model and continue retraining]]?
+
+ * [[Load pre-trained checkpointed model and continue retraining]]?
+
+ * [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd]]?
+
+ * [[Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd]]?
+
+ * [[Train two or more models jointly]]?
+
+ * [[Train two or more models jointly]]?
+
+ * [Train with a weighted loss]()?
+ * [Train a multilabel classifier in Python]()? 
+ * [Train an Image auto encoder using Deconvolution and Unpooling]?
+ * [Object Detection using Fast R-CNN]()?
+ * [Build your own image classifier using Transfer Learning]()?
+
 ## Interpret the use of MinibatchSource.next_minibatch
 
 **TODO** This material applies to all of CNTK and should move to a common location
