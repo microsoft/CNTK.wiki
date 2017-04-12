@@ -1,16 +1,7 @@
 * [Express things](./How-do-I-Express-Things-in-BrainScript)
 * [Train models](./How-do-I-Train-Models-in-BrainScript) 
+* [Evaluate models](./How-do-I-Evaluate-Models-in-BrainScript) 
 
-Evaluate models 
-
-* [[Interpret the training loss]]?
-* [[Do early stopping]]? 
-* [[Monitor the error on a held out set during training]]?  
-* [Set the dropout rate to 0 during evaluation/testing](Dropout-during-evaluation)? 
-* [[Evaluate my newly trained model but output the activations at an intermediate layer]]? 
-* [[Associate an id with a prediction]]? 
-* [Deploy model evaluation on Windows](https://github.com/Microsoft/CNTK/wiki/CNTK-Evaluation-Overview#eval-samples-in-cntk-binary-download-package-for-windows)? 
-* [[Evaluate a model in an Azure WebApi]] 
 
 Adapt models 
 
