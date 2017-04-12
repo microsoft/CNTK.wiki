@@ -44,7 +44,7 @@ The CNTKTextFormatReader can tolerate a `maxErrors` number of malformed lines (d
 
 means that that the reader has encountered more than `maxErrors` malformed lines. Make sure you have generated the input file correctly (e.g. there are no stray vertical bars in comment streams (`|#`)) or increase `maxErrors` if recreating the input file is close to impossible.
 
-## Compatible dimensions in reader and config
+## Deal with "InputValue operation had its row dimension x changed by the reader to y" (Compatible dimensions in reader and config)
 
 There are two typical cases where you might see this error message. The underlying reason is that the reader config and the training config do not agree. 
 
@@ -63,3 +63,9 @@ A second case is when you provide a wrong hint to the reader by saying
 featureNodes = (z)
 ```
 and `z` is not an actual input but an expression.
+
+## Avoid the error CURAND failure 201
+
+You are probably running on a Pascal GPU (for example a GTX 1080) and are using a Microsoft Cognitive Toolkit compiled with CUDA 7.5.
+
+Starting with CNTK 2 Beta 5 the Window binary packages are generated using NVIDIA CUDA 8 and will not show this problem anymore. Please update you local CNTK version.
