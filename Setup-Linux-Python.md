@@ -21,6 +21,9 @@ Note that the CNTK GPU-1bit-SGD version is licensed under a specific [1bit-SGD L
 | 3.5 | CPU-Only | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0rc1-cp35-cp35m-linux_x86_64.whl`
 |  | GPU | `https://cntk.ai/PythonWheel/GPU/cntk-2.0rc1-cp35-cp35m-linux_x86_64.whl` |
 |  | GPU-1bit-SGD | `https://cntk.ai/PythonWheel/GPU-1bit-SGD/cntk-2.0rc1-cp35-cp35m-linux_x86_64.whl` |
+| 3.6 | CPU-Only | `https://cntk.ai/PythonWheel/CPU-Only/cntk-2.0rc1-cp36-cp36m-linux_x86_64.whl`
+|  | GPU | `https://cntk.ai/PythonWheel/GPU/cntk-2.0rc1-cp36-cp36m-linux_x86_64.whl` |
+|  | GPU-1bit-SGD | `https://cntk.ai/PythonWheel/GPU-1bit-SGD/cntk-2.0rc1-cp36-cp36m-linux_x86_64.whl` |
 
 ### Prerequisites
 
@@ -34,7 +37,7 @@ Make sure that it's libraries can be found, e.g., by setting up `LD_LIBRARY_PATH
 
 ### Anaconda3
 
-We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4, and 3.5. We will support Python 3.6 on Anaconda in the near future.
+We have been testing CNTK with Anaconda3 4.1.1 and Python versions 2.7, 3.4, 3.5, as well as Anaconda3 4.3.1 with Python version 3.6.
 If you do not have an Anaconda3 Python installation, install [Anaconda3 4.1.1 Python for Linux (64-bit)](https://repo.continuum.io/archive/Anaconda3-4.1.1-Linux-x86_64.sh).
 
 Below we assume that the [prerequisites above](#prerequisites) are satisfied.
