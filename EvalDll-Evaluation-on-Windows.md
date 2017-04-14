@@ -1,4 +1,4 @@
-The EvalDll library on Windows is provided both as C++ and C# library. A NuGet package is also available at Nuget.org.
+The EvalDll library on Windows is provided both as C++ and C# library. A NuGet package is also available at Nuget.org. Please note that Visual Studio 2015 Update 3 is required and the target platform in the project property should be X64.
 
 ## Using the EvalDll library
 The EvalDll library enables programmatic model evaluation on CPU (GPU is not supported).  
