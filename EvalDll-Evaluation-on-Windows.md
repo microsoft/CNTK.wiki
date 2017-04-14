@@ -52,7 +52,7 @@ Please refer to the [NuGet Package](./NuGet-Package) page for details on how to 
 If you do not want to use NuGet Package, you can add `Cntk.Eval.Wrapper-<VERSION>.dll` as reference to your project. Please make sure in this case that the path to the `Cntk.Eval.Wrapper` dll and its [dependencies](./EvalDll-Evaluation-on-Windows#shipping-eval-v1-library-with-your-windows-application) below are included in the search path of dlls for your application.
 
 ## Shipping EvalDll Library with your Windows application
-EvalDll requires the Visual C++ Redistributable Package for Visual Studio 2015 to be installed on the system where your application is going to run. 
+EvalDll requires the Visual C++ Redistributable Package for Visual Studio 2015 to be installed on the system where your application is going to run. And the target platform in the project property should be X64.
 
 This [page](./CNTK-Shared-Libraries-Naming-Format) describes how CNTK binary files are named.
 
