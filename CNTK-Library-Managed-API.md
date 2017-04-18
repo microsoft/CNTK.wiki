@@ -641,6 +641,90 @@ Parameter:
 *  _device_: on which device the NDArrayView object should be created.
 *  _readOnly_: the NDArrayView object is read-only if this flag is `true`.
 
+***
+`public DeviceDescriptor Device`
+
+Descriptor of the device that 'this' NDArrayView resides on.
+
+***
+`public NDShape Shape`
+
+Shape of 'this' NDArrayView.
+
+***
+`public DataType DataType`
+
+DataType(./CNTK-Library-Managed-API#enum-datatype) of the data that 'this' NDArrayView stores.
+
+***
+`public StroageFormat StorageFormat`
+
+The storage format of 'this' NDArrayView.
+
+***
+`public bool IsSparse`
+
+A boolean value indicating whether 'this' NDArrayView contains data in sparse storage format.
+
+***
+`public bool IsReadOnly`
+
+A boolean value indicating whether 'this' NDArrayView is read-only.
+
+***
+`public NDArrayView DeepClone()`
+
+Creates a new NDArrayView with newly allocated storage on the same device as 'this' view and copies 'this' view's contents into the newly allocated view.
+
+***
+`public NDArrayView DeepClone(bool readOnly)`
+
+Creates a new NDArrayView with newly allocated storage on the same device as 'this' view and copies 'this' view's contents into the newly allocated view.
+
+Parameter:
+*  _readOnly_: the new NDArrayView object is read-only if this flag is `true`.
+
+***
+`public NDArrayView DeepClone(DeviceDescriptor device, bool readOnly)`
+
+Creates a new NDArrayView with newly allocated storage on the specified device and copies 'this' view's contents into the newly allocated view.
+
+Parameter:
+*  _device_: on which device the new NDArrayView object should be created.
+*  _readOnly_: the new NDArrayView object is read-only if this flag is `true`.
+
+***
+`public NDArrayView Alias(bool readOnly)`
+
+Creates a new NDArrayView which is an alias of 'this' view; i.e. a new view of the same shape as 'this' over the same underlying data.
+
+Parameter:
+*  _readOnly_: the new NDArrayView object is read-only if this flag is `true`.
+
+***
+`public NDArrayView AsShape(NDShape newShape)`
+
+Creates a new NDArrayView which is an alias of 'this' view but with a new shape.
+
+Parameter:
+*  _newShape_: the shape of the new NDArrayView object.
+
+***
+`public void CopyFrom(NDArrayView source)`
+
+Copies the contents of the 'source' NDArrayView to 'this' view. The shapes of the 'source' view and 'this' view must be identical.
+
+Parameter:
+*  _source_: the source NDArrayView whose content is copied to 'this' view.
+
+***
+`public void ChangeDevice(DeviceDescriptor device)`
+
+Change the device of 'this' NDArrayView to the specified device.
+
+Parameter:
+*  _device_: the target device of 'this' NDArrayView object.
+
 ## `class Axis`
 Denotes an Axis of a [`Variable`](./CNTK-Library-Managed-API#class-variable). Besides the static axes corresponding to each of the axes of the Variable's shape, Variables of kind 'Input' and any 'Output' Variables dependent on an 'Input' Variable also have 2 additional dynamic axes whose dimensions are known only when the Variable is bound to actual data during compute (viz. sequence axis and batch axis denoting the axis along which multiple sequences are batched)
 
@@ -660,6 +744,28 @@ Returns a boolean value indicating whether 'this' Axis corresponds to a static a
 `public bool IsDynamic { get; }`
 
 Returns a boolean value indicating whether 'this' Axis corresponds to a dynamic axis.
+
+## `class Utils`
+
+***
+`public static void SetMaxNumCPUThreads(int numCPUThreads)`
+
+Sets the process-wide maximum number of CPU threads to be used by any individual compute operation.
+
+***
+`public static int GetMaxNumCPUThreads()`
+
+Returns the process-wide maximum number of CPU threads to be used by any individual compute operation.
+
+***
+`public static void SetTraceLevel(TraceLevel value)`
+
+Specifies global logging verbosity level.
+
+***
+`public static TraceLevel GetTraceLevel()`
+
+Returns current logging verbosity level.
 
 ## `enum VariableKind`
 Denotes the kind of a symbolic [`Variable`](./CNTK-Library-Managed-API#class-variable) object
@@ -711,5 +817,15 @@ Denotes how Parameters are handled when cloning a Function.
 `Clone,` // New learnable Parameters are created and initialized with the current values of the corresponding Parameters of the Function being cloned.   
 `Freeze` // Parameters are cloned and made immutable.   
 `}`
+
+## `enum TraceLevel`
+Denotes logging verbosity levels.
+
+***
+`{`    
+`Error,`       
+`Warning,`      
+`Info`      
+`}`   
 
 
