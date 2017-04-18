@@ -134,67 +134,6 @@ Parameters:
 ## `class Value`
 A `Value` is a multi-dimensional array with an optional mask and is the actual data fed into or produced from a computation.
 
-Properties:
-
-***
-`public DataType DataType { get; }`
-
-[DataType](./CNTK-Library-Managed-API#enum-datatype) of the data contained in 'this' Value object.
-
-***
-`public DeviceDescriptor Device { get; }`
-
-The descriptor of the device that 'this' Value resides on.
-
-***
-`public NDShape Shape { get; }`
-
-The shape of 'this' Value.
-
-***
-`public StroageFormat StorageFormat { get; }`
-
-The storage format of 'this' Value. 
-
-***
-`public bool IsSparse { get; }`
-
-A boolean value indicating whether 'this' Value contains data in sparse storage format.
-
-***
-`public bool IsReadOnly { get; }`
-
-A boolean value indicating whether 'this' Value is read-only.
-
-***
-`public int maskedCount { get; }`
-
-The number of masked/invalid values in 'this' Value.
-
-***
-`public void CopyFrom(Value Source)`
-
-Copies the contents of `source` to 'this' Value. The shapes of the _Source_'s data and mask must be identical to 'this' Value's data and mask.
- 
-Parameter:
-*  _Source_: The source object from which 'this' Value is copied.
-
-***
-`public IList<IList<T>> GetDenseData<T>(Variable outputVariable)`
-
-Gets the data stored in the Value object as a list of sequences with variable length in dense format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<T>, contains a variable number of samples. Each sample consists of a fixed number of elements with type of 'T'. The number of elements is determined by the shape of outputVariable. The number of samples is the count of elements in IList<T> divided by the count of elements of the sample.
- 
-Parameter:
-*  _outputVariable_: The variable that 'this' Value denotes to. The shape of the variable should match the shape of 'this' Value.
-
-***
-`public IList<IList<int>> GetOneHotData(Variable outputVariable)`
-
-Gets the data stored in the Value object as a list of sequences with variable length in one-hot vector format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<int>, contains a variable number of samples. Each sample is represented by an index to the one-hot vector. The number of samples is the count of elements in IList<int>.
- 
-Parameter:
-*  _outputVariable_: The variable that 'this' Value denotes to. The size of the one-hot vector should match that defined in the variable.
-
 ***
 ### The following methods create a Value object using dense input with the specified tensor shape.
 
@@ -254,6 +193,7 @@ Parameters:
 *  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _batchOfSequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
+
 
 ***
 ### The following methods create a Value object using one-hot vector input.
@@ -415,6 +355,98 @@ Parameters:
 *  _sequenceStartFlags_: A collection of boolean values. Each element represents whether the corresponding sequence in _sequences_ is a new sequence (in case of `true`) or a continuation of a previous sequence (in case of `false`).
 *  _device_: on which device the Value object should be created.
 *  _readOnly_: the Value is read-only if this flag is `true`.
+
+***
+### A Value object contains the following properties and methods.
+
+***
+`public Value(NDArrayView data)`
+
+Constructs a multi-dimensional value with no mask.
+
+***
+`public Value(NDArrayView data, NDMask mask)`
+
+Constructs a multi-dimensional value with an associated mask.
+
+***
+`public DataType DataType { get; }`
+
+[DataType](./CNTK-Library-Managed-API#enum-datatype) of the data contained in 'this' Value object.
+
+***
+`public DeviceDescriptor Device { get; }`
+
+The descriptor of the device that 'this' Value resides on.
+
+***
+`public NDShape Shape { get; }`
+
+The shape of 'this' Value.
+
+***
+`public StroageFormat StorageFormat { get; }`
+
+The storage format of 'this' Value.
+
+***
+`public bool IsSparse { get; }`
+
+A boolean value indicating whether 'this' Value contains data in sparse storage format.
+
+***
+`public bool IsReadOnly { get; }`
+
+A boolean value indicating whether 'this' Value is read-only.
+
+***
+`public int maskedCount { get; }`
+
+The number of masked/invalid values in 'this' Value.
+
+***
+`public void CopyFrom(Value Source)`
+
+Copies the contents of `source` to 'this' Value. The shapes of the _Source_'s data and mask must be identical to 'this' Value's data and mask.
+
+Parameter:
+*  _Source_: The source object from which 'this' Value is copied.
+
+***
+`public Value DeepClone()`
+
+Creates a new Value with newly allocated storage on the same device as 'this' Value and copies 'this' Value's contents into the newly allocated Value.
+
+***
+`public Value DeepClone(bool readOnly)`
+
+Creates a new Value with newly allocated storage on the same device as 'this' Value and copies 'this' Value's contents into the newly allocated Value.
+
+Parameter:
+*  _readOnly_: the new Value object is read-only if this flag is `true`.
+
+***
+`public Value Alias(bool readOnly)`
+
+Creates a new Value which is an alias of 'this' Value.
+Parameter:
+*  _readOnly_: the new Value object is read-only if this flag is `true`.
+
+***
+`public IList<IList<T>> GetDenseData<T>(Variable outputVariable)`
+
+Gets the data stored in the Value object as a list of sequences with variable length in dense format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<T>, contains a variable number of samples. Each sample consists of a fixed number of elements with type of 'T'. The number of elements is determined by the shape of outputVariable. The number of samples is the count of elements in IList<T> divided by the count of elements of the sample.
+
+Parameter:
+*  _outputVariable_: The variable that 'this' Value denotes to. The shape of the variable should match the shape of 'this' Value.
+
+***
+`public IList<IList<int>> GetOneHotData(Variable outputVariable)`
+
+Gets the data stored in the Value object as a list of sequences with variable length in one-hot vector format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<int>, contains a variable number of samples. Each sample is represented by an index to the one-hot vector. The number of samples is the count of elements in IList<int>.
+
+Parameter:
+*  _outputVariable_: The variable that 'this' Value denotes to. The size of the one-hot vector should match that defined in the variable.
 
 ***
 ### The following methods will be deprecated soon. Please use GetDenseData() and GetOneHotData() described above.
