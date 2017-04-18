@@ -72,7 +72,7 @@ Parameters:
 ***
 `public Function FindByName(string name, bool nestedSearchInsideBlockFunction)`
 
-Find a function with the given name in the Function graph underlying 'this' Function. If more than one function with the same name exists, an exception is thrown. If nestedSearchInsideBlockFunction is true, search all functions inside block functions too.
+Finds a function with the given name in the Function graph underlying 'this' Function. If more than one function with the same name exists, an exception is thrown. If nestedSearchInsideBlockFunction is true, search all functions inside block functions too.
 
 Parameters:
 *  _name_: the name to be searched for.
@@ -81,7 +81,7 @@ Parameters:
 ***
 `public IList<Function> FindAllWithName(string name, bool nestedSearchInsideBlockFunction = false)`
 
-Find a list of functions with the given name in the Function graph underlying 'this' Function. If nestedSearchInsideBlockFunction is true, search all functions inside block functions too.
+Finds a list of functions with the given name in the Function graph underlying 'this' Function. If nestedSearchInsideBlockFunction is true, search all functions inside block functions too.
 
 Parameters:
 *  _name_: the name to be searched for.
@@ -90,7 +90,7 @@ Parameters:
 ***
 `public static Function LoadModel(string modelFile, DeviceDescriptor computeDevice)`
 
-Load a Function from a model file.
+Loads a Function from a model file.
 
 Parameters:
 *  _modelFile_: the path to the model file.
@@ -99,7 +99,7 @@ Parameters:
 ***
 `public static Function LoadModel(byte[] modelBuffer, DeviceDescriptor computeDevice)`
 
-Load a Function from a memory buffer representing a model.
+Loads a Function from a memory buffer representing a model.
 
 Parameters:
 *  _modelBuffer_: the byte array contains the serialized model content.
@@ -108,7 +108,7 @@ Parameters:
 ***
 `public static Function Combine(IEnumerable<Variable> operands)`
 
- Create a new Function instance which combines the outputs of the specified list of 'operands' of Functions. The 'Outputs' of the new 'Function' are union of the 'Outputs' of each of the specified 'operands' Functions. As an example, when creating a classification model, typically the CrossEntropy loss Function and the ClassificationError Function comprise the roots of the computation graph which can be "Combine"d to create a single Function with 2 outputs; viz. CrossEntropy loss and ClassificationError output.
+ Creates a new Function instance which combines the outputs of the specified list of 'operands' of Functions. The 'Outputs' of the new 'Function' are union of the 'Outputs' of each of the specified 'operands' Functions. As an example, when creating a classification model, typically the CrossEntropy loss Function and the ClassificationError Function comprise the roots of the computation graph which can be "Combine"d to create a single Function with 2 outputs; viz. CrossEntropy loss and ClassificationError output.
 
 Parameters:
 *  _operands_: the list of the functions or variables that should be included in the Outputs of the new function.
@@ -182,7 +182,7 @@ Parameter:
 ***
 `public IList<IList<T>> GetDenseData<T>(Variable outputVariable)`
 
-Get the data stored in the Value object as a list of sequences with variable length in dense format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<T>, contains a variable number of samples. Each sample consists of a fixed number of elements with type of 'T'. The number of elements is determined by the shape of outputVariable. The number of samples is the count of elements in IList<T> divided by the count of elements of the sample.
+Gets the data stored in the Value object as a list of sequences with variable length in dense format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<T>, contains a variable number of samples. Each sample consists of a fixed number of elements with type of 'T'. The number of elements is determined by the shape of outputVariable. The number of samples is the count of elements in IList<T> divided by the count of elements of the sample.
  
 Parameter:
 *  _outputVariable_: The variable that 'this' Value denotes to. The shape of the variable should match the shape of 'this' Value.
@@ -190,7 +190,7 @@ Parameter:
 ***
 `public IList<IList<int>> GetOneHotData(Variable outputVariable)`
 
-Get the data stored in the Value object as a list of sequences with variable length in one-hot vector format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<int>, contains a variable number of samples. Each sample is represented by an index to the one-hot vector. The number of samples is the count of elements in IList<int>.
+Gets the data stored in the Value object as a list of sequences with variable length in one-hot vector format. This method returns an IList<IList<T>>. Each element of the outer list represents a sequence. Each sequence, represented by IList<int>, contains a variable number of samples. Each sample is represented by an index to the one-hot vector. The number of samples is the count of elements in IList<int>.
  
 Parameter:
 *  _outputVariable_: The variable that 'this' Value denotes to. The size of the one-hot vector should match that defined in the variable.
@@ -541,12 +541,12 @@ Denotes a multi-dimensional rectangular shape.
 ***
 `public NDShape()`
 
-Construct a NDShape with 0 axes, which denotes a scalar.
+Constructs a NDShape with 0 axes, which denotes a scalar.
 
 ***
 `public NDShape(int numAxes, int dimension)`
 
-Construct a NDShape instance with the specified rank and dimension size. Each axis has the same dimensionality.
+Constructs a NDShape instance with the specified rank and dimension size. Each axis has the same dimensionality.
 
 Parameter:
 *  _numAxes_: the number of axes of the shape.
@@ -555,7 +555,7 @@ Parameter:
 ***
 `public NDShape(int numAxes)`
 
-Construct a NDShape instance with the specified rank. The dimensionality in each axis is `NDShape.InferredDimension`.
+Constructs a NDShape instance with the specified rank. The dimensionality in each axis is `NDShape.InferredDimension`.
 
 Parameter:
 *  _numAxes_: the number of axes of the shape.
@@ -563,7 +563,7 @@ Parameter:
 ***
 `public static NDShape CreateNDShape(IEnumerable<int> dimensions)`
 
-Create a NDShape instance with specified dimensions.
+Creates a NDShape instance with specified dimensions.
 Parameter:
 *  _dimensions_: the dimension size of each axis.
 
@@ -590,12 +590,12 @@ Returns the dimension size of the specified axis.
 ***
 `public int IsUnknown { get; }`
 
-Returns a boolean indicating if 'this' shape is the special Unknown shape.
+A boolean indicating if 'this' shape is the special Unknown shape.
 
 *** 
 `public int HasInferredDimension { get; }`
 
-Returns a boolean value indicating if the dimension size for any of the axes of 'this' shape is unknown/inferred (NDShape.InferredDimension).
+A boolean value indicating if the dimension size for any of the axes of 'this' shape is unknown/inferred (NDShape.InferredDimension).
 
 ***
 `public NDShape AppendShape(NDShape shape)`
@@ -619,7 +619,7 @@ Denotes a multi-dimensional writable or read-only array of elemental values. Thi
 `public NDArrayView(NDShape viewShape, float[] dataBuffer, DeviceDescriptor device, bool readOnly = false)`
 `public NDArrayView(NDShape viewShape, double[] dataBuffer, DeviceDescriptor device, bool readOnly = false)`
 
-Construct a NDArrayView with the specified 'dataBuffer' in dense format as the backing storage on the specified device.
+Constructs a NDArrayView with the specified 'dataBuffer' in dense format as the backing storage on the specified device.
 
 Parameter:
 *  _viewShape_: the shape of the NDArrayView being created.
@@ -631,7 +631,7 @@ Parameter:
 `public NDArrayView(NDShape viewShape, int[] colStarts, int[] rowIndices, float[] nonZeroValues, DeviceDescriptor device, bool readOnly = false)`
 `public NDArrayView(NDShape viewShape, int[] colStarts, int[] rowIndices, double[] nonZeroValues, DeviceDescriptor device, bool readOnly = false)`
 
-Construct a NDArrayView with the specified storage in sparse CSC format on the specified device. The specified sparse data must outlive the created NDArrayView object.
+Constructs a NDArrayView with the specified storage in sparse CSC format on the specified device. The specified sparse data must outlive the created NDArrayView object.
 
 Parameter:
 *  _viewShape_: the shape of the NDArrayView being created.
@@ -644,17 +644,17 @@ Parameter:
 ***
 `public DeviceDescriptor Device`
 
-Descriptor of the device that 'this' NDArrayView resides on.
+The DeviceDescriptor of the device that 'this' NDArrayView resides on.
 
 ***
 `public NDShape Shape`
 
-Shape of 'this' NDArrayView.
+The shape of 'this' NDArrayView.
 
 ***
 `public DataType DataType`
 
-DataType(./CNTK-Library-Managed-API#enum-datatype) of the data that 'this' NDArrayView stores.
+The DataType of the data that 'this' NDArrayView stores.
 
 ***
 `public StroageFormat StorageFormat`
@@ -720,7 +720,7 @@ Parameter:
 ***
 `public void ChangeDevice(DeviceDescriptor device)`
 
-Change the device of 'this' NDArrayView to the specified device.
+Changes the device of 'this' NDArrayView to the specified device.
 
 Parameter:
 *  _device_: the target device of 'this' NDArrayView object.
