@@ -69,7 +69,7 @@ Evaluates the Function using the specified _arguments_ as input. It uses provide
 Parameters:
 *  _arguments_: the input variables and their values of the Function.
 *  _outputs_: stores the output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case CNTK Library allocates the actual storage for the output result. In both cases, on return the Value object contains the result of the corresponding output of the Function. If a _null_ Value was specified, and _createPersistentOutputValues_ is false, the Value object created by CNTK Library is temporary and only guaranteed to be valid until the next Forward/Backward call. If it needs to be accessed later, you should set _createPersistentOutputValues_ to true.
-* _createPersistentOutputValues_: specifies whether a persistent or a temprary Value object is created by CNTK Library, if a _null_ Value was specified for a Varaible in _outputs_. If _createPersistentOutputValues_ is true, persistent Value objects are created. Otherwise, the Value objects created by CNTK Library are temporary and only guaranteed to be valid until the next Forward/Backward call.
+* _createPersistentOutputValues_: specifies whether a persistent or a temporary Value object is created by CNTK Library, when a _null_ Value was specified for a Variable in _outputs_. If _createPersistentOutputValues_ is true, persistent Value objects are created. Otherwise, the Value objects created by CNTK Library are temporary and only guaranteed to be valid until the next Forward/Backward call.
 *  _computeDevice_: the device on which the computation is executed. It should be aligned with the device on which the model is loaded.
 
 ***
