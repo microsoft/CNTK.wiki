@@ -52,24 +52,24 @@ A boolean value indicating whether 'this' Function is a primitive Function.
 A boolean value indicating whether 'this' Function is a block Function.
 
 ***
-`public void Evaluate(IDictionary<Variable, Value> arguments, IDictionary<Variable, Value> outputs, DeviceDescriptor computeDevice)`
+`public void Evaluate(IDictionary<Variable, Value> inputs, IDictionary<Variable, Value> outputs, DeviceDescriptor computeDevice)`
 
-Evaluates the Function using the specified _arguments_ as input. It uses provided [Values](./CNTK-Library-Managed-API#class-value) corresponding to each input variable specified in the _arguments_ dictionary to compute the outputs of the Function. The outputs are stored in the output Values corresponding to the output variables in the _outputs_ dictionary.
+Evaluates the Function using the specified _arguments_ as input. It computes the outputs of the Function based on the [Values](./CNTK-Library-Managed-API#class-value) provided for each input variable specified in the _inputs_ dictionary. The outputs are stored in the output Values corresponding to the output variables in the _outputs_ dictionary.
 
 Parameters:
-*  _arguments_: the input variables and their values of the Function.
-*  _outputs_: stores the output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case CNTK Library allocates the actual storage for the output result. In both cases, on return the Value object contains the result of the corresponding output of the Function. If a _null_ Value was specified, the Value object created by CNTK Library is temporary and only guaranteed to be valid until the next Forward/Backward call. If it needs to be accessed later, you should use the Evaluate() method below which allows you to create persistent Value objects, or you must explicitly _DeepClone_ the temporay Value object.
+*  _inputs_: the input variables and their values of the Function.
+*  _outputs_: output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case the function allocates the storage for the output results. In both cases, on return the Value object contains the result of the corresponding output of the Function. If a _null_ Value was specified, the Value object created by CNTK Library is temporary and only guaranteed to be valid until the next Forward/Backward call. If it needs to be accessed later, you should use the Evaluate() method below which allows you to create persistent Value objects, or you must explicitly _DeepClone_ the temporary Value object.
 *  _computeDevice_: the device on which the computation is executed. It should be aligned with the device on which the model is loaded.
 
 ***
 `public void Evaluate(IDictionary<Variable, Value> inputs, IDictionary<Variable, Value> outputs, bool createPersistentOutputValues, DeviceDescriptor computeDevice)`
 
-Evaluates the Function using the specified _arguments_ as input. It uses provided [Values](./CNTK-Library-Managed-API#class-value) corresponding to each input variable specified in the _arguments_ dictionary to compute the outputs of the Function. The outputs are stored in the output Values corresponding to the output variables in the _outputs_ dictionary.
+Evaluates the Function using the specified _arguments_ as input. It computes the outputs of the Function based on the [Values](./CNTK-Library-Managed-API#class-value) provided for each input variable specified in the _inputs_ dictionary. The outputs are stored in the output Values corresponding to the output variables in the _outputs_ dictionary.
 
 Parameters:
-*  _arguments_: the input variables and their values of the Function.
-*  _outputs_: stores the output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case CNTK Library allocates the actual storage for the output result. In both cases, on return the Value object contains the result of the corresponding output of the Function. If a _null_ Value was specified, and _createPersistentOutputValues_ is false, the Value object created by CNTK Library is temporary and only guaranteed to be valid until the next Forward/Backward call. If it needs to be accessed later, you should set _createPersistentOutputValues_ to true.
-* _createPersistentOutputValues_: specifies whether a persistent or a temporary Value object is created by CNTK Library, when a _null_ Value was specified for a Variable in _outputs_. If _createPersistentOutputValues_ is true, persistent Value objects are created. Otherwise, the Value objects created by CNTK Library are temporary and only guaranteed to be valid until the next Forward/Backward call.
+*  _inputs_: the input variables and their values of the Function.
+*  _outputs_: output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case the method allocates the storage for the output results. In both cases, on return the Value object contains the result of the corresponding output of the Function. If a _null_ Value was specified, and _createPersistentOutputValues_ is false, the Value object created by CNTK Library is temporary and only guaranteed to be valid until the next Forward/Backward call.
+* _createPersistentOutputValues_: Only relevant if a _null_ Value was specified in output. If it is set to _true_, the method will create presistent Value objects, otherwise the Value objects are temporary and are only valid until the next Forward/Backward call.
 *  _computeDevice_: the device on which the computation is executed. It should be aligned with the device on which the model is loaded.
 
 ***
