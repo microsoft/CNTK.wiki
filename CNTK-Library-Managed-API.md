@@ -58,7 +58,18 @@ Evaluates the Function using the specified _arguments_ as input. It uses provide
 
 Parameters:
 *  _arguments_: the input variables and their values of the Function.
-*  _outputs_: store the output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case CNTK Library allocates the actual storage for the output value. In both cases, on return the Value object contains the result of the corresponding output of the Function.
+*  _outputs_: stores the output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case CNTK Library allocates the actual storage for the output result. In both cases, on return the Value object contains the result of the corresponding output of the Function. If a _null_ Value was specified, the Value object created by CNTK Library is temporary and only guaranteed to be valid until the next Forward/Backward call. If it needs to be accessed later, you should use the Evaluate() method below which allows you to create persistent Value objects, or you must explicitly _DeepClone_ the temporay Value object.
+*  _computeDevice_: the device on which the computation is executed. It should be aligned with the device on which the model is loaded.
+
+***
+`public void Evaluate(IDictionary<Variable, Value> inputs, IDictionary<Variable, Value> outputs, bool createPersistentOutputValues, DeviceDescriptor computeDevice)`
+
+Evaluates the Function using the specified _arguments_ as input. It uses provided [Values](./CNTK-Library-Managed-API#class-value) corresponding to each input variable specified in the _arguments_ dictionary to compute the outputs of the Function. The outputs are stored in the output Values corresponding to the output variables in the _outputs_ dictionary.
+
+Parameters:
+*  _arguments_: the input variables and their values of the Function.
+*  _outputs_: stores the output values for each output variable. The caller may specify the Value object for storing the output or pass _null_ in which case CNTK Library allocates the actual storage for the output result. In both cases, on return the Value object contains the result of the corresponding output of the Function. If a _null_ Value was specified, and _createPersistentOutputValues_ is false, the Value object created by CNTK Library is temporary and only guaranteed to be valid until the next Forward/Backward call. If it needs to be accessed later, you should set _createPersistentOutputValues_ to true.
+* _createPersistentOutputValues_: specifies whether a persistent or a temprary Value object is created by CNTK Library, if a _null_ Value was specified for a Varaible in _outputs_. If _createPersistentOutputValues_ is true, persistent Value objects are created. Otherwise, the Value objects created by CNTK Library are temporary and only guaranteed to be valid until the next Forward/Backward call.
 *  _computeDevice_: the device on which the computation is executed. It should be aligned with the device on which the model is loaded.
 
 ***
@@ -67,7 +78,7 @@ Parameters:
 Clones 'this' Function.
 
 Parameters:
-*  _parameterCloneMethod_: specify how the parameters of Function are cloned: `ParameterCloningMethod.Share` - Parameters are shared between the Function being cloned and the new clone. This value should be used if the cloned Function is used for concurrent evaluation. `ParameterCloningMethod.Clone` - New learnable Parameters are created and initialized with the current values of the corresponding Parameters of the Function being cloned. `ParameterCloningMethod.Freeze` - Parameters are cloned and made immutable; i.e. Constants in the new clone (e.g. for use as a fixed feature extractor). ParameterCloningMethod is defined [here](./CNTK-Library-Managed-API#enum-parametercloningmethod).
+*  _parameterCloneMethod_: specifies how the parameters of Function are cloned: `ParameterCloningMethod.Share` - Parameters are shared between the Function being cloned and the new clone. This value should be used if the cloned Function is used for concurrent evaluation. `ParameterCloningMethod.Clone` - New learnable Parameters are created and initialized with the current values of the corresponding Parameters of the Function being cloned. `ParameterCloningMethod.Freeze` - Parameters are cloned and made immutable; i.e. Constants in the new clone (e.g. for use as a fixed feature extractor). ParameterCloningMethod is defined [here](./CNTK-Library-Managed-API#enum-parametercloningmethod).
 
 ***
 `public Function FindByName(string name, bool nestedSearchInsideBlockFunction)`
