@@ -219,7 +219,7 @@ CNTK supports Python 2.7, Python 3.4, Python 3.5, and Python 3.6. We recommend y
 |Python 3.5 | conda-windows-cntk-py35-environment.yml
 |Python 3.6 | conda-windows-cntk-py36-environment.yml
 
-As an example we create a Python 3.5 environment in an environment named `cntk-py35`. If you want a different environment name, please adjust the following steps accordingly. If you want to create a Python 2.7, Python 3.4, or Python 3.5 environment, please adjust the name of the YML to match the Python version you intend to use.
+As an example we create a Python 3.5 environment in an environment named `cntk-py35`. If you want a different environment name, please adjust the following steps accordingly. If you want to create a Python 2.7, Python 3.4, or Python 3.6 environment, please adjust the name of the YML to match the Python version you intend to use.
 
 The following assumes you cloned the CNTK source code from Github into the directory `c:\repos\cntk`.
 
