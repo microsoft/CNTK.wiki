@@ -1,5 +1,20 @@
 ## April 2017
-***2017-03-31.* V 2.0 RC 1 **  
+***2017-04-21.* CNTK 2.0 Release Candidate 2**  
+With Release Candidate 2 we reacted to customer feedback and improved/added features, functionality, and performance.
+
+Highlights:
+* New operators like `pow`, `sequence.reduce_max`, `sequence.softmax`.
+* New feature for Linux source builds (GPU Direct RDMA support in distributed gradients aggregation, NCCL support for Python in V2 gradients aggregation).
+* Support for Python 3.6 for source and binary installation; see [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-your-machine).
+* `UserMinibatchSource` to write custom minibatch sources; see [here](https://cntk.ai/pythondocs/extend.html#user-defined-minibatch-sources).
+* New APIs: `class NDArrayView` and methods, `SetMaxNumCPUThreads()`, `GetMaxNumCPUThreads()`, `SetTraceLevel()`, `GetTraceLevel()`
+* A new set of NuGet Packages is provided with this Release. 
+
+The [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_2_Release_Notes) contain an overview. 
+Get the release from the [CNTK Releases Page](https://github.com/Microsoft/CNTK/releases).
+
+## March 2017
+***2017-03-31.* V 2.0 RC 1**
 With Release Candidate 1 the Microsoft Cognitive Toolkit enters the final set of enhancements before release of the production version of CNTK v.2.0. We expect no breaking changes before the release of the production version, but we are eager to hear your feedback!
 
 Highlights:
@@ -14,9 +29,7 @@ Highlights:
 * Various bug fixes.
 
 The [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_1_Release_Notes) contain an overview. 
-Get the release from the [CNTK Releases Page](https://github.com/Microsoft/CNTK/releases).
 
-## March 2017
 ***2017-03-24.* Important Note breaking changes**
 There are breaking changes in master compared to beta15, click [here](https://github.com/Microsoft/CNTK/wiki/Breaking-changes-in-Master-compared-to-beta15) for more information.
 
