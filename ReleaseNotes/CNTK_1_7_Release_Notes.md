@@ -29,7 +29,7 @@ z = W * x
 will infer the dimension marked as Inferred from the input.  
 (See the complete description of ```ParameterTensor``` in the [Wiki](https://github.com/Microsoft/CNTK/wiki/Parameters-And-Constants#parametertensor).)
 
-* **Curly braces in configuration and BrainScript** making it more similar to other familiar languages. See more in the [Wiki Article](https://github.com/Microsoft/CNTK/wiki/BS-Basic-Concepts).
+* **Curly braces in configuration and BrainScript** making it more similar to other familiar languages. See more in the [Wiki Article](https://github.com/Microsoft/CNTK/wiki/BrainScript-Basic-Concepts).
 * We have significantly simplified Handling of **Gated Recurrent Units (GRU)** was significantly improved by adding the convenience functions to Brainscript library. Read more in the [corresponding article](https://github.com/Microsoft/CNTK/wiki/GRUs-on-CNTK-with-BrainScript).
 
 ### Support of NVIDIA cuDNN 5.1

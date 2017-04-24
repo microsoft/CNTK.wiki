@@ -125,9 +125,9 @@ which could be used like this:
     evaluationNodes = (errs)
     outputNodes     = (P)
 
-This is the same as the initial example in [Basic Concepts](./BS-Basic-Concepts.md), but using functions.
+This is the same as the initial example in [Basic Concepts](./BrainScript-Basic-Concepts.md), but using functions.
 
-Next: Find out about [Model Editing](./BS-Model-Editing) or go straight to [[Full Function Reference]].
+Next: Find out about [Model Editing](./BrainScript-Model-Editing) or go straight to [[Full Function Reference]].
 
 ## NDLNetworkBuilder (Deprecated)
 Earlier versions of CNTK used the now deprecated `NDLNetworkBuilder` instead of `BrainScriptNetworkBuilder`. `NDLNetworkBuilder`'s function definition differed in a few ways. The following definition is valid in `NDLNetworkBuilder`:

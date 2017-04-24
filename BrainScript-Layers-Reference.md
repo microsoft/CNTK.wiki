@@ -562,7 +562,7 @@ This is because the CuDNN5 RNN is implemented as a CNTK primitive operation that
 However, many real systems use GPUs for training but CPU-only servers in deployment.
 The CuDNN5 RNN is not suitable here.
 (It is theoretically possible to use the CuDNN5 RNN for training, and replace it for deployment
-with an [editing operation](./BS-Model-Editing) with an equivalent explicit LSTM implementation in BrainScript.)
+with an [editing operation](./BrainScript-Model-Editing) with an equivalent explicit LSTM implementation in BrainScript.)
 
 #### Notes
 If `allowOptimizedEngine=true` then these two layer variants

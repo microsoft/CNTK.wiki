@@ -3,7 +3,7 @@
 
 Consider you have trained, say, a deep auto-encoder, which is symmetric around an encoding layer ("input --> encoding --> input" model). Now you would like to use the first half of the network as a constant feature extractor in another network.
 
-To achieve this, define the new network that should use the feature extraction, and use the `BS.Network.Load()` and [`BS.Network.CloneFunction()`](./BS-CloneFunction) operations to incorporate a read-only clone of the pre-trained network as part of the new network. The following shows an example:
+To achieve this, define the new network that should use the feature extraction, and use the `BS.Network.Load()` and [`BS.Network.CloneFunction()`](./CloneFunction) operations to incorporate a read-only clone of the pre-trained network as part of the new network. The following shows an example:
 
     # extract a clone of the pre-trained model into a BrainScript
     # function that can then be used as a feature extractor.

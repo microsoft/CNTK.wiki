@@ -38,7 +38,7 @@ CNTK comes with a Python script that fetches and prepares the MNIST data for CNT
 
 # Some Important CNTK Concepts
 
-Before building the neural networks for written digit image recognition using the MNIST dataset, we will go through two important concepts of CNTK: (1) [Functions](https://github.com/Microsoft/CNTK/wiki/BS-Functions); and (2) model editing.
+Before building the neural networks for written digit image recognition using the MNIST dataset, we will go through two important concepts of CNTK: (1) [Functions](https://github.com/Microsoft/CNTK/wiki/BrainScript-Functions); and (2) model editing.
 
 ## CNTK Functions
 
