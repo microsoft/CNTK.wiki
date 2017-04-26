@@ -30,7 +30,7 @@ You are also required to have the 'Common Tools for Visual C++ 2015' installed o
 
 Git is required to work with the CNTK code base. You may use the following tools:
 
-* [Git for Windows](https://git-scm.com/download/win]). This is the standard command line client for Git, which we will use on this page to describe the enlisting in the CNTK repository. 
+* [Git for Windows](https://git-scm.com/download/win). This is the standard command line client for Git, which we will use on this page to describe the enlisting in the CNTK repository. 
 
 * A Git client is available as a part of the Visual Studio 2015 installation. Read the blog post [Microsoft Application Lifecycle Management](https://blogs.msdn.microsoft.com/visualstudioalm/2013/02/06/create-connect-and-publish-using-visual-studio-with-git/) about using the built-in Git client.
 
