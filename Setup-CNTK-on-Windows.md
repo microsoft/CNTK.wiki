@@ -239,7 +239,7 @@ If you have an environment (e.g. `cntk-py35`) you can update it with the latest 
 
 #### CNTK Environment Variables for Python
 
-Before you start the build of CNTK and build the Python libraries for CNTK, you need to set/define environment variables `CNTK_PY.._PATH` and `PYTHON_PATH`
+Before you start the build of CNTK and build the Python libraries for CNTK, you need to set/define environment variables `CNTK_PY.._PATH` and `PYTHONPATH`
 
 ##### CNTK_PY.._PATH
 
