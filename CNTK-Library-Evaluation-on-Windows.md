@@ -25,6 +25,20 @@ The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Exa
 
 If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Please make sure that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) (see list at the end of this page) are included in the search path of dlls for your application. 
 
+## Using CNTK Library Java API 
+
+- This API is still experimental and subject to change.
+
+- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. 
+
+- To run the java tests use the following command: `python Tests/EndToEndTests/TestDriver.py run -f debug -s cpu -t nightly EvalClientTests/JavaEvalTest` Change the debug and cpu flags as necessary for your testing worflow.
+
+- If you are using the bindings in your java project, add the cntk.jar file - If you are using the bindings in your java project, add the cntk.jar file to the classpath. If you are working with an IDE you should add this as an unmanaged jar. The cntk.jar file can be found in the distributed CNTK binaries. You can also build cntk.jar from code base by yourself. In this case, it can be found in the "java" folder of CNTK's output directory.
+
+- Please make sure the PATH variable contains CNTK's output directory
+
+- The Windows Java bindings have been tested using 64-bit Oracle JDK 8.
+
 ## Using CNTK Library C++ API for evaluation
 
 The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages. Please note that C++ CNTK Library requires Visual Studio 2015 Update 3 and the target platform in the project property should be X64.

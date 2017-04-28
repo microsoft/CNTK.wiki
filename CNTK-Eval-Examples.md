@@ -14,6 +14,13 @@ On Windows,
 - After a successful build, the executable is saved under the $(SolutionDir)..\\..\$(Platform)\$(ProjectName).$(Configuration)\ folder, e.g. ..\\..\X64\CNTKLibraryCSEvalCPUOnlyExamples.Release\CNTKLibraryCSEvalCPUOnlyExamples.exe.
  
 On Linux, only C++ is supported. Please refer to Makefile for building samples. The target name CNTKLIBRARY_CPP_EVAL_EXAMPLES is used to build CNTKLibraryCPPEvalExamples. 
+
+## CNTK Library Eval Java Examples
+- This API is still experimental and subject to change.
+
+- If you are using the bindings in your java project, add the cntk.jar file to the classpath. If you are working with an IDE you should add this as an unmanaged jar. The cntk.jar file can be found in the distributed CNTK binaries. You can also build cntk.jar from code base by yourself. In this case, it can be found in the "java" folder of CNTK's output directory. Please refer to the [Linux](./CNTK-Library-Evaluation-on-Linux) and [Windows](./CNTK-Library-Evaluation-on-Windows) instructions for more details.
+
+- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. 
  
 ## Examples for evaluating multiple requests in parallel
 The [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) includes sample code to evaluate multiple evaluation requests in parallel. The sample code also shows how to share model parameters among multiple instances of the same model to reduce memory usage.
