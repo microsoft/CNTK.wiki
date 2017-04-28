@@ -28,7 +28,7 @@ If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION
 ## Using CNTK Library Java API 
 - The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/marhamil/java-bindings/bindings/java/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
 
-- Dont forget to point your java compiler to the cntk.jar file created by the build.
+- Dont forget to point your Java compiler to the cntk.jar file created by the build.
 
 - Please make sure the PATH variable points to the CNTKLibraryJavaBinding.dll file
 

@@ -25,7 +25,7 @@ The CNTK Library Managed API exposes Evaluation related APIs for developers usin
 
 For details regarding the CNTK Library managed API, please refer to the [CNTK Library Managed API](./CNTK-Library-Managed-API) page.
 
-There are several [Eval Examples](./CNTK-Eval-Examples) inside the [CNTKLibraryEvalExamples.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) project shows how to evaluate a model in C#.'
+There are several [Eval Examples](./CNTK-Eval-Examples) inside the [CNTKLibraryEvalExamples.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) project shows how to evaluate a model in C#.
 
 ## Java API (Experimental)
 
