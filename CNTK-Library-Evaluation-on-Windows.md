@@ -25,6 +25,13 @@ The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Exa
 
 If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Please make sure that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) (see list at the end of this page) are included in the search path of dlls for your application. 
 
+## Using CNTK Library Java API 
+- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/marhamil/java-bindings/bindings/java/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
+
+- Dont forget to point your java compiler to the cntk.jar file created by the build.
+
+- Please make sure the PATH variable points to the CNTKLibraryJavaBinding.dll file
+
 ## Using CNTK Library C++ API for evaluation
 
 The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages. Please note that C++ CNTK Library requires Visual Studio 2015 Update 3 and the target platform in the project property should be X64.

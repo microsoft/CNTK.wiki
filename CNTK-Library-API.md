@@ -25,4 +25,11 @@ The CNTK Library Managed API exposes Evaluation related APIs for developers usin
 
 For details regarding the CNTK Library managed API, please refer to the [CNTK Library Managed API](./CNTK-Library-Managed-API) page.
 
-There are several [Eval Examples](./CNTK-Eval-Examples) inside the [CNTKLibraryEvalExamples.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) project shows how to evaluate a model in C#.
+There are several [Eval Examples](./CNTK-Eval-Examples) inside the [CNTKLibraryEvalExamples.sln](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryEvalExamples.sln) project shows how to evaluate a model in C#.'
+
+## Java API (Experimental)
+
+The CNTK Java API exposes the evaluation related APIs for developers using Java. It is provided as a Jar that can be included in Java projects (cntk.jar) and a DLL/SO file that interfaces with the native code (CNTKLibraryJavaBinng). 
+
+Example usage is currently shown in the test file: [Main.java](https://github.com/Microsoft/CNTK/blob/marhamil/java-bindings/bindings/java/JavaEvalTest/src/Main.java). 
+
