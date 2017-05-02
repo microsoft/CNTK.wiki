@@ -30,7 +30,7 @@ If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION
 
 - Dont forget to point your Java compiler to the cntk.jar file created by the build.
 
-- Please make sure the PATH variable points to the CNTKLibraryJavaBinding.dll file
+- Please make sure the PATH variable points to the CNTK.Core.JavaBinding-VERSION.dll file
 
 ## Using CNTK Library C++ API for evaluation
 
