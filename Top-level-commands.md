@@ -102,7 +102,7 @@ Neural networks can be used to form a chain of networks. The first several netwo
 connected by other networks. The related parameters are 
 * `section`: the encoderReader and decoderReader are the readers for encoder and decoder. Similarly for encoderCVReader and decoderCVReader for validation set.
 
-* `encoderNetworkBuilder` and `decoderNetworkBuilder`: These specify the simple network builder to used.
+* `encoderNetworkBuilder` and `decoderNetworkBuilder`: These specify the network builder to used.
 
 ## PBStat Command
 Evaluating the mean and variance of evaluating and testing data-set for the batch normalization node is tricky. Although the mean and variance could be calculated via running average or exp while training, we still tend to provide a more stable and robust method to generate the mean and variance of batch normalization -- Post batch normalization statistics. The command need to be called after training. It will generate the mean and variance for each BN layer.

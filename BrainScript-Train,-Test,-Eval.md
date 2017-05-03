@@ -8,8 +8,6 @@ This command asks CNTK to train a model. An example for a `train` command sectio
 
 * `BrainScriptNetworkBuilder` – the BrainScript configuration block. For details see [[BrainScript Network Builder]].
 
-* `SimpleNetworkBuilder` – the simple network builder configuration block. For details see [[Simple Network Builder]].
-
 * `cvReader` – (optional) the reader configuration block for cross-validation data.
 
 * `makeMode` – if set to `true` (default) the training will continue from whatever epoch interrupted. If set to `false` the training will restart from scratch.

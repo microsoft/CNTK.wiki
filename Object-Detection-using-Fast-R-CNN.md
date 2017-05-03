@@ -258,6 +258,8 @@ For the negative images you do not need to create any annotations. For the other
   and asks the user to provide the object class by clicking on the respective button to the left of the window. 
   Ground truth annotations marked as either "undecided" or "exclude" are fully excluded from further processing.
 
+The [Visual Object Tagging Tool](https://github.com/catalystcode/vott) lets you take video files as input, break them into frames and tag objects inside the frames. It also supports exporting the labeled data in the CNTK image detection format, so you can pretty easily plug this into the training procedure.
+  
 Before running CNTK Fast R-CNN using scripts A1-A3 you need to add your data set to `PARAMETERS.py`:
 
 * Set the data set name to a new name `datasetName = "myOwnImages"`

@@ -55,7 +55,6 @@ by the [SGD block](./BrainScript-SGD-block) is used to train the model, and the 
 
 The most frequently used configuration blocks are:
 * Network Builders
-  * [SimpleNetworkBuilder](./Simple-Network-Builder) - creates one of the predefined networks with limited customization.
   * [BrainScriptNetworkBuilder](./BrainScript-Network-Builder) - creates a network defined using CNTK's network description language ([BrainScript](./BrainScript-Basic-concepts)). It provides full flexibility in designing your own network operations and structure.
 * Learners
   * [SGD](./BrainScript-SGD-block) - uses the stochastic gradient descent algorithm to train the model. It is the desired trainer for most applications.
