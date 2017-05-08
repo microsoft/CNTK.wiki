@@ -32,6 +32,8 @@ If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION
 
 - Please make sure the PATH variable points to the CNTK.Core.JavaBinding-VERSION.dll file
 
+- The Java bindings have been tested using Oracle JDK 8.
+
 ## Using CNTK Library C++ API for evaluation
 
 The CNTK Nuget packages CNTK.CPUOnly and CNTK.GPU also contain C++ CNTK Library. Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get CNTK NuGet Packages. Please note that C++ CNTK Library requires Visual Studio 2015 Update 3 and the target platform in the project property should be X64.

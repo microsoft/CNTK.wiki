@@ -21,3 +21,5 @@ You can use Python to evaluate a pre-trained model. Examples can be found [here]
 - The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/marhamil/java-bindings/bindings/java/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
 
 - Dont forget to point your Java compiler to the cntk.jar file created by the build.
+
+- The Java bindings have been tested using OpenJDK 7. 
