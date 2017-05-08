@@ -108,7 +108,7 @@ Note that Data-Parallel SGD can also be used without 1-bit quantization. However
 
 Section 2.2.3 below shows results of 1-bit SGD on a speech task, comparing with the Block-Momentum SGD method which is described next. Both methods have no or nearly no loss of accuracy at near-linear speed-up.
 
-### 2.1.2 Using 1-bit SGD in Python
+### 2.1.2 Using Data Parallel SGD in Python
 
 To enable 1-bit SGD in Python the user needs to create and pass a distributed learner to the trainer:
 
@@ -119,7 +119,7 @@ To enable 1-bit SGD in Python the user needs to create and pass a distributed le
     distributed_after = epoch_size              # number of samples to warm start with
     distributed_learner = distributed.data_parallel_distributed_learner(
         learner = learner,
-        num_quantization_bits = 1,
+        num_quantization_bits = 1,              # change to 32 for non-quantized gradient accumulation
         distributed_after = distributed_after)  # warm start: no parallelization is used for the first 'distributed_after' samples
     ...
     minibatch_source = MinibatchSource(...) 
@@ -132,6 +132,7 @@ To enable 1-bit SGD in Python the user needs to create and pass a distributed le
     distributed.Communicator.finalize()       # must call this to finalize MPI, otherwise process may fail at exit
 
 Changing num_quantization_bits to 32 during the creation of distributed_learner makes it use non-quantized Data-Parallel SGD. There is no need for warm start in this case.
+For user defined training loop (instead of training_session), user needs to pass in num_data_partitions and partition_index in MinibatchSource.next_minibatch() to make MPI nodes read from different data partition, after distributed_after samples being read.
 For a fully functional example please see [ConvNet example](https://github.com/Microsoft/CNTK/tree/v2.0.rc2/Examples/Image/Classification/ConvNet/Python#convnet_cifar10_dataaug_distributedpy).
 
 ## 2.2 Block-Momentum SGD
