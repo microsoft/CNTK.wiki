@@ -29,7 +29,7 @@ There are several [Eval Examples](./CNTK-Eval-Examples) inside the [CNTKLibraryE
 
 ## Java API (Experimental)
 
-The CNTK Java API exposes the evaluation related APIs for developers using Java. It is provided as a Jar that can be included in Java projects (cntk.jar) and a DLL/SO file that interfaces with the native code (CNTK.Core.JavaBinding-VERSION). 
+The CNTK Java API exposes the evaluation related APIs for developers using Java. It is provided as a Jar that can be included in Java projects (cntk.jar) and a DLL/SO file that interfaces with the native code (CNTK.Core.JavaBinding-VERSION). Java bindings are currently only available for those that build prom source, but in the future will be available in the pre-compiled sources. This binary depends on the main CNTK binaries, so please ensure that the CNTK output directory is in the LD_LIBRARY_PATH (Linux) or the PATH (Windows) environment variables.
 
-Example usage is currently shown in the test file: [Main.java](https://github.com/Microsoft/CNTK/blob/marhamil/java-bindings/bindings/java/JavaEvalTest/src/Main.java). 
+Example usage is currently shown in the test file: [Main.java](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest). 
 

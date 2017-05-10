@@ -18,8 +18,12 @@ You can use Python to evaluate a pre-trained model. Examples can be found [here]
 
 ### Using Java
 
-- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/marhamil/java-bindings/bindings/java/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
+- Java bindings are currently only available for those that build prom source, but in the future will be available in the pre-compiled sources.
 
-- Dont forget to point your Java compiler to the cntk.jar file created by the build.
+- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
 
-- The Java bindings have been tested using OpenJDK 7. 
+- Dont forget add the cntk.jar file to the classpath during execution of the tests. CNTK.jar is created by the build and is found in the "java" folder of CNTK's output directory. If you are working with an IDE you should add this as an unmanaged jar. 
+
+- The [install-cntk.sh](https://github.com/Microsoft/CNTK/blob/master/Scripts/install/linux/install-cntk.sh) script sets the LD_LIBRARY_PATH environment variable to the output directory of the build. If you experience trouble linking in Java please make sure that the CNTK output directory is in LD_LIBRARY_PATH.
+
+- The Java bindings have been tested using 64-bit OpenJDK 7. 

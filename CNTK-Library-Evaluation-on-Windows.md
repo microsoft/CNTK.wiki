@@ -26,13 +26,16 @@ The  [CNTKLibraryEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Exa
 If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Please make sure that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) (see list at the end of this page) are included in the search path of dlls for your application. 
 
 ## Using CNTK Library Java API 
-- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/marhamil/java-bindings/bindings/java/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
 
-- Dont forget to point your Java compiler to the cntk.jar file created by the build.
+- Java bindings are currently only available for those that build prom source, but in the future will be available in the pre-compiled sources.
 
-- Please make sure the PATH variable points to the CNTK.Core.JavaBinding-VERSION.dll file
+- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest) contains an example Java program that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
 
-- The Java bindings have been tested using Oracle JDK 8.
+- Dont forget add the cntk.jar file to the classpath during execution of the tests. CNTK.jar is created by the build and is found in the "java" folder of CNTK's output directory. If you are working with an IDE you should add this as an unmanaged jar. 
+
+- Please make sure the PATH variable contains CNTK's output directory
+
+- The Windows Java bindings have been tested using 64-bit Oracle JDK 8.
 
 ## Using CNTK Library C++ API for evaluation
 
