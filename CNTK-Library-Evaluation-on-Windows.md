@@ -27,11 +27,13 @@ If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION
 
 ## Using CNTK Library Java API 
 
-- Java bindings are currently only available for those that build prom source, but in the future will be available in the pre-compiled sources.
+- This API is still experimental and subject to change.
 
-- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest) contains an example Java program that evaluates a CNN using the Java API. Please take heed that this API will be subject to change.
+- The [JavaEvalTest](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest) contains an example Java project that evaluates a CNN using the Java API. 
 
-- Dont forget add the cntk.jar file to the classpath during execution of the tests. CNTK.jar is created by the build and is found in the "java" folder of CNTK's output directory. If you are working with an IDE you should add this as an unmanaged jar. 
+- To run the java tests use the following command: `python Tests/EndToEndTests/TestDriver.py run -f debug -s cpu -t nightly EvalClientTests/JavaEvalTest` Change the debug and cpu flags as necessary for your testing worflow.
+
+- If you are using the bindings in your java project, add the cntk.jar file - If you are using the bindings in your java project, add the cntk.jar file to the classpath. If you are working with an IDE you should add this as an unmanaged jar. The cntk.jar file can be found in the distributed CNTK binaries. You can also build cntk.jar from code base by yourself. In this case, it can be found in the "java" folder of CNTK's output directory.
 
 - Please make sure the PATH variable contains CNTK's output directory
 

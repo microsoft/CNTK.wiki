@@ -266,6 +266,19 @@ The value for the `CNTK_PY36_PATH`, `CNTK_PY35_PATH`, `CNTK_PY34_PATH`, or `CNTK
     setx PYTHONPATH c:\repos\cntk\bindings\python;%PYTHONPATH%
 ```
 
+### Optional. Java Installation
+
+To use or build the Java bindings for the CNTK Evaluation library you must install the 64 bit [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
+Also ensure that the JAVA_HOME environment points to your installation of Java. Assuming you have installed version 1.8.0_121 of the Java development kit to your Program Files, please run the following:
+
+ ```
+ setx JAVA_HOME "c:\Program Files\Java\jdk1.8.0_121"
+ 
+```
+
+For more information on building and running a program using the Java bindings, see the relevant section in [Evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
+
 ##### Uninstall previous CNTK versions
 
 If you previously installed any version of the CNTK Python package on your machine, uninstall it by first removing any CNTK related paths in the PYTHONPATH environment variable. Do: `echo %PYTHONPATH%` to see its current value, and then use the `setx` command to set PYTHONPATH such that the CNTK related paths are gone.  If that makes PYTHONPATH empty, so be it.
