@@ -266,18 +266,18 @@ The value for the `CNTK_PY36_PATH`, `CNTK_PY35_PATH`, `CNTK_PY34_PATH`, or `CNTK
     setx PYTHONPATH c:\repos\cntk\bindings\python;%PYTHONPATH%
 ```
 
-### Optional. Java Installation
+### OPTIONAL. Java Installation
 
-To use or build the Java bindings for the CNTK Evaluation library you must install the 64 bit [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+To build the Java bindings for the CNTK Evaluation library you must install the 64 bit [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (currently we use JDK Version 1.8.0_131). This lets you run and compile Java code. If you only need to run pre-compiled Java code, please install the [Java JRE](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html).
 
-Also ensure that the JAVA_HOME environment points to your installation of Java. Assuming you have installed version 1.8.0_121 of the Java development kit to your Program Files, please run the following:
+Also ensure that the JAVA_HOME environment points to your installation of Java. Assuming you have installed version 1.8.0_131 of the Java development kit to C:\local, please run the following:
 
  ```
- setx JAVA_HOME "c:\Program Files\Java\jdk1.8.0_121"
+ setx JAVA_HOME "c:\local\Java\jdk1.8.0_131"
  
 ```
 
-For more information on building and running a program using the Java bindings, see the relevant section in [Evaluation on Windows](./CNTK-Library-Evaluation-on-Windows)
+For more information on building and running a program using the Java bindings, see the relevant section in [Evaluation on Windows](./CNTK-Library-Evaluation-on-Windows#using-cntk-library-java-api)
 
 ##### Uninstall previous CNTK versions
 

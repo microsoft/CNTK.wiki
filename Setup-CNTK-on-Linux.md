@@ -451,13 +451,13 @@ Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 
-### Optional. Java Installation
+### OPTIONAL. Java Installation
 
-To use or build the Java bindings for the CNTK Evaluation library you must install the [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html#jdk-7u80-oth-JPR). This should already be installed on Ubuntu distributions.
+To build the Java bindings for the CNTK Evaluation library you must install the [Java JDK](http://openjdk.java.net/install/) (currently we use JDK 7). This lets you run and compile Java code. If you only need to run pre-compiled Java code, please install the [Java JRE](http://openjdk.java.net/install/) (currently we use JRE 7). This should already be installed on Ubuntu 14 distributions.
 
 If the JDK is not found by the configure script, there is a --with-jdk option that allows you to specify the directory manually.
 
-For more information on building and running a program using the Java bindings, see the relevant section in [Evaluation on Linux](./CNTK-Library-Evaluation-on-Linux)
+For more information on building and running a program using the Java bindings, see the relevant section in [Evaluation on Linux](./CNTK-Library-Evaluation-on-Linux#using-java)
 
 ### OPTIONAL. OpenCV
 
