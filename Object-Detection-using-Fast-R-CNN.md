@@ -15,7 +15,7 @@
 <a target="_blank" href="./Tutorial_FastRCNN/bus_01.jpg"><img src="./Tutorial_FastRCNN/bus_01.jpg" alt="image" height="250"/></a>
 </p>
 
-**Fast R-CNN is now also supported in the CNTK Python API (see [A2_RunCntk_py3.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/A2_RunCntk_py3.py) and the description below).**
+**Fast R-CNN is now also supported in the CNTK Python API (see [A2_RunWithPyModel.py](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN/A2_RunWithPyModel.py) and the description below).**
 
 The above are examples images and object annotations for the grocery data set (left) and the Pascal VOC data set (right) used in this tutorial.
 
@@ -28,7 +28,7 @@ The following are the main resources for CNTK Fast R-CNN:
 
 |||
 |:-----------------|:---
-|Recipe            |[CNTK Python API](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) (see A2_RunCntk_py3.py) or [Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) (see fastrcnn.cntk).
+|Recipe            |[CNTK Python API](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) (see A2_RunWithPyModel.py) or [Brain Script config file](https://github.com/Microsoft/CNTK/blob/master/Examples/Image/Detection/FastRCNN) (see fastrcnn.cntk).
 |pre-trained models |Download pre-trained Fast R-CNN models for the [grocery](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model) data or the [Pascal VOC](https://www.cntk.ai/Models/FRCN_Pascal/Fast-RCNN.model) data set. 
 |Data              |[Example data](#example-data-and-baseline-model) (food items in a fridge) and [Pascal VOC data](#run-pascal-voc).
 |How to run        |Follow the description below.
@@ -110,8 +110,8 @@ All required scripts are in `<cntkroot>/Examples/Image/Detection/FastRCNN`.
 To run the toy example, make sure that in `PARAMETERS.py` the `datasetName` is set to `"grocery"`.
 
 * Run `A1_GenerateInputROIs.py` to generate the input ROIs for training and testing.
-* Run `A2_RunCntk_py3.py` to train a Fast R-CNN model using the CNTK Python API and compute test results.
-  * Alternatively run `A2_RunCntk.py` to train and test using cntk.exe and BrainScript.
+* Run `A2_RunWithPyModel.py` to train a Fast R-CNN model using the CNTK Python API and compute test results.
+  * Alternatively run `A2_RunWithBSModel.py` to train and test using cntk.exe and BrainScript.
   * Alternatively you can download the pre-trained CNTK Fast R-CNN model for the grocery example [here](https://www.cntk.ai/Models/FRCN_Grocery/Fast-RCNN.model). ([Details](#using-a-pre-trained-model))
 * Run `A3_ParseAndEvaluateOutput.py` to compute the mAP ([mean average precision](#map-mean-average-precision)) of the trained model.
 
@@ -163,7 +163,7 @@ The script generates the following folders and files under the `FastRCNN` folder
 
 All parameters are contained in `PARAMETERS.py`, for example `cntk_nrRois = 2000` to set the number of ROIs used for training and testing. We describe parameters in the section [Parameters](#parameters) below.
 
-__A2:__ The script `A2_RunCntk.py` runs cntk using cntk.exe and a brain script config file ([configuration details](#cntk-configuration)). 
+__A2:__ The script `A2_RunWithBSModel.py` runs cntk using cntk.exe and a brain script config file ([configuration details](#cntk-configuration)). 
 A script that uses the new CNTK Python API for Fast R-CNN training will be added soon.
 The trained model is stored in the folder `cntkFiles/Output` of the corresponding `proc` sub-folder. 
 The trained model is tested seperately on both the training set and the test set. 
@@ -224,7 +224,7 @@ VOCdevkit2007/VOC2007/JPEGImages
 To run on the Pascal VOC data make sure that in `PARAMETERS.py` the `datasetName` is set to `"pascal"`.
 
 * Run `A1_GenerateInputROIs.py` to generate the CNTK formatted input files for training and testing from the downloaded ROI data.
-* Run `A2_RunCntk.py` to train a Fast R-CNN model and compute test results.
+* Run `A2_RunWithBSModel.py` to train a Fast R-CNN model and compute test results.
   * If you downloaded the [pre-trained model](#using-a-pre-trained-model) you still need to run step A2 to compute the predicted labels. 
   To decrease the required time you can skip computing the predictions for the training data by setting `command = Train:WriteTest` (i.e. reomving `WriteTrain`) in the `fastrcnn.cntk` file.
 * Run `A3_ParseAndEvaluateOutput.py` to compute the mAP ([mean average precision](#map-mean-average-precision)) of the trained model.
@@ -329,7 +329,7 @@ In the first line the pre-trained AlexNet is loaded as the base model. Next two 
 `convLayers` contains the convolutional layers with constant weights, i.e. they are not trained further. 
 `fcLayers` contains the fully connected layers with the pre-trained weights, which will be trained further. 
 The node names `network.features`, `network.conv5_y` etc. can be derived from looking at the log output of the cntk.exe call 
-(contained in the log output of the `A2_RunCntk.py` script).
+(contained in the log output of the `A2_RunWithBSModel.py` script).
 
 The model definition(`model (features, rois) = ...`) first normalizes the features by subtracting 114 for each channel and pixel. 
 Then the normalized features are pushed through the `convLayers` followed by the `ROIPooling` and finally the `fcLayers`. 
