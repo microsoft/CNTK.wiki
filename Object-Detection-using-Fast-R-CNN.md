@@ -107,7 +107,7 @@ All required scripts are in `<cntkroot>/Examples/Image/Detection/FastRCNN`.
 
 ## Quick guide
 
-To run the toy example, make sure that in `PARAMETERS.py` the `datasetName` is set to `"grocery"`.
+To run the toy example, make sure that in `PARAMETERS.py` `dataset` is set to `"Grocery"`.
 
 * Run `A1_GenerateInputROIs.py` to generate the input ROIs for training and testing.
 * Run `A2_RunWithPyModel.py` to train a Fast R-CNN model using the CNTK Python API and compute test results.
@@ -221,7 +221,7 @@ VOCdevkit2007/VOC2007/JPEGImages
 
 ## Running CNTK on Pascal VOC
 
-To run on the Pascal VOC data make sure that in `PARAMETERS.py` the `datasetName` is set to `"pascal"`.
+To run on the Pascal VOC data make sure that in `PARAMETERS.py` `dataset` is set to `"pascal"`.
 
 * Run `A1_GenerateInputROIs.py` to generate the CNTK formatted input files for training and testing from the downloaded ROI data.
 * Run `A2_RunWithBSModel.py` to train a Fast R-CNN model and compute test results.
@@ -260,7 +260,7 @@ For the negative images you do not need to create any annotations. For the other
 
 Before running CNTK Fast R-CNN using scripts A1-A3 you need to add your data set to `PARAMETERS.py`:
 
-* Set `datasetName = "CustomDataset"`
+* Set `dataset = "CustomDataset"`
 * Add the parameters for your data set under the Python class `CustomDataset`. You can start by copying the parameters from `GroceryParameters`
   * Adapt the _classes_ to reflect your object categories. Following the above example this would look like 
   `self.classes = ('__background__',  'dog', 'cat', 'octopus')`.
@@ -274,7 +274,7 @@ Ready to train on your own data! (Use the [same steps](#quick-guide) as for the 
 ## Parameters
 
 The main parameters in `PARAMETERS.py` are
-* `datasetName` - which data set to use
+* `dataset` - which data set to use
 * `cntk_nrRois` - how many ROIs to use for training and testing
 * `nmsThreshold` - Non Maximum suppression threshold (in range [0,1]). The lower the more ROIs will be combined. It used for both evalutation and visualization.
 
