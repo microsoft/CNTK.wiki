@@ -247,12 +247,12 @@ First, store your images in the following folder structure
 For the negative images you do not need to create any annotations. For the other two folders use the proveded scripts:
 
 * Run `C1_DrawBboxesOnImages.py` to draw bounding boxes on the images.
-  * In the script set `imgDir = <your_image_folder>` before running.
+  * In the script set `imgDir = <your_image_folder>` (`/positive` or `/testImages`) before running.
   * Add annotations using the mouse cursor. Once all objects in an image are annotated, 
   pressing key 'n' writes the .bboxes.txt file and then proceeds to the next image, 
   'u' undoes (i.e. removes) the last rectangle, and 'q' quits the annotation tool.
 * Run `C2_AssignLabelsToBboxes.py` to assign labels to the bounding boxes.
-  * In the script set `imgDir = <your_image_folder>` before running...
+  * In the script set `imgDir = <your_image_folder>` (`/positive` or `/testImages`) before running...
   * ... and adapt the _classes_ in the script to reflect your object categories, for example `classes = ("dog", "cat", "octopus")`.
   * The script loads these manually annotated rectangles for each image, displays them one-by-one, 
   and asks the user to provide the object class by clicking on the respective button to the left of the window. 
@@ -260,12 +260,12 @@ For the negative images you do not need to create any annotations. For the other
 
 Before running CNTK Fast R-CNN using scripts A1-A3 you need to add your data set to `PARAMETERS.py`:
 
-* Set the data set name to a new name `datasetName = "myOwnImages"`
-* For the `# project-specific parameters` add a new for `myOwnImages`. You can start by copying the section from `grocery`
+* Set `datasetName = "CustomDataset"`
+* Add the parameters for your data set under the Python class `CustomDataset`. You can start by copying the parameters from `GroceryParameters`
   * Adapt the _classes_ to reflect your object categories. Following the above example this would look like 
-  `classes = ('__background__',  'dog', 'cat', 'octopus')`.
-  * Set `imgDir = <your_image_folder>`.
-  * Optionally you can adjust more parametes, e.g. for ROI generation and pruning (see [Parameters](#parameters) section).
+  `self.classes = ('__background__',  'dog', 'cat', 'octopus')`.
+  * Set `self.imgDir = <your_image_folder>`.
+  * Optionally you can adjust more parameters, e.g. for ROI generation and pruning (see [Parameters](#parameters) section).
 
 Ready to train on your own data! (Use the [same steps](#quick-guide) as for the toy example.)
 
@@ -275,12 +275,12 @@ Ready to train on your own data! (Use the [same steps](#quick-guide) as for the 
 
 The main parameters in `PARAMETERS.py` are
 * `datasetName` - which data set to use
-* `cntk_numRois` - how many ROIs to use for training and testing
+* `cntk_nrRois` - how many ROIs to use for training and testing
 * `nmsThreshold` - Non Maximum suppression threshold (in range [0,1]). The lower the more ROIs will be combined. It used for both evalutation and visualization.
 
-All parameters for ROI generation, such as minimum and maximum width and heigth etc., 
-are described in `PARAMETERS.py` next to the parameters themselves. They are all set to a default value which is reasonable. 
-You can overwrite them in the `# project-specific parameter` section corresponding to the data set you are using.
+All parameters for ROI generation, such as minimum and maximum width and height etc., 
+are described in `PARAMETERS.py` under the Python class `Parameters`. They are all set to a default value which is reasonable. 
+You can overwrite them in the `# project-specific parameters` section corresponding to the data set you are using.
 
 ## CNTK configuration
 
@@ -485,7 +485,7 @@ _For a given task and class, the precision/recall curve is
 computed from a method’s ranked output. Recall is defined
 as the proportion of all positive examples ranked above a
 given rank. Precision is the proportion of all examples above
-that rank which are from the positive class. The AP summarises
+that rank which are from the positive class. The AP summarizes
 the shape of the precision/recall curve, and is defined
 as the mean precision at a set of eleven equally spaced
 recall levels [0,0.1, . . . ,1]:_
@@ -508,6 +508,6 @@ in this way is to reduce the impact of the “wiggles” in
 the precision/recall curve, caused by small variations in the
 ranking of examples. It should be noted that to obtain a high
 score, a method must have precision at all levels of recall –
-this penalises methods which retrieve only a subset of examples
+this penalizes methods which retrieve only a subset of examples
 with high precision (e.g. side views of cars)._
 
