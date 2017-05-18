@@ -99,7 +99,7 @@ Parameters:
 *  _nestedSearchInsideBlockFunction_: if it is true, all functions inside block functions are also examined.
 
 ***
-`public static Function LoadModel(string modelFile, DeviceDescriptor computeDevice)`
+`public static Function Load(string modelFile, DeviceDescriptor computeDevice)`
 
 Loads a Function from a model file.
 
@@ -108,7 +108,7 @@ Parameters:
 *  _computeDevice_: the device on which the Function is loaded.
 
 ***
-`public static Function LoadModel(byte[] modelBuffer, DeviceDescriptor computeDevice)`
+`public static Function Load(byte[] modelBuffer, DeviceDescriptor computeDevice)`
 
 Loads a Function from a memory buffer representing a model.
 
