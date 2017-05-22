@@ -266,7 +266,7 @@ The value for the `CNTK_PY36_PATH`, `CNTK_PY35_PATH`, `CNTK_PY34_PATH`, or `CNTK
     setx PYTHONPATH c:\repos\cntk\bindings\python;%PYTHONPATH%
 ```
 
-### OPTIONAL. Java Support
+### OPTIONAL. Java
 To build the Java bindings for the CNTK Evaluation library, Java Development Kit(JDK) is required. Currently we use 64 bit [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (JDK Version 1.8.0_131).
 
 And set the environment variable JAVA_HOME to point to the directory of Java installation. The following setting assumes that you have installed JDK 1.8.0_131 to C:\local\jdk1.8.0_131:
