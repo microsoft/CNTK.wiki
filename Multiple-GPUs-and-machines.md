@@ -126,14 +126,16 @@ To use data parallel SGD in Python, optionally with 1-bit SGD, the user needs to
     ...
     trainer = Trainer(z, ce, pe, distributed_learner)
     ...
-    session = training_session(minibatch_source, trainer, ...)
+    session = training_session(trainer=trainer, mb_source=minibatch_source, ...)
     session.train()
     ...
-    distributed.Communicator.finalize()       # must call this to finalize MPI, otherwise process may fail at exit
+    distributed.Communicator.finalize()       # must be called to finalize MPI in case of successful distributed training
 
 Changing num_quantization_bits to 32 during the creation of distributed_learner makes it use non-quantized Data-Parallel SGD. There is no need for warm start in this case.
 
-For user defined training loop (instead of training_session), user needs to pass in num_data_partitions and partition_index in MinibatchSource.next_minibatch() to make MPI nodes read from different data partition, after distributed_after samples being read.
+For user defined training loop (instead of training_session), users need to pass in `num_data_partitions` and `partition_index` to `MinibatchSource.next_minibatch()` method so that different MPI nodes will read data from different data partitions (after `distributed_after` samples have been read).
+
+Please note that `Communicator.finalize()` should be called only in case the distributed training finished successfully. In case a distributed worker fails, this method should not be called. 
 
 For a fully functional example please see [ConvNet example](https://github.com/Microsoft/CNTK/tree/v2.0.rc2/Examples/Image/Classification/ConvNet/Python#convnet_cifar10_dataaug_distributedpy).
 
@@ -231,27 +233,6 @@ I/O can greatly affect the average speed-up factor measurement, especially
 when the synchronization is performed at the mini-batch level. At the same time the maximum speed-up
 factor is relatively robust.
 
-### 2.2.4 Using Block-Momentum in Python
-
-To enable Block-Momentum in Python, similarly to the 1-bit SGD, the user needs to create and pass a block momentum distributed learner to the trainer:
-
-    from cntk import distributed
-    ...
-    
-    learner = cntk.learner.momentum_sgd(...)    # create local learner
-    distributed_learner = cntk.distributed.block_momentum_distributed_learner(learner, block_size=block_size)
-    ...
-    minibatch_source = MinibatchSource(...) 
-    ...
-    trainer = Trainer(z, ce, pe, distributed_learner)
-    ...
-    session = training_session(minibatch_source, trainer, ...)
-    session.train()
-    ...
-    distributed.Communicator.finalize()       # must call this to finalize MPI, otherwise process may fail at exit
-
-For a fully functional example please see [ConvNet example](https://github.com/Microsoft/CNTK/tree/v2.0.rc2/Examples/Image/Classification/ConvNet/Python#convnet_cifar10_dataaug_distributedpy).
-
 #### 3.  Caveats
 - It is recommended to set `resetSGDMomentum` to true; otherwise it often
 leads to divergence of training criterion. Resetting SGD momentum to 0 after
@@ -273,9 +254,27 @@ equation:
 The approximation stems from the following facts: (1) Block Momentum is often set as
 `(1-1/num_of_workers)`; (2) `log(1-1/num_of_workers)~=-num_of_workers`.
 
-### 2.2.4 Using Block-Momentum SGD in Python
+### 2.2.4 Using Block-Momentum in Python
 
-This is work in progress.
+To enable Block-Momentum in Python, similarly to the 1-bit SGD, the user needs to create and pass a block momentum distributed learner to the trainer:
+
+    from cntk import distributed
+    ...
+    
+    learner = cntk.learner.momentum_sgd(...)    # create local learner
+    distributed_learner = cntk.distributed.block_momentum_distributed_learner(learner, block_size=block_size)
+    ...
+    minibatch_source = MinibatchSource(...) 
+    ...
+    trainer = Trainer(z, ce, pe, distributed_learner)
+    ...
+    session = training_session(trainer=trainer, mb_source=minibatch_source, ...)
+    session.train()
+    ...
+    distributed.Communicator.finalize()         # must be called to finalize MPI in case of successful distributed training
+
+For a fully functional example please see [ConvNet example](https://github.com/Microsoft/CNTK/tree/v2.0.rc2/Examples/Image/Classification/ConvNet/Python#convnet_cifar10_dataaug_distributedpy).
+
 
 ##  2.3 Model-Averaging SGD
 

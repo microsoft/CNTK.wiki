@@ -277,6 +277,7 @@ NOTE: At the moment the number of lines must not exceed the length of the longes
 | `alias`                               | An alternative shorthand name (string) used to identify the input in the dataset. *Optional* |
 | `format`                              | Specifies input type (`dense`, `sparse`). **Required**. |
 | `dim`                                 | Dimension (positive integer) of the input value (i.e., the number of input values in a sample for *dense* input, the upper bound on the index range for *sparse* input). **Required**. |
+| `definesMBSize`                       | Flag (default false), indicating whether the minibatch size should be counted in samples from this particular stream *Optional*. |
 
 
 You will find [complete network definitions](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Config/CNTKTextFormatReader) and [the corresponding data set examples](https://github.com/Microsoft/CNTK/tree/master/Tests/UnitTests/ReaderTests/Data/CNTKTextFormatReader) in the CNTK Repository. There, you will also find an [End-to-End test](https://github.com/Microsoft/CNTK/tree/master/Tests/EndToEndTests/ParallelTraining) that uses the CNTKTextFormat reader.
