@@ -451,14 +451,6 @@ Minibatch: 40, Train Loss: 1.0378565979003906, Train Evaluation Criterion: 0.64
 Minibatch: 60, Train Loss: 0.6558118438720704, Train Evaluation Criterion: 0.56
 ```
 
-### OPTIONAL. Java Installation
-
-To build the Java bindings for the CNTK Evaluation library you must install the [Java JDK](http://openjdk.java.net/install/) (currently we use JDK 7). This lets you run and compile Java code. If you only need to run pre-compiled Java code, please install the [Java JRE](http://openjdk.java.net/install/) (currently we use JRE 7). This should already be installed on Ubuntu 14 distributions.
-
-If the JDK is not found by the configure script, there is a --with-jdk option that allows you to specify the directory manually.
-
-For more information on building and running a program using the Java bindings, see the relevant section in [Evaluation on Linux](./CNTK-Library-Evaluation-on-Linux#using-java)
-
 ### OPTIONAL. OpenCV
 
 If you want to build the **CNTK Image Reader**, you need to install [Open Source Computer Vision (OpenCV)](http://opencv.org/).
@@ -492,6 +484,12 @@ make all
 sudo make install
 ```
 Note that in the instructions above we suggest using "plain" `make` rather than `make -j`. We found that using `make -j` with OpenCV results in unstable system behavior and may result in a build failure and system crash.
+
+### OPTIONAL. Java support
+
+To build the Java bindings for the CNTK Evaluation library, Java Development Kit(JDK) is required. Currently we use 64-bit [OpenJDK 7](http://openjdk.java.net/install/).
+
+The configure script provides --with-jdk option to specify the JDK directory manually, if it cannot be found by default.
 
 ### Getting CNTK Source code
 
