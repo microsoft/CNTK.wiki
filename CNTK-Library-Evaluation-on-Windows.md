@@ -1,5 +1,7 @@
 The CNTK library on Windows is currently available in C++, C#/.NET and Python. 
 
+## Using C#/.NET Managed API
+
 ## Using CNTK Library C#/.NET Managed API 
 The CNTK Library Managed Eval API provides a managed (.NET) library for evaluation of CNTK models on CPU and GPU using C# and other .NET languages. The Nuget package CNTK.CPUOnly is for evaluation on CPU, and the CNTK.GPU is for evaluation on devices with NVIDIA GPU.  These Nuget packages are available at Nuget.org (search for CNTK). Please refer to the [NuGet Package](./NuGet-Package) page for details on how to get started with CNTK Library NuGet Packages. Please note that Visual Studio 2015 Update 3 is required and the target platform in the project property should be X64.
 
