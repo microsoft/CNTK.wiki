@@ -10,9 +10,10 @@
 **Getting Started**
 * [Intro to CNTK](https://www.cntk.ai/pythondocs/gettingstarted.html)
 * [Setting up CNTK](./Setup-CNTK-on-your-machine)
+* [[Tutorials]]
 * [[CNTK on Azure]]
 * [[CNTK Usage Overview]]
-* [[Tutorials]]
+
 
 **Additional Documentation**
 * [[Examples]]
