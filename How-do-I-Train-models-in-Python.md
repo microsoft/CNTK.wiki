@@ -96,8 +96,8 @@ For multilabel classification you should avoid using CrossEntropy as it can only
 
 ```python
 def my_hamming_loss:
-    y = placeholder_variable()
-    p = placeholder_variable()
+    y = placeholder()
+    p = placeholder()
     hammingLoss = reduce_sum (not_equal (y, (greater (p, 0.5))))
     return hammingLoss 
 ```
