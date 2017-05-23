@@ -8,6 +8,7 @@
 * [[Troubleshoot CNTK]]
 
 **Getting Started**
+* [Intro to CNTK](https://www.cntk.ai/pythondocs/gettingstarted.html)
 * [Setting up CNTK](./Setup-CNTK-on-your-machine)
 * [[CNTK on Azure]]
 * [[CNTK Usage Overview]]
