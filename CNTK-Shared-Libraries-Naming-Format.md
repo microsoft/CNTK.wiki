@@ -19,6 +19,8 @@ In the table below we use `2.0rc3` as CNTK Component Version.
 |`Cntk.Core-2.0rc3.lib`|`Cntk.Core-2.0rc3d.lib`|
 |`Cntk.Core.CSBinding-2.0rc3.dll`|`Cntk.Core.CSBinding-2.0rc3d.dll`|
 |`Cntk.Core.CSBinding-2.0rc3.lib`|`Cntk.Core.CSBinding-2.0rc3d.lib`|
+|`Cntk.Core.JavaBinding-2.0rc3.dll`|`Cntk.Core.JavaBinding-2.0rc3d.dll`|
+|`Cntk.Core.JavaBinding-2.0rc3.lib`|`Cntk.Core.JavaBinding-2.0rc3d.lib`|
 |`Cntk.Core.Managed-2.0rc3.dll`|`Cntk.Core.Managed-2.0rc3d.dll`|
 |`Cntk.Deserializers.TextFormat-2.0rc3.dll`|`Cntk.Deserializers.TextFormat-2.0rc3d.dll`|
 |`Cntk.Deserializers.TextFormat-2.0rc3.lib`|`Cntk.Deserializers.TextFormat-2.0rc3d.lib`|
@@ -70,6 +72,7 @@ In the table below we use `2.0rc3` as CNTK Component Version. **Note, that in yo
 |`Cntk.Deserializers.Image-2.0rc3.so`|`Cntk.Deserializers.Image-2.0rc3d.so`|
 |`Cntk.Reader.Kaldi2-2.0rc3.so`|`Cntk.Reader.Kaldi2-2.0rc3d.so`|
 |`libCntk.Core-2.0rc3.so`|`libCntk.Core-2.0rc3d.so`|
+|`libCntk.Core.JavaBinding-2.0rc3.so`|`libCntk.Core.JavaBinding-2.0rc3d.so`|
 |`libCntk.Math-2.0rc3.so`|`libCntk.Math-2.0rc3d.so`|
 |`libCntk.Eval-2.0rc3.so`|`libCntk.Eval-2.0rc3d.so`|
 |`libCntk.PerformanceProfiler-2.0rc3.so`|`libCntk.PerformanceProfiler-2.0rc3d.so`|
