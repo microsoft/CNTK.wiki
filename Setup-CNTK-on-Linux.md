@@ -487,9 +487,9 @@ Note that in the instructions above we suggest using "plain" `make` rather than 
 
 ### OPTIONAL. Java
 
-To build the Java bindings for the CNTK Evaluation library, Java Development Kit(JDK) is required. Currently we use 64-bit [OpenJDK 7](http://openjdk.java.net/install/).
+To build the Java bindings for the CNTK Evaluation library, Java Development Kit (JDK) is required. Currently we use 64-bit [OpenJDK 7](http://openjdk.java.net/install/).
 
-The configure script provides --with-jdk option to specify the JDK directory manually, if it cannot be found by default.
+The configure script provides `--with-jdk` option to specify the JDK directory manually, if it cannot be found by default.
 
 ### Getting CNTK Source code
 

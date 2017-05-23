@@ -1,7 +1,7 @@
 Currently, CNTK provides libraries in C++, C#/.NET, Python and Java for loading and evaluating models on Windows.
 
 ## Using C#/.NET Managed API
-The CNTK Library provides a managed (.NET) library for evaluation of CNTK models on CPU and GPU using C# and other .NET languages. The Nuget package CNTK.CPUOnly is for execution on CPU, and the CNTK.GPU is for execution on devices with NVIDIA GPU. Please refer to the [NuGet Package](./NuGet-Package) page about how to install CNTK Library NuGet Packages. Please note that Visual Studio 2015 Update 3 is required and the target platform in the project property should be X64.
+The CNTK Library provides a managed (.NET) library for evaluation of CNTK models on CPU and GPU using C# and other .NET languages. The Nuget package CNTK.CPUOnly is designed for execution on CPU, and the CNTK.GPU is designed for execution on devices with NVIDIA GPU. Please refer to the [NuGet Package](./NuGet-Package) page about details how to install CNTK Library NuGet Packages. Please note that Visual Studio 2015 Update 3 is required and the target platform in the project property should be X64.
 
 The CNTK Library Managed API allows you to load and evaluate pre-trained models on specified devices (CPU or GPU). It also provides different ways to help you to prepare input and output data in the dense, one-hot vector or sparse CSC format. The input data can be a single sample, batch of multiple samples, a sequence of samples, or a batch of sequences with variable lengths. A detailed description about batch and sequence format can be found at the page [CNTK Concepts](https://www.cntk.ai/pythondocs/sequence.html#cntk-concepts). After evaluation, the API provides convenient methods to get results.
 
@@ -24,7 +24,7 @@ The CNTK Library Managed API is described in the [CNTK Library C#/.NET Managed A
 CNTK also supports evaluating multiple requests in parallel. The [`EvaluateMultipleImagesInParallel()`](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalExamples.cs) demonstrates how to evaluate concurrent requests using CNTK C#/.NET Managed API.
 
 ### C# Examples
-The  [CNTKLibraryCSEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalExamples.cs) shows how to evaluate a model in C# using CNTK Library NuGet packages. Please see the [Eval Examples](./CNTK-Eval-Examples) page for building and running examples.
+The [CNTKLibraryCSEvalExamples](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CNTKLibraryCSEvalCPUOnlyExamples/CNTKLibraryCSEvalExamples.cs) shows how to evaluate a model in C# using CNTK Library NuGet packages. Please see the [Eval Examples](./CNTK-Eval-Examples) page for building and running examples.
 
 If you do not want to use NuGet Package, you can add `Cntk.Core.Managed-<VERSION>.dll` as reference to your project. The `Cntk.Core.Managed` dll and all dependent dlls can be found in the CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases). Please make sure that the path to `Cntk.Core.Managed` dll and its [dependencies](./CNTK-Library-Evaluation-on-Windows#shipping-CNTK-library-with-your-windows-application) (see list at the end of this page) are included in the search path of dlls for your application.
 
@@ -85,7 +85,6 @@ CNTK also provides APIs for evaluating model in Java application. Please note th
 
 The [Java example](https://github.com/Microsoft/CNTK/blob/master/Tests/EndToEndTests/EvalClientTests/JavaEvalTest/src/Main.java) shows how to evaluate a CNN model using the Java API.
 
-For using CNTK Java Library, please add the `cntk.jar` file to the `classpath` of your Java project. If you are working with an IDE you should add this as an unmanaged jar. The cntk.jar file can be found in the CNTK binary release package (in the folder cntk\cntk\java). You can also build cntk.jar from CNTK source. Please also set `java.library.path` to the directory containing Cntk.Core.JavaBinding-<Version>.dll, and make sure that the directory containing CNTK binary dlls is in the dll search path of your system, e.g. by adding the directory to the PATH environment variable. If you get UnsatisfiedLinkErrors in Java, it is typically because that the directory is not on the dll search path (or in the wrong order).
+For using CNTK Java Library, please add the `cntk.jar` file to the `classpath` of your Java project. If you are working with an IDE you should add this as an unmanaged jar. The cntk.jar file can be found in the CNTK binary release package (in the folder cntk\cntk\java). You can also build cntk.jar from CNTK source. Please also set `java.library.path` to the directory containing Cntk.Core.JavaBinding-<Version>.dll, and make sure that the directory containing CNTK binary dlls is in the dll search path of your system, e.g. by adding the directory to the PATH environment variable. If you get `UnsatisfiedLinkErrors` in Java, it is typically because that the directory is not in the dll search path (or in the wrong order).
 
-The Java library is currently tested with 64-bit Oracle JDK 8. You also need to install Visual C++ Redistributable Package for Visual Studio 2015.
-
+The Java library is currently built and tested with 64-bit Oracle JDK 8. You also need to install Visual C++ Redistributable Package for Visual Studio 2015.
