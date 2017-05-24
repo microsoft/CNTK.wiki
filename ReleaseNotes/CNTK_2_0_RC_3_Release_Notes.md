@@ -42,6 +42,7 @@ Note, that v.2.0 RC 3 binary distribution and Docker Hub images are built using 
 * Added support for `input` variables without any dynamic axes.
 * Added support for executing `Function.eval` before `Function.grad`.
 * Several improvements and bug fixes for `UserFunction`.
+* Several sparse data handling fixes.
 
 
 ### CNTK NuGet package
