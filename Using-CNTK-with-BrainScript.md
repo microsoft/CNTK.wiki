@@ -1,6 +1,7 @@
 ## BrainScript Basics
 
   * [Overview](./BrainScript-Config-File-Overview)
+  * [Getting Started](https://github.com/Microsoft/CNTK/wiki/CNTK-usage-overview)
   * [Train, Test, Eval](https://github.com/Microsoft/CNTK/wiki/BrainScript-Train%2C-Test%2C-Eval)
   * [Top-level Configurations](./BrainScript-Top-level-configurations)
   * [SimpleNetworkBuilder](./Simple-Network-Builder)
