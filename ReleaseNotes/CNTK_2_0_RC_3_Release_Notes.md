@@ -6,7 +6,7 @@ With the Release Candidate 3 we ship the last preview before the Microsoft Cogni
 ### CNTK Core and Python API
 
 * Several APIs that were previously deprecated, have now been removed. See the table listing removed API and their replacements at the end of these Release Notes.
-* Support for static axes with unspecified dimensionality in input variable shapes, the actual dimensionality is determined when the first minibatch data is bound for computation by the Function.
+* Support for static axes with unspecified dimensionality in input variable shapes. The actual dimensionality is determined when the first minibatch data is bound for computation by the Function.
 * Support for free (dynamic) static axes in input variable shapes that infer the actual dimensionality value from bound data, and can change across different evaluations of the Function graph (Note: Currently some Functions like convolution and pooling do not support inputs with free static axes; this will be addressed soon).
 * New `to_sequence` operator converting non-sequence data to sequence data.
 * New `sequence.unpack` operator converting non-sequence data to sequence.
