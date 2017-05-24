@@ -12,8 +12,6 @@
 * [Setting up CNTK](./Setup-CNTK-on-your-machine)
 * [[Tutorials]]
 * [[CNTK on Azure]]
-* [[CNTK Usage Overview]]
-
 
 **Additional Documentation**
 * [[Examples]]
