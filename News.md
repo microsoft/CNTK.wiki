@@ -1,3 +1,21 @@
+## May 2017
+***2017-05-24.* CNTK 2.0 Release Candidate 3**  
+Release Candidate 3 is the final preview of Cognitive Toolkit v.2.0.
+
+Highlights:
+* API that were previously declared deprecated are now ***removed***. See details in [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_3_Release_Notes). 
+* Introduction of CNTK Java API in experimental mode. See details in [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_3_Release_Notes).
+* New operators like `to_sequence` and `sequence.unpack`.
+* Support of convolution in 1D. 
+* Support of UDF serialization (available both in Python and native in C++).
+* New tools ([Crosstalk](https://github.com/Microsoft/CNTK/tree/master/bindings/python/cntk/contrib/crosstalk) and [RNN Conversion](https://github.com/Microsoft/CNTK/blob/master/bindings/python/cntk/misc/optimized_rnnstack_converter.py)).
+* Support of NVIDIA cuDNN v.6.0 when CNTK is built by the user from source code.
+* A new set of NuGet Packages.
+* Multiple bug fixes.
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_3_Release_Notes).  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
+
 ## April 2017
 ***2017-04-21.* CNTK 2.0 Release Candidate 2**  
 With Release Candidate 2 we reacted to customer feedback and improved/added features, functionality, and performance.

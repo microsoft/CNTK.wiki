@@ -4,7 +4,7 @@ The Microsoft Cognitive Toolkit - CNTK - is a unified deep-learning toolkit by M
 
 It can be included as a library in your Python or C++ programs, or used as a standalone machine learning tool through its own model description language (BrainScript). CNTK supports 64-bit Linux or 64-bit Windows operating systems. To install you can either choose pre-compiled binary packages, or compile the Toolkit from the source provided in Github.
 
-The latest release of the Microsoft Cognitive Toolkit 2.0 is RC2 (release candidate 2), released on April 21st, 2017.
+The latest release of the Microsoft Cognitive Toolkit 2.0 is RC3 (release candidate 3), released on May 24th, 2017.
 
 Here are a few pages to get started:
 * [**Eight reasons to switch from TensorFlow to CNTK**](./Eight-Reasons-to-Switch-from-TensorFlow-to-CNTK)
@@ -17,6 +17,23 @@ Here are a few pages to get started:
 * CNTK as a machine learning tool through [BrainScript](./Using-CNTK-with-BrainScript)
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 * Give us feedback through these [channels](https://github.com/Microsoft/CNTK/wiki/Feedback-Channels).
+
+***2017-05-24.* CNTK 2.0 Release Candidate 3**  
+Release Candidate 3 is the final preview of Cognitive Toolkit v.2.0.
+
+Highlights:
+* API that were previously declared deprecated are now ***removed***. See details in [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_3_Release_Notes). 
+* Introduction of CNTK Java API in experimental mode. See details in [release notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_3_Release_Notes).
+* New operators like `to_sequence` and `sequence.unpack`.
+* Support of convolution in 1D. 
+* Support of UDF serialization (available both in Python and native in C++).
+* New tools ([Crosstalk](https://github.com/Microsoft/CNTK/tree/master/bindings/python/cntk/contrib/crosstalk) and [RNN Conversion](https://github.com/Microsoft/CNTK/blob/master/bindings/python/cntk/misc/optimized_rnnstack_converter.py)).
+* Support of NVIDIA cuDNN v.6.0 when CNTK is built by the user from source code.
+* A new set of NuGet Packages.
+* Multiple bug fixes.
+
+See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_RC_3_Release_Notes).  
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
 
 ***2017-04-21.* CNTK 2.0 Release Candidate 2**  
 With Release Candidate 2 we reacted to customer feedback and improved/added features, functionality, and performance.
@@ -61,9 +78,5 @@ Highlights of this Release:
 
 See more in the [Release Notes](https://github.com/Microsoft/CNTK/wiki/CNTK_2_0_beta_15_Release_Notes).  
 Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
-
-***2017-02-28.* V 2.0 Beta 12 Release available at Docker Hub**  
-CNTK V 2.0 Beta 12 Runtime packages are now available as [Public Images at Docker Hub](https://hub.docker.com/r/microsoft/cntk/).  
-See more on CNTK as Docker Images in this [Wiki article](https://github.com/Microsoft/CNTK/wiki/CNTK-Docker-Containers).
 
 See [all news](https://github.com/Microsoft/CNTK/wiki/News).

@@ -485,6 +485,12 @@ sudo make install
 ```
 Note that in the instructions above we suggest using "plain" `make` rather than `make -j`. We found that using `make -j` with OpenCV results in unstable system behavior and may result in a build failure and system crash.
 
+### OPTIONAL. Java
+
+To build the Java bindings for the CNTK Evaluation library, Java Development Kit (JDK) is required. Currently we use 64-bit [OpenJDK 7](http://openjdk.java.net/install/).
+
+The configure script provides `--with-jdk` option to specify the JDK directory manually, if it cannot be found by default.
+
 ### Getting CNTK Source code
 
 Before proceeding further, please note, that if you plan on making modifications to the CNTK code you should read the information on [[Developing and Testing]] in this Wiki.

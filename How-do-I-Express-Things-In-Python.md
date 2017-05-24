@@ -16,7 +16,7 @@ a_lstm = Sequential([ Embedding(500), BiRecurrence(LSTM(300), LSTM(300)), Dense(
 q_embed = q_lstm(question)
 a_embed = a_lstm(answer) 
 ```
-where `BiRecurrence` is a convenience function that you can find in the solution of the third task of [this tutorial](https://github.com/Microsoft/CNTK/blob/v2.0.rc2/Tutorials/CNTK_202_Language_Understanding.ipynb). It runs one LSTM forward, another LSTM backward and concatenates the results. After this preprocessing we have a variable-length sequence of 200 dimensional vectors for the query and another variable length sequence of 200 dimensional vectors for the answer.
+where `BiRecurrence` is a convenience function that you can find in the solution of the third task of [this tutorial](https://github.com/Microsoft/CNTK/blob/v2.0.rc3/Tutorials/CNTK_202_Language_Understanding.ipynb). It runs one LSTM forward, another LSTM backward and concatenates the results. After this preprocessing we have a variable-length sequence of 200 dimensional vectors for the query and another variable length sequence of 200 dimensional vectors for the answer.
 
 To implement an attention mechanism we need to compute scalar values for each position and exponentiate them with an appropriate correction so that the sum of their exponentials equals 1.
 ```python
@@ -27,8 +27,8 @@ za = C.times(a_embed, w_a)
 ```
 Now we need to compute the appropriate correction which is the log of the sum of the exponentials. This can be done with another recurrence. 
 ```python
-p = C.placeholder_variable((1))
-prev_zq_or_tiny = C.element_select(C.sequence.is_first(zq), -1e+30, C.past_value(p))
+p = C.placeholder((1))
+prev_zq_or_tiny = C.element_select(C.sequence.is_first(zq), -1e+30, C.sequence.past_value(p))
 log_cumsum_exp = C.log_add_exp(zq, prev_zq_or_tiny)
 actual_log_cumsum_exp = log_cumsum_exp.replace_placeholders({p:log_cumsum_exp.output})
 log_sum_exp = C.sequence.last(actual_log_cumsum_exp)
@@ -124,7 +124,7 @@ How do I find the support for following NDL LSTM primitives to Python:
 
 * How to pass argument in delay of a variable defined later in the network? E.g. for peep hole LSTM, cell state variable is defined later, but delay is needed to get t-1 cell state. Python doesn’t allow variables to be used first and defined later. 
 
-* Answer: One needs to use a `placeholder_variable` and later a call to `replace_placeholders`. [Here](https://github.com/Microsoft/CNTK/wiki/Implement-an-attention-mechanism) is a simple example.
+* Answer: One needs to use a `placeholder` and later a call to `replace_placeholders`.
 
 
 **RowStack**, **RowSlice** 
