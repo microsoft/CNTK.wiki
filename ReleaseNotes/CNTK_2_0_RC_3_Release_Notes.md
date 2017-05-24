@@ -55,9 +55,9 @@ In [CNTK 2.0 RC 3](https://github.com/Microsoft/CNTK/releases/tag/v2.0.rc3) we h
 
 | Removed API (was previously deprecated) | Replacement API |
 |:---------:|:------------:|
-|`Axis.end_static_axis()`|`Axis.new_leading_axis()`<sup id="a1">[1](#footnote1)</sup>|
-|Module `blocks`|Module `layers`<sup id="a2">[2](#footnote2)</sup>|
-|`MinibatchData.value`|`asarray()`, `as_sequences()`, or `data`<sup id="a3">[3](#footnote3)</sup>|
+|`Axis.end_static_axis()`|`Axis.new_leading_axis()`<sup name="a1">[1](#footnote1)</sup>|
+|Module `blocks`|Module `layers`<sup name="a2">[2](#footnote2)</sup>|
+|`MinibatchData.value`|`asarray()`, `as_sequences()`, or `data`<sup name="a3">[3](#footnote3)</sup>|
 |`MinibatchSource` constructor parameters:<br>a) `randomization_window`, `sample_based_randomization_window`<br>b) `epoch_size`|Replacements for removed `MinibatchSource` constructor parameters:<br>a) `randomization_window_in_chunks` or `randomization_window_in_samples`<br>b) `max_samples` or `max_sweeps`|
 |`cntk.future_value`<br>`cntk.ops.future_value`<br>`cntk.past_value`<br>`cntk.ops.past_value`|`cntk.sequence.future_value`<br>`cntk.ops.sequence.future_value`<br>`cntk.sequence.past_value`<br>`cntk.ops.sequence.past_value`|
 |`cntk.placeholder_variable`<br>`cntk.ops.placeholder_variable`|`cntk.placeholder`<br>`cntk.ops.placeholder`|
@@ -66,6 +66,6 @@ In [CNTK 2.0 RC 3](https://github.com/Microsoft/CNTK/releases/tag/v2.0.rc3) we h
 |`cntk.logging.graph.output_function_graph`|`cntk.logging.graph.plot`|
 |`Function.save_model`<br>`Function.restore_model`<br>`cntk.save_model`|`Function.save`<br>`Function.restore`<br>`Function.save`|
 
-<b id="footnote1">1</b> Creates an `Axis` object representing a new leading static axis. [↩](#a1)
-<b id="footnote2">2</b> `blocks` module should not be imported separately anymore. Only import `layers` which includes `blocks`. [↩](#a2)
-<b id="footnote3">3</b> Use `asarray()` or `as_sequences()` to get the data in numpy/scipy representation or `data` to get the opaque underlying `Value` object representation. [↩](#a3)
+<b name="footnote1">1</b> Creates an `Axis` object representing a new leading static axis. [↩](#a1)<br>
+<b name="footnote2">2</b> `blocks` module should not be imported separately anymore. Only import `layers` which includes `blocks`. [↩](#a2)<br>
+<b name="footnote3">3</b> Use `asarray()` or `as_sequences()` to get the data in numpy/scipy representation or `data` to get the opaque underlying `Value` object representation. [↩](#a3)
