@@ -54,7 +54,7 @@ A new set of NuGet Packages is provided with this Release.
 In [CNTK 2.0 RC 3](https://github.com/Microsoft/CNTK/releases/tag/v2.0.rc3) we have removed the API mentioned in the table below. All API were previously declared as deprecated. Also see what API are replacing the deprecated and removed ones.
 
 | Removed API (was previously deprecated) | Replacement API |
-|:---------:|:------------:|
+|:---------|:------------|
 |`Axis.end_static_axis()`|`Axis.new_leading_axis()`<sup name="a1">[1](#footnote1)</sup>|
 |Module `blocks`|Module `layers`<sup name="a2">[2](#footnote2)</sup>|
 |`MinibatchData.value`|`asarray()`, `as_sequences()`, or `data`<sup name="a3">[3](#footnote3)</sup>|
