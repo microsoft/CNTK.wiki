@@ -364,7 +364,7 @@ equation:
 The approximation stems from the following facts: (1) Block Momentum is often set as
 `(1-1/num_of_workers)`; (2) `log(1-1/num_of_workers)~=-num_of_workers`.
 
-## 5.4 Using Block-Momentum in Python
+## 6.4 Using Block-Momentum in Python
 
 To enable Block-Momentum in Python, similarly to the 1-bit SGD, the user needs to create and pass a block momentum distributed learner to the trainer:
 
