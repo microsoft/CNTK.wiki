@@ -28,7 +28,36 @@ The second license is specific for the 1-bit Stochastic Gradient Descent (1bit-S
 
 *Model-Averaging SGD*'s implementation is stored with the main CNTK code and is licensed under the [main CNTK License](https://github.com/Microsoft/CNTK/blob/master/LICENSE.md).
 
-# 2. Configuring Parallel Training in CNTK
+# 2. Configuring Parallel Training in CNTK in Python
+
+To use data parallel SGD in Python, the user needs to create and pass a distributed learner to the trainer:
+
+    from cntk import distributed
+    ...
+    
+    learner = cntk.learner.momentum_sgd(...)    # create local learner
+    distributed_after = epoch_size              # number of samples to warm start with
+    distributed_learner = distributed.data_parallel_distributed_learner(
+        learner = learner,
+        num_quantization_bits = 32)  # warm start: no parallelization is used for the first 'distributed_after' samples
+    ...
+    minibatch_source = MinibatchSource(...) 
+    ...
+    trainer = Trainer(z, ce, pe, distributed_learner)
+    ...
+    session = training_session(trainer=trainer, mb_source=minibatch_source, ...)
+    session.train()
+    ...
+    distributed.Communicator.finalize()       # must be called to finalize MPI in case of successful distributed training
+
+For user defined training loop (instead of training_session), users need to pass in `num_data_partitions` and `partition_index` to `MinibatchSource.next_minibatch()` method so that different MPI nodes will read data from different data partitions (after `distributed_after` samples have been read).
+
+Please note that `Communicator.finalize()` should be called only in case the distributed training finished successfully. In case a distributed worker fails, this method should not be called. 
+
+For a fully functional example please see [ConvNet example](https://github.com/Microsoft/CNTK/tree/v2.0.rc3/Examples/Image/Classification/ConvNet/Python#convnet_cifar10_dataaug_distributedpy).
+
+
+# 3. Configuring Parallel Training in CNTK in BrainScript
 
 To enable parallel training in CNTK BrainScript, it is first necessary to turn on the following switch in
 either the configuration file or in the command line:
