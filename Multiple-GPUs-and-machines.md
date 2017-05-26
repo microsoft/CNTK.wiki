@@ -39,7 +39,8 @@ To use data parallel SGD in Python, the user needs to create and pass a distribu
     distributed_after = epoch_size              # number of samples to warm start with
     distributed_learner = distributed.data_parallel_distributed_learner(
         learner = learner,
-        num_quantization_bits = 32)  # warm start: no parallelization is used for the first 'distributed_after' samples
+        num_quantization_bits = 32,              # non-quantized gradient accumulation
+        distributed_after = 0)                   # no warm start 
     ...
     minibatch_source = MinibatchSource(...) 
     ...
