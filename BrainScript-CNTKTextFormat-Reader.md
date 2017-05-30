@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-CNTKTextFormat-Reader). Please update any bookmarks.**
+
 This page documents the CNTKTextFormatReader from the point of view of BrainScript, but Python users may learn by reading this document as well -- the concepts, parameters and patterns are all the same.
 
 CNTKTextFormatReader (later simply *CTF Reader*) is designed to consume input text data formatted according to the specification below. It supports the following main features:

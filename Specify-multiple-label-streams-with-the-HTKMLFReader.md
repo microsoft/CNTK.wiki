@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
+
 The HTKMLFReader (the reader to read Master Label Files (MLF) of the Hidden Markov Toolkit (HTK))
 can be configured to read multiple label streams. The example below is taken from 
 [TIMIT_TrainMultiTask_ndl_deprecated.cntk](https://github.com/Microsoft/CNTK/blob/master/Examples/Speech/Miscellaneous/TIMIT/config/TIMIT_TrainMultiTask_ndl_deprecated.cntk)

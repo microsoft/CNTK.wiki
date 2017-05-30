@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-SGD-Block). Please update any bookmarks.**
+
 The SGD configuration block controls the behavior of the SGD (Stochastic Gradient Descent) algorithm in CNTK.
 If you are familiar with other toolkits, be sure to check out
 * [How is the minibatch size defined in CNTK](./BrainScript-minibatchSize-and-Python-minibatch_size_in_samples-in-CNTK)

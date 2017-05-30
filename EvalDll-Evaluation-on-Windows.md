@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/EvalDll-Evaluation-on-Windows). Please update any bookmarks.**
+
 The EvalDll library on Windows is provided both as C++ and C# library. A NuGet package is also available at Nuget.org. Please note that Visual Studio 2015 Update 3 is required and the target platform in the project property should be X64.
 
 ## Using the EvalDll library

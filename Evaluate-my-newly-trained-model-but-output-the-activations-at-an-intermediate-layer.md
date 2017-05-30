@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
+
 To evaluate an output of a model that was not originally declared as a output,
 create a "new" network in the write or test action instead of specifying a `modelPath`,
 which is constructed by loading an old model and defining a new set of output nodes:

@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Troubleshoot-CNTK). Please update any bookmarks.**
+
 This page collects some of the most frequent pitfalls users encounter.
 
 #### During training of my binary classifier I always see a ClassificationError of 0 even from the first minibatch

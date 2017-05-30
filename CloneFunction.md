@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CloneFunction). Please update any bookmarks.**
+
 Copies a part of a model's network into a BrainScript function.
 
     BS.Network.CloneFunction (inputNodes, outputNodes,

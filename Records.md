@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Records). Please update any bookmarks.**
+
 Optional Parameters are a feature that allows additional parameters to be specified for [[NDL Functions]] and [[NDL Macros]]. While the optional parameters can be specified for any Function or Macro, they are limited to constant values and the underlying Function must support the passed optional parameters, or there is no effect on the network. When used with a Macro, the Macro will have a local variables defined that matches the optional parameter name and value.
 
 ### Parameter initialization

@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Enabling-1bit-SGD). Please update any bookmarks.**
+
 ***On January 25, 2017 1bit-SGD code is moved to a new Repository in GitHub.***
 
 ***If you cloned CNTK Repository with 1bit-SGD enabled prior to January 25, 2017 you need to update git submodule configuration as described in [this article](./Update-1bit-SGD-Submodule-Location).***

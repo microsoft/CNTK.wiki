@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/KDD-2016-Tutorial). Please update any bookmarks.**
+
 # CNTK: Microsoft's Open-Source Deep-Learning Toolkit
 KDD 2016 Hands-On Tutorial by Frank Seide and Amit Agarwal, Microsoft
 

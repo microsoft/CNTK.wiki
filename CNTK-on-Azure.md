@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-on-Azure). Please update any bookmarks.**
+
 CNTK is available as [Microsoft Azure](http://azure.microsoft.com/) Virtual Machine offerings.
 
 ### Host a CNTK Model through Web APIs in Azure

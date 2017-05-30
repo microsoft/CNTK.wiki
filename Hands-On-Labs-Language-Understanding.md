@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Hands-On-Labs-Language-Understanding). Please update any bookmarks.**
+
 Note that this tutorial requires the latest master version, or the upcoming CNTK 1.7.1 which will be released soon.
 
 # Hands-On Lab: Language Understanding with Recurrent Networks

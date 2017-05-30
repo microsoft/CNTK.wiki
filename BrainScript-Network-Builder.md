@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-Network-Builder). Please update any bookmarks.**
+
 Custom networks are described in CNTK's custom network description language "BrainScript." To define a custom network, include a section named `BrainScriptNetworkBuilder` in your training configuration. Detailed description on the network description language can be found on the [Basic Concepts](./BrainScript-Basic-concepts) page and the corresponding sub-pages.
 
 There are two forms of using the BrainScript network builder, one using parentheses `(...)`, and a short-hand form using curly braces `{...}`. To describe your network in an external file, specify a block similar to this:

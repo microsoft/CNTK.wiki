@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Tutorial2/Tutorial2). Please update any bookmarks.**
+
 **Table of Contents**
 
 - [Introduction](#introduction)

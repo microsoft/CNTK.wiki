@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-Config-file-overview). Please update any bookmarks.**
+
 To run CNTK you use a command line similar to `cntk configFile=yourExp.cntk` where yourExp.cntk is a CNTK configuration file, which typically contains several command blocks. A command block is a top level block of the configuration. Each command block must specify what action to be carried out with related information. To illustrate configuration and command blocks, we use a simple example below (taken from the [MNIST example](Examples)).
 
     rootDir = ".."   # often, this is overwritten on the command line

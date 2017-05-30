@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-Evaluate-Image-Transforms). Please update any bookmarks.**
+
 This page describes some possible implementations for transforming images prior to evaluating them on a CNTK model that was trained with data fed with the ImageReader. A working example is provided as part of the [CSEvalClient](https://github.com/Microsoft/CNTK/blob/master/Examples/Evaluation/CSEvalClient) example program, in particular refer to the `EvaluateImageClassificationModel` method.
 
 # Overview

@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
+
 by William Darling
 
 Today, I want to talk about three things that we've been working on recently: (1) recurrent neural networks (RNNs); (2) implementing common RNN paradigms in CNTK; and (3) one slightly detailed example of how we are using these networks to help the ranking team and other teams throughout Bing. I'll start with a brief overview of RNNs and the specific type of RNN – Long Short Term Memory (LSTM) – that we're using. Then I'll talk about how the different types of RNN/LSTM networks fit into areas that are of interest to Bing, where we are in our progress in one of the examples, and what challenges lay ahead. 

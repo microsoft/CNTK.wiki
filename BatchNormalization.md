@@ -1,3 +1,4 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BatchNormalization). Please update any bookmarks.**
 
     BatchNormalization(input, scale, bias, runMean, runVariance, spatial,
                        normalizationTimeConstant = 0,

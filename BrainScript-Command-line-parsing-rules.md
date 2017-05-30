@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-Command-line-parsing-rules). Please update any bookmarks.**
+
 Below we describe the CNTK command line parsing rules. CNTK consists of a number of components to complete a task. Most of these components need some configuration information available in order to function, and these configuration parameters are provided through configuration files in CNTK. 
 
 Configuration files are collections of name-value pairs. The configuration data can be one of the following types:

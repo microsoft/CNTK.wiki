@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/If-Operation). Please update any bookmarks.**
+
 Elementwise selecting of one of two inputs given a condition.
 
     BS.Boolean.If (condition, thenValue, elseValue)

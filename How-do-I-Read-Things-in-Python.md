@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Read-Things-in-Python). Please update any bookmarks.**
+
 [Load model and access network weights (parameters)](./How-do-I-Read-Things-in-Python#load-model-and-access-network-weights-parameters)
 
 ## Load model and access network weights (parameters)

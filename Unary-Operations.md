@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Unary-Operations). Please update any bookmarks.**
+
 Common unary elementwise functions and operations.
 
     Abs (x)

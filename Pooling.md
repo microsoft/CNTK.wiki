@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Pooling). Please update any bookmarks.**
+
     Pooling (input,
              poolKind, # "max" or "average"
              {kernel dimensions}, 

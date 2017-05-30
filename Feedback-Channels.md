@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Feedback-Channels). Please update any bookmarks.**
+
 As a development team we want to be present on many channels ([GitHub issues](https://github.com/Microsoft/CNTK/issues) and [stackoverflow.com](http://stackoverflow.com/questions/tagged/cntk)). We want to be responsive and at the same time be effective, for example, we want to avoid having to provide the same answer on different channels. This page describes how the development team intends to use and be active on the different channels.
 
 # Github issues 

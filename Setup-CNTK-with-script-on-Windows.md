@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-CNTK-with-script-on-Windows). Please update any bookmarks.**
+
 If you want to build CNTK from source code and want to use the *Developer Install script*, this page is for you. 
 
 If you are looking for any other kind of support in setting up a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 

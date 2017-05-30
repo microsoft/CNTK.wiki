@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
+
 by William Darling
 
 In a previous [post](https://github.com/Microsoft/CNTK/wiki/Recurrent-Neural-Networks-with-CNTK-and-applications-to-the-world-of-ranking), I talked about the different paradigms of neural networks and how they can be nicely divided into 5 different categories. Andrej Karpathy's diagram is a great illustration of that paradigm: 

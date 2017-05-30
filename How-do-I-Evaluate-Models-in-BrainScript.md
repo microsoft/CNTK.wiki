@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Evaluate-Models-in-BrainScript). Please update any bookmarks.**
+
 * [Do early stopping](./How-do-I-Evaluate-Models-in-BrainScript#do-early-stopping)? 
 * [Monitor the error on a held out set during training](./How-do-I-Evaluate-Models-in-BrainScript#monitor-the-error-on-a-held-out-set-during-training)?  
 * [Set the dropout rate to 0 during evaluation/testing](./How-do-I-Evaluate-Models-in-BrainScript#Dropout-during-evaluation)? 

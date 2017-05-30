@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-Top-level-configurations). Please update any bookmarks.**
+
 Besides commands, there are several top-level configurations that you can set. The following is the taken form the Simple2d [example](Examples):
 
     rootDir = ".."

@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Dropout). Please update any bookmarks.**
+
 Dropout function.
 
     Dropout (x)

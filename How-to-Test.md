@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-to-Test). Please update any bookmarks.**
+
 # How to test
 
 The unit tests and end-to-end tests provided in the <CNTK Repo root>\Tests folder are run as part 

@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-Full-Function-Reference). Please update any bookmarks.**
+
 This section provides information on BrainScript built-in functions.
 
 The declarations of all built-in functions can be found in the [`CNTK.core.bs`](https://github.com/Microsoft/CNTK/tree/master/Source/CNTK/BrainScript/CNTKCoreLib) located next to the CNTK binary.

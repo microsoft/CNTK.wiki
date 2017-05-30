@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Read-Things-in-BrainScript). Please update any bookmarks.**
+
 * [Specify multiple label streams with the HTKMLFReader](./How-do-I-Read-Things-in-BrainScript#specify-multiple-label-streams-with-the-htkmlfreader)? 
 * [Use the built-in readers to train a network model using multiple input files](./How-do-I-Read-Things-in-BrainScript#use-built-in-readers-with-multiple-inputs)? 
 * [Put labels and features in separate files with CNTKTextFormatReader](./How-do-I-Read-Things-in-BrainScript#put-labels-and-features-in-separate-files-with-cntktextformatreader)?

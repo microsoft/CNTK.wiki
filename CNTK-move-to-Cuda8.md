@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-move-to-Cuda8). Please update any bookmarks.**
+
 ## The Cognitive Toolkit and CUDA 8
 
 With the release of CNTK v.2.0 Beta 5 (Windows) and CNTK v.2.0 Beta 6 (Linux) the toolkit started supporting NVIDIA CUDA 8.0 as the development toolkit for GPU accelerated applications. This allows the Microsoft Cognitive Toolkit to take advantage of the latest improvements in NVIDIA graphic cards and optimizations.

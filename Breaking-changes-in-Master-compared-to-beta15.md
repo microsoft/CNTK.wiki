@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Breaking-changes-in-Master-compared-to-beta15). Please update any bookmarks.**
+
 After we shipped beta15, we have made some breaking changes based on your feedback. We changed APIs, refactored codes, deprecated old APUs, and made changes to namespaces to create a more logical hierarchy. The changes are part of our Release Candidate 1. Our goal is to have as few as possible breaking changes as we approach now our final Cognitive Toolkit 2.0 release.
 
 These are the current breaking changes:

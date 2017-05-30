@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Adapt-Models-in-BrainScript). Please update any bookmarks.**
+
 * [Use a trained model as a feature extractor](How-do-I-Adapt-Models-in-BrainScript#use-a-trained-model-as-a-feature-extractor)? 
 * [Use an already trained network multiple times inside a larger network](./How-do-I-Adapt-Models-in-BrainScript#use-an-already-trained-network-multiple-times-inside-a-larger-network)
 * [Adapt a model I trained on one task to another](./How-do-I-Adapt-Models-in-BrainScript#adapt-a-model-i-trained-on-one-task-to-another)?

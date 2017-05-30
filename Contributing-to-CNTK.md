@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Contributing-to-CNTK). Please update any bookmarks.**
+
 You want to contribute to CNTK? We're really excited to work together!
 
 *Please note, that the information on this page is likely to change as we add more services to our GitHub Repository. So we recommend you to check this page every time you want to make a contribution.*

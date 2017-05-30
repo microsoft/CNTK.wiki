@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Update-1bit-SGD-Submodule-Location). Please update any bookmarks.**
+
 Effective January 25, 2017 CNTK [1-bit Stochastic Gradient Descent (1bit-SGD)](./Enabling-1bit-SGD) and [BlockMomentumSGD](./Multiple-GPUs-and-machines#22-block-momentum-sgd) code is moved to a new Repository in GitHub.
 
 If you cloned CNTK Repository with [1bit-SGD enabled](./Enabling-1bit-SGD) *prior to January 25, 2017* you need to update git submodule configuration as described below.

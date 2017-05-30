@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-minibatchSize-and-Python-minibatch_size_in_samples-in-CNTK). Please update any bookmarks.**
+
 Note: For BrainScipt users, the parameter for minibatch size is minibatchSize, for python users, it is minibatch_size_in_samples.  The below description uses the name minibatchSize, but the description is fully applicable to python users of minibatch_size_in_samples.  
 
 CNTK has a very specific definition of `minibatchSize` parameter: It denotes **the number of samples between model updates**.

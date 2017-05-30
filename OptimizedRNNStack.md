@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/OptimizedRNNStack). Please update any bookmarks.**
+
 Implements the optimized CuDNN5 RNN stack of one or more recurrent network layers.
 
     OptimizedRNNStack (weights, input,

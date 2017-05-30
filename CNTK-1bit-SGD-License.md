@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-1bit-SGD-License). Please update any bookmarks.**
+
 We offer two licensing options for Microsoft 1-bit Stochastic Gradient Descent for the Microsoft Cognitive Toolkit (CNTK 1bit-SGD):
 
 **[CNTK 1bit-SGD General License](https://github.com/CNTK-components/CNTK1bitSGD/blob/master/LICENSE-GENERAL.md)**  

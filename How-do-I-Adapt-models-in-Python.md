@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Adapt-models-in-Python). Please update any bookmarks.**
+
 [Read and modify the training weights from Python](./How-do-I-Adapt-models-in-Python#read-and-modify-the-training-weights-from-python)
 
 ## Read and modify the training weights from Python

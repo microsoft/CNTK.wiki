@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-LM-sequence-reader). Please update any bookmarks.**
+
 Note: if you are a newcomer, please consider using [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader). In the future LMSequenceReader will be deprecated and eventually not supported.
 
 LMSequenceReader is a reader that reads text string. It is mostly often used for language modeling tasks. An example of its setup is as follows

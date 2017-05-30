@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/project-a-1D-input-of-dim-inputDim-to-a-1D-output-of-dim-outputDim). Please update any bookmarks.**
+
 In C++ API a rank-1 tensor denotes a column and tensors are stored in column major format (i.e. axis 0 is the faster changing dimension, followed by axis 1 and so on). 
 
 ```python

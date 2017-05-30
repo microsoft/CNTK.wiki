@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Loss-Functions-and-Metrics). Please update any bookmarks.**
+
 CNTK contains a number of common predefined *loss functions* (or *training criteria*, to optimize for in training),
 and *metrics* (or *evaluation criteria*, for performance tracking).
 In addition, custom loss functions/metrics

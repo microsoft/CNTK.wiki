@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
+
 The CNTKTextFormatReader can tolerate a `maxErrors` number of malformed lines (default is 0). The error message 
 > Reached the maximum number of allowed errors while reading the input file
 

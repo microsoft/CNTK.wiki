@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Variables). Please update any bookmarks.**
+
 Variables are defined in NDL when they appear on the left of an equal sign ```=```. From that point on that variable name will be associated with the value it was assigned. Variables are **immutable**, thus assigning new values to an existing variable is not supported.
 
 Variable names may be any alphanumeric sequence that starts with a letter. A variable can contain a matrix or scalar value.

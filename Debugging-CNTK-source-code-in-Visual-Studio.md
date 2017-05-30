@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
+
 To debug CNTK's mainline CPU source code, follow the steps below.  To additionally debug the **CUDA code for GPUs** in CNTK, follow the steps below first, and then click [here](Debugging CNTK's GPU source code in Visual Studio) for further steps.
 
 In Launch Visual Studio, and load the cntk.sln solution.

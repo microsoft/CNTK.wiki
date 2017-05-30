@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-UCI-Fast-Reader). Please update any bookmarks.**
+
 **IMPORTANT!** UCIFastReader is **deprecated** and is being replaced by [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader). Please use [CNTK Text Format Reader](./BrainScript-CNTKTextFormat-Reader) for your networks.
 
 ----------

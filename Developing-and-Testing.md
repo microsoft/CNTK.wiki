@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Developing-and-Testing). Please update any bookmarks.**
+
 Once you have setup the CNTK sources on your machine you should follow the CNTK development practices to change CNTK on your machine and contribute to the project.
 
 If you make modifications to the code please follow the coding guidelines and make sure tests are still passing with your changes in place.

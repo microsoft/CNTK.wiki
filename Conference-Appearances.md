@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Conference-Appearances). Please update any bookmarks.**
+
 * [KDD -- ACM Conference on Knowledge Discovery and Data 2016](http://www.kdd.org/kdd2016)
 * [SIIM -- Society for Imaging Informatics in Medicine Conference on Machine Intelligence in Medical Imaging 2016](http://siim.org/page/2016CMIMI)
 * [GTC China 2016](http://www.gputechconf.cn/page/home.html)

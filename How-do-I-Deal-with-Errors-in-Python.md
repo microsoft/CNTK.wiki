@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Deal-with-Errors-in-Python). Please update any bookmarks.**
+
 * [Debug a Python notebook](./How-do-I-Deal-with-Errors-in-Python#debug-a-python-notebook)?
 * [Get things to work correctly when I take the last element of a sequence](./How-do-I-Deal-with-Errors-in-Python#get-things-to-work-correctly-when-i-take-the-last-element-of-a-sequence)?
 

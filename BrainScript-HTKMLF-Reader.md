@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-HTKMLF-Reader). Please update any bookmarks.**
+
 **IMPORTANT!** HTKMLFReader becomes obsolete and is being replaced by HTK MLF and Feature deserializers, cf. [Understanding and Extending Readers](./Understanding-and-Extending-Readers).
 Please use these for your networks.
 

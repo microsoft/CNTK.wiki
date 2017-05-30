@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-Image-reader). Please update any bookmarks.**
+
 CAUTION: we still support this reader format, but it is being deprecated. Please use the new 
 reader format: [Understanding-and-Extending-Readers](./BrainScript-and-Python---Understanding-and-Extending-Readers). 
 

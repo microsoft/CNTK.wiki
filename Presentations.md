@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Presentations). Please update any bookmarks.**
+
 Here you can find CNTK and Deep Learning related presentations:
 
 * Sayan Pathak **Cognitive Toolkit (CNTK) Deep Dive and Hands-on Tutorial - Nov 2016** This [YouTube video](https://www.youtube.com/watch?v=pl-kbFJ1KzU) goes from a high level view, to an intermediate level of detail and then to hands-on tutorials. The first half is a talk and slideware. The later half is hands-on tutorials

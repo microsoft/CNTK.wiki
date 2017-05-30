@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Sequential). Please update any bookmarks.**
+
 Composes an array of functions into a new function that calls these functions one after another ("forward function composition").
 
     Sequential (arrayOfFunctions)

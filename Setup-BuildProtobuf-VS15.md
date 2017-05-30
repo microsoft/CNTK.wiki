@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-BuildProtobuf-VS15). Please update any bookmarks.**
+
 ### Creating a compiled Protobuf 3.1.0 for CNTK
 
 If you want to build the Protobuf 3.1.0 for CNTK yourself, follow these instructions. The compiled Protobuf version will be located in `c:\local\protobuf-3.1.0-vs15`

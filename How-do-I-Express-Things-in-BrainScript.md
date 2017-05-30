@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Express-Things-in-BrainScript). Please update any bookmarks.**
+
 * [Get nice syntax highlighting for BrainScript config files](./How-do-I-Express-Things-in-BrainScript#get-nice-syntax-highlighting-for-brainscript-config-files) ? 
 * [Express the error rate of my binary classifier](./How-do-I-Express-Things-in-BrainScript#express-the-error-rate-of-my-binary-classifier)? 
 * [Express a softmax with a temperature parameter](./How-do-I-Express-Things-in-BrainScript#express-a-softmax-with-a-temperature-parameter)? 

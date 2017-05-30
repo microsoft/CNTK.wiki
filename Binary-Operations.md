@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Binary-Operations). Please update any bookmarks.**
+
 Elementwise binary operators.
 
     ElementTimes (x, y)

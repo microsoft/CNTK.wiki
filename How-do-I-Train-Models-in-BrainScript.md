@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Train-Models-in-BrainScript). Please update any bookmarks.**
+
 * [Perform layer-wise training](./How-do-I-Train-Models-in-BrainScript#layer-wise-training)? 
 * [Train with a multitask objective](./How-do-I-Train-Models-in-BrainScript#train-with-a-multitask-objective)? 
 * [Train a regression model on images](./How-do-I-Train-Models-in-BrainScript#train-a-regression-model-on-images)? 

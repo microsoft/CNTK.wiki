@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-Library-Evaluation-Overview). Please update any bookmarks.**
+
 ## Overview
 The [CNTK Library API](./CNTK-Library-API) allows to evaluate both CNTK model-v1 and model-V2 [format](./CNTK-model-format). The CNTK Library can be consumed on Windows and Linux by C++, Python, C#, Java, and other .NET languages. 
 

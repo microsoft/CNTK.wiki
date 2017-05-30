@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Reduction-Operations). Please update any bookmarks.**
+
 Reduce an input, e.g. compute sum or mean over elements.
 
     ReduceSum (x, axis=None)

@@ -1,3 +1,6 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/EvalDll-Managed-API). Please update any bookmarks.**
+
+
 There is a managed interface available for evaluating models without requiring a data reader or data file(s). This interface is implemented in CLI managed code inside the `EvalWrapper` library. This library in turn uses `Evaldll` library to perform the actual network evaluations (in native C++).
 
 The managed interface name (in C#) is the following:  

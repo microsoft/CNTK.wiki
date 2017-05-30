@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Deal-with-Errors-in-BrainScript). Please update any bookmarks.**
+
 * [Deal with the error "No node named 'x'; skipping"](./How-do-I-Deal-with-Errors-in-BrainScript#deal-with-the-error-no-node-named-x-skipping)? 
 * [Avoid the "AddSequence: Sequences must be a least one frame long." exception in sequence to sequence](How-do-I-Deal-with-Errors-in-BrainScript#avoid-addsequence-exception)? 
 * [Deal with the "No Output nodes found" error](./How-do-I-Deal-with-Errors-in-BrainScript#deal-with-the-no-output-nodes-found-error)? 

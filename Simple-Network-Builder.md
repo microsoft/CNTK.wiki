@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Simple-Network-Builder). Please update any bookmarks.**
+
 The `SimpleNetworkBuilder` allows to use simple standard network types with few lines of configuration. Only a limited set of configuration options is supported. More complex networks can be defined using the [`BrainScriptNetworkBuilder`](./BrainScript-Network-Builder) instead.
 
 To use `SimpleNetworkBuilder`, include a configuration block of the same name in your training configuration. When an option is omitted the default value is assumed. We first provide a concise example and list all control parameters and options below.

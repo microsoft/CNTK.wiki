@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/EvalDll-Evaluation-on-Linux). Please update any bookmarks.**
+
 The `EvalDll` library on Linux is provided as a C++ library. 
 
 The usage pattern for evaluation is the following:

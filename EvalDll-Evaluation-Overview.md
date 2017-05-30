@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/EvalDll-Evaluation-Overview). Please update any bookmarks.**
+
 The EvalDLL library provides methods to evaluate pre-trained CNTK models that are saved in the CNTK [model-v1 format](./CNTK-model-format). It is available in C++ (on Windows and Linux) and C# (on Windows only). 
 
 * [EvalDll evaluation on Windows](./EvalDll-Evaluation-on-Windows)

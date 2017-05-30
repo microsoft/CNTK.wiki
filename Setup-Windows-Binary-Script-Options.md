@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-Windows-Binary-Script-Options). Please update any bookmarks.**
+
 ## CNTK binary installation script options
 
 The Windows binary installations script can be run with several options to adapt the installation to your specific needs. Standard usage of the script is explained [here](./Setup-Windows-Binary-Script). On this page we will explain the optional installation options.

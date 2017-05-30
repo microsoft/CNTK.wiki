@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Top-level-commands). Please update any bookmarks.**
+
 The main top-level command `train` and `eval`/`test` are described on the [[Train, Test, Eval]] page. Further top-level commands are detailed below.
 
 ## Adapt Command

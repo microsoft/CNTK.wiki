@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-Basic-Concepts). Please update any bookmarks.**
+
 # BrainScript--A Walk-Through
 This section introduces the basic concepts of the "BrainScript" language. A new language? Don't worry & read on, it's very straight-forward.
 

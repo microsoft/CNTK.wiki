@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Hands-On-Labs-Image-Recognition). Please update any bookmarks.**
+
 Note that this tutorial requires the latest master version, or the upcoming CNTK 1.7 which will be released soon.
 An intermediate binary download can be found in the [instructions for the KDD CNTK Hands-On Tutorial](https://github.com/Microsoft/CNTK/wiki/KDD-2016-Tutorial) that
 this tutorial was originally designed for.

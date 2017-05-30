@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-CNTKBinary-Reader). Please update any bookmarks.**
+
 The CNTKBinaryReader (later simply *binary reader*) is designed to be used on large data corpuses formatted according to the specification below. It supports the following main features:
 * Multiple input streams (inputs) per file
 * Both sparse and dense inputs

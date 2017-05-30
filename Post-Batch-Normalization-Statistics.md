@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Post-Batch-Normalization-Statistics). Please update any bookmarks.**
+
 # Post Batch Normalization Statistics
 
 Post batch normalization statistics (PBN) is the CNTK version of how to evaluate the population mean and variance of Batch Normalization which could be used in inference [Original Paper](https://arxiv.org/pdf/1502.03167v3.pdf).

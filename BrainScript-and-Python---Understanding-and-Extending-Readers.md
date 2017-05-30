@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-and-Python---Understanding-and-Extending-Readers). Please update any bookmarks.**
+
 Starting from version 1.5, CNTK is moving away from the monolithic reader design towards a more composable model that allows you to specify
 and compose input data of different formats.
 

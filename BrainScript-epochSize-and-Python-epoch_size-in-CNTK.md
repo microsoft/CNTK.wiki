@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-epochSize-and-Python-epoch_size-in-CNTK). Please update any bookmarks.**
+
 The number of **label** samples (tensors along a dynamic axis) in each epoch. The `epochSize` in CNTK is the number of **label** samples after which specific additional actions are taken, including
 * saving a checkpoint model (training can be restarted from here)
 * cross-validation

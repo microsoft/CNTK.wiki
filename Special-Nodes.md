@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Special-Nodes). Please update any bookmarks.**
+
 CNTK uses *Special nodes* for automatic back propagation updates of Learnable Parameters and the proper inputs identification. Special nodes can be specified in two different ways:
 * Node arrays
 * Special Tags

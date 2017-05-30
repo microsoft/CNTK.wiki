@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Evaluate-models-in-Python). Please update any bookmarks.**
+
 * [Evaluate a saved convolutional network](./How-do-I-Evaluate-models-in-Python#evaluate-a-saved-convolutional-network)?
 * [Extract features from a specific layer using a trained model](https://github.com/Microsoft/CNTK/tree/master/Examples/Image/FeatureExtraction)?
 

@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Compatible-dimensions-in-reader-and-config). Please update any bookmarks.**
+
 There are two typical cases where you might see this error message. The underlying reason is that the reader config and the training config do not agree. 
 
 The first typical case is that when you modify a working config file to change the dimensionality of the output (e.g. take a config that works for a 7 class problem and make a new one that should work for a 5 class problem) you may encounter the error message 
