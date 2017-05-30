@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-Library-Managed-API).  Please update any bookmarks.**
+
 The CNTK Library Managed Eval API is implemented in C#, and can be consumed by C# and other .NET languages. The page [Using the CNTK Library Managed API](https://github.com/Microsoft/CNTK/wiki/CNTK-Library-Evaluation-on-Windows#using-cnet-managed-api) presents how to use this API in your application. The following sections describe the classes and methods of the CNTK Library Managed Eval API.
 
 ## `class Function`

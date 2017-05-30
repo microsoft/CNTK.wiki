@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-Evaluation-Overview).  Please update any bookmarks.**
+
 Once you have trained a model, you need the functionality to evaluate the model in your target environment. As a reminder, 
 there are several ways to create models with CNTK, and there are two different formats to store the model in.
 

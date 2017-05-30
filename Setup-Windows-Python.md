@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-Windows-Python).  Please update any bookmarks.**
+
 ## Installing CNTK for Python on Windows
 
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK) to use from Python in Windows.

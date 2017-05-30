@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/News).  Please update any bookmarks.**
+
 ## May 2017
 ***2017-05-24.* CNTK 2.0 Release Candidate 3**  
 Release Candidate 3 is the final preview of Cognitive Toolkit v.2.0.

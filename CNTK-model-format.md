@@ -1,3 +1,4 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-model-format).  Please update any bookmarks.**
 
 CNTK allows users to save a model into a file for future use. It can be done by 
 * specifying "modelPath" in the config file when using BrainScript/cntk.exe, or

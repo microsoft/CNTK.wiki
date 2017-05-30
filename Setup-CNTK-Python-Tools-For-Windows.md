@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-CNTK-Python-Tools-For-Windows).  Please update any bookmarks.**
+
 If you want to use Python Tools for Visual Studio (PTVS):
 * First determine your path to Visual studio (like: "c:\Program Files (x86)\Microsoft Visual Studio 14.0").  Take that path and create an environment variable named MYVSPATH.  `set MYVSPATH=thePathToVSDescribedAbove`. 
 * If you have a source install, make sure you have set PYTHONPATH from [here](https://github.com/Microsoft/CNTK/wiki/Setup-CNTK-on-Windows#pythonpath):

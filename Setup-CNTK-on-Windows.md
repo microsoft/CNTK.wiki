@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-CNTK-on-Windows).  Please update any bookmarks.**
+
 If you want to build manually CNTK from source code on Windows using Visual Studio 2015, this page is for you. 
 
 If you are looking for any other kind of support to setup a CNTK build environment or installing CNTK on your system, you should go [here](./Setup-CNTK-on-your-machine) instead. 

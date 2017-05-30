@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/ReleaseNotes/CNTK_2_0_Beta_2_Release_Notes). Please update any bookmarks.**
+
 ## CNTK v.2.0 Beta 2 Release Notes
 
 In this Release we have further tuned different features based on the overwhelming feedback on Beta 1 and have fixed several bugs. You are not required to adopt your code or models to take an advantage of these improvements.

@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/ReleaseNotes/CNTK_1_6_Release_Notes). Please update any bookmarks.**
+
 ## CNTK v.1.6 Release Notes
 
 This is a summary on what's new in CNTK 1.6 Binary Release. Apart from many bug fixes we have the following new features.

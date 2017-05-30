@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-Docker-Containers).  Please update any bookmarks.**
+
 ## Eval samples in CNTK binary release package
 The CNTK binary release package on the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases) includes samples for using the eval library in C++, C#/.NET and Python.
 

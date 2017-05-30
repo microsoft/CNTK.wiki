@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Test-Configurations).  Please update any bookmarks.**
+
 Here are the current configurations that are used in CNTK team environment for automated building and testing. The presented set of product versions is not restrictive, i.e. CNTK may well work in many other configurations, however this is exactly how we test our builds. Also each pull request reviewed is being tried in the same configurations and with the same set of tests as our regular builds.
 
 ## Windows

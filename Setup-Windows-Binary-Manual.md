@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-Windows-Binary-Manual).  Please update any bookmarks.**
+
 ## Windows manual installation from binary distribution
 
 This page will walk you through the process of manual installing the Microsoft Cognitive Toolkit (CNTK)

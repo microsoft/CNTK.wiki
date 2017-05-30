@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-Library-Evaluation-on-Windows).  Please update any bookmarks.**
+
 Currently, CNTK provides libraries in C++, C#/.NET, Python and Java for loading and evaluating models on Windows.
 
 ## Using C#/.NET Managed API

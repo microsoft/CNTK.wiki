@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/ReleaseNotes/CNTK_1_7_1_Release_Notes). Please update any bookmarks.**
+
 ## CNTK v.1.7.1 Release Notes
 
 This is a summary on what's new in CNTK 1.7.1 Binary Release. 

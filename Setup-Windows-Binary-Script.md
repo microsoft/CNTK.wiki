@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-Windows-Binary-Script).  Please update any bookmarks.**
+
 ## CNTK binary installation with scripts on Windows
 
 This page will walk you through the process of installing the Microsoft Cognitive Toolkit (CNTK) for Windows based on a binary distribution.

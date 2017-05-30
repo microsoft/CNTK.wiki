@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/BrainScript-and-Python-Performance-Profiler).  Please update any bookmarks.**
+
 CNTK has a performance profiler that can help debug performance issues. It generates a summary report and a detailed profile log.
 
 ## Config file parameters

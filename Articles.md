@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/).  Please update any bookmarks.**
+
 * [[Eight Reasons to Switch from TensorFlow to CNTK]]
 * [[Recurrent Neural Networks with CNTK and applications to the world of ranking]]
 * [[GRUs on CNTK with BrainScript]]

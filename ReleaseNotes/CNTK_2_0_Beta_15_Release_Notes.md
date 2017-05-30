@@ -1,3 +1,4 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/ReleaseNotes/CNTK_2_0_Beta_15_Release_Notes). Please update any bookmarks.**
 
 ## CNTK v.2.0 Beta 15 Release Notes
 

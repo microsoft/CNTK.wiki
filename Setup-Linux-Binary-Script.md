@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-Linux-Binary-Script).  Please update any bookmarks.**
+
 ## CNTK as a Docker container
 Before moving any further you may consider deploying CNTK as a prebuilt Docker container from dockerhub. Read the [corresponding section](./CNTK-Docker-Containers).
 

@@ -1,3 +1,5 @@
+ **This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Train-models-in-Python).  Please update any bookmarks.**
+
  * [Interpret the use of MinibatchSource.next_minibatch](./How-do-I-Train-models-in-Python#interpret-the-use-of-minibatchsourcenext_minibatch)?
  * [Load pre-trained checkpointed model and continue retraining](./How-do-I-Train-models-in-Python#load-pre-trained-checkpointed-model-and-continue-retraining)?
  * [Relate alpha, beta1, beta2 and epsilon to learning rate and momentum in adam_sgd](./How-do-I-Train-models-in-Python#relate-alpha-beta1-beta2-and-epsilon-to-learning-rate-and-momentum-in-adam_sgd)?

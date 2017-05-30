@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Express-Things-In-Python). Please update any bookmarks.**
+
 * [Implement an attention mechanism](./How-do-I-Express-Things-In-Python#implement-an-attention-mechanism)?
 * [Interrogate the dimensions of internal layers of a network from within the Python API](./How-do-I-Express-Things-In-Python#introspect-or-inspect-or-list-model-input-variables)?
 * [Introspect or inspect or list model input variables](./How-do-I-Express-Things-In-Python#introspect-or-inspect-or-list-model-input-variables)?
