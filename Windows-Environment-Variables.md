@@ -8,8 +8,8 @@ This page lists the environment variables which are used by the CNTK build proce
 |:--------|:------------|:--------------|
 |BOOST_INCLUDE_PATH | c:\local\boost_1_60_0-msvc-14.0 | [BOOST](./Setup-CNTK-on-Windows#boost) (required)
 |BOOST_LIB_PATH | c:\local\boost_1_60_0-msvc-14.0\lib64-msvc-14.0 | [BOOST](./Setup-CNTK-on-Windows#boost) (required)
-|CNTK_MKL_PATH | c:\local\CNTKCustomMKL | [Custom MKL for CNTK](.//Setup-CNTK-on-Windows#mkl) (required)
-|CUB_PATH | c:\local\cub-1.4.1 | [NVIDIA CUB Library](.//Setup-CNTK-on-Windows#cub) (required for GPU build)
+|CNTK_MKL_PATH | c:\local\CNTKCustomMKL | [Custom MKL for CNTK](./Setup-CNTK-on-Windows#mkl) (required)
+|CUB_PATH | c:\local\cub-1.4.1 | [NVIDIA CUB Library](./Setup-CNTK-on-Windows#cub) (required for GPU build)
 |CUDNN_PATH | C:\local\cudnn-8.0-v5.1\cuda | [NVIDIA cuDNN](./Setup-CNTK-on-Windows#cuDNN) (required for GPU build)
 |CUDA_PATH | C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0 |[NVIDIA CUDA]( ./Setup-CNTK-on-Windows#nvidia-cuda) (required for GPU build)
 |CUDA_PATH_V8_0 | C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v8.0 |[NVIDIA CUDA]( ./Setup-CNTK-on-Windows#nvidia-cuda) (required for GPU build)
