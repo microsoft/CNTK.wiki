@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Setup-Test-Python).  Please update any bookmarks.**
+
 ## Testing your CNTK install with Python
 
 We assume you have Python and CNTK installed on your machine, as well as the CNTK samples and tutorials. The Python installation is included in your PATH statement; if you have installed CNTK in a Python environment you will need to activate that Python environment before you run the samples.
