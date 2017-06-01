@@ -1,8 +1,10 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/CNTK-Library-Native-Eval-Interface).  Please update any bookmarks.**
+
+-----
 The C++ CNTK Library for Evaluation is based on [CNTK Library API](https://github.com/microsoft/cntk/wiki/CNTK-Library-API). The following methods are used to evaluate a model.
 
 ***
 ### The following methods load a model into Function.
-
 ***
 `static FunctionPtr CNTK::Function::Load(const std::wstring& modelFile, const DeviceDescriptor& computeDevice = DeviceDescriptor::UseDefaultDevice())`
 
