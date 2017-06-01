@@ -1,3 +1,5 @@
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Using-CNTK-with-Keras).  Please update any bookmarks.**
+
 # Using CNTK with Keras (Beta)
 
 **This page is under development**
