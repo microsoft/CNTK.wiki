@@ -6,7 +6,7 @@ The Microsoft Cognitive Toolkit - CNTK - is a unified deep-learning toolkit by M
 
 It can be included as a library in your Python or C++ programs, or used as a standalone machine learning tool through its own model description language (BrainScript). CNTK supports 64-bit Linux or 64-bit Windows operating systems. To install you can either choose pre-compiled binary packages, or compile the Toolkit from the source provided in Github.
 
-The latest release of the Microsoft Cognitive Toolkit 2.0 is RC3 (release candidate 3), released on May 24th, 2017.
+The latest release of the Microsoft Cognitive Toolkit is v 2.0, released on June 1st, 2017.
 
 Here are a few pages to get started:
 * [**Eight reasons to switch from TensorFlow to CNTK**](./Eight-Reasons-to-Switch-from-TensorFlow-to-CNTK)
@@ -19,6 +19,19 @@ Here are a few pages to get started:
 * CNTK as a machine learning tool through [BrainScript](./Using-CNTK-with-BrainScript)
 * [How to contribute to CNTK](./Contributing-to-CNTK)
 * Give us feedback through these [channels](https://github.com/Microsoft/CNTK/wiki/Feedback-Channels).
+
+***2017-06-01.* CNTK 2.0**
+The first production release of Cognitive Toolkit v.2.
+
+Highlights:
+* CNTK backend for Keras.
+* Extremely fast binary convolution with Halide.
+* Java API.
+* A new set of NuGet Packages.
+* Multiple bug fixes.
+
+See more in the [Release Notes](https://docs.microsoft.com/en-us/cognitive-toolkit/ReleaseNotes/CNTK_2_0_Release_Notes).
+Get the Release from the [CNTK Releases page](https://github.com/Microsoft/CNTK/releases).
 
 ***2017-05-24.* CNTK 2.0 Release Candidate 3**  
 Release Candidate 3 is the final preview of Cognitive Toolkit v.2.0.
