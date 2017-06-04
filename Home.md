@@ -9,7 +9,7 @@ It can be included as a library in your Python or C++ programs, or used as a sta
 The latest release of the Microsoft Cognitive Toolkit is v 2.0, released on June 1st, 2017.
 
 Here are a few pages to get started:
-* [**Eight reasons to switch from TensorFlow to CNTK**](./Eight-Reasons-to-Switch-from-TensorFlow-to-CNTK)
+* [**Reasons to switch from TensorFlow to CNTK**](./Reasons-to-Switch-from-TensorFlow-to-CNTK)
 * [Setting up CNTK on your machine](./Setup-CNTK-on-your-machine)
 * [[Tutorials, Examples, etc..]]
   * Try the [tutorials on Azure Notebooks](https://notebooks.azure.com/CNTK/libraries/tutorials) with **pre-installed** CNTK 
