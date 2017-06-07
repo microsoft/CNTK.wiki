@@ -1,3 +1,1 @@
-**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
-
-See [[Multiple GPUs and machines]].
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/Multiple-GPUs-and-machines). Please update any bookmarks.**

@@ -1,6 +1,1 @@
-**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/). Please update any bookmarks.**
-
-To continue training from a previously saved snapshot of the model you need to do two things:
-* Set keepCheckPointFiles to true in your config file so that check point files will not be deleted.
-* Copy the model file and the corresponding check point files to a new folder and point your continued training to that folder.
- 
+**This page has migrated to our [new site](https://docs.microsoft.com/en-us/cognitive-toolkit/How-do-I-Adapt-Models-in-BrainScript). Please update any bookmarks.**
