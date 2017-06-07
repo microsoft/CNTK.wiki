@@ -1,1 +1,1 @@
-[New Documentation Site][https://docs.microsoft.com/en-us/cognitive-toolkit]
+[New Documentation Site](https://docs.microsoft.com/en-us/cognitive-toolkit)
